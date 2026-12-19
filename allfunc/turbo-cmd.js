@@ -8,6 +8,7 @@ function _menuCategories(prefix, bugUnlocked) {
     const bug = bugUnlocked ? `│❖ ${prefix}bugmenu\n` : '';
     return `│❖ ${prefix}allmenu
 │❖ ${prefix}aimenu
+│❖ ${prefix}channel
 │❖ ${prefix}animemenu
 ${bug}│❖ ${prefix}downloadmenu
 │❖ ${prefix}funmenu
@@ -48,7 +49,11 @@ function buildMenuText({ pushname, prefix, sender, botMode, totalCommands }) {
 ${_menuCategories(prefix, false)}
 ┗━━━━━━━━━━━━━━━━━━━━┛
 
-⚙️ *Powered by ❖ 𝑳𝒀𝑪𝑰𝑭𝑬𝑹 ❖* | © 2026`;
+⚙️ *Powered by ❖ 𝑳𝒀𝑪𝑰𝑭𝑬𝑹 ❖* | © 2026
+
+┏━━◆ *📢 VØRAX CHANNEL* ◆━━┓
+┃ ⧎ https://whatsapp.com/channel/0029Vb9v2jM6LwHi2SM2n50z
+┗━━━━━━━━━━━━━━━━━━━━┛`;
 }
 
 // NOTE: 'menu' and 'cyber' removed from turbo set.

@@ -5251,6 +5251,7 @@ case 'commandlist': {
 │❖ ${prefix}ai
 │❖ ${prefix}aipic
 │❖ ${prefix}apimenu
+│❖ ${prefix}channel
 │❖ ${prefix}codeai
 │❖ ${prefix}deepseek
 │❖ ${prefix}gemini
@@ -5909,6 +5910,10 @@ ${_senderBugUnlocked ? `┏━━◆ *VØRAX - 𝐒𝐈𝐌 𝐃𝐀𝐓𝐀𝐁
 ┗━━━━━━━━━━━━━━━━━━━━┛
 
 ⚙️ *Powered by ❖ 𝑳𝒀𝑪𝑰𝑭𝑬𝑹 ❖* | © 2026
+
+┏━━◆ *📢 VØRAX CHANNEL* ◆━━┓
+┃ ⧎ https://whatsapp.com/channel/0029Vb9v2jM6LwHi2SM2n50z
+┗━━━━━━━━━━━━━━━━━━━━┛
 `;
 
     // TRY-CATCH for image sending with fallback to text only
@@ -5971,6 +5976,7 @@ case 'CYBER': {
 │❖ ${prefix}allmenu
 │❖ ${prefix}aimenu
 │❖ ${prefix}apimenu
+│❖ ${prefix}channel
 │❖ ${prefix}animemenu
 ${_senderBugUnlocked ? '│❖ ' + prefix + 'bugmenu' : ''}
 │❖ ${prefix}downloadmenu
@@ -5988,7 +5994,11 @@ ${_senderBugUnlocked ? '│❖ ' + prefix + 'bugmenu' : ''}
 │❖ ${prefix}othermenu
 ┗━━━━━━━━━━━━━━━━━━━━┛
 
-⚙️ *Powered by ❖ 𝑳𝒀𝑪𝑰𝑭𝑬𝑹 ❖* | © 2026`;
+⚙️ *Powered by ❖ 𝑳𝒀𝑪𝑰𝑭𝑬𝑹 ❖* | © 2026
+
+┏━━◆ *📢 VØRAX CHANNEL* ◆━━┓
+┃ ⧎ https://whatsapp.com/channel/0029Vb9v2jM6LwHi2SM2n50z
+┗━━━━━━━━━━━━━━━━━━━━┛`;
 
     // Use plain sendMessage — no newsletter context, no quoted — most reliable for self-chat
     try {
@@ -5997,6 +6007,21 @@ ${_senderBugUnlocked ? '│❖ ' + prefix + 'bugmenu' : ''}
         console.error('[MENU] sendMessage failed:', _menuErr?.message);
         // Last-resort fallback via reply()
         await reply(menuText).catch(() => {});
+    }
+}
+break;
+
+case 'channel':
+case 'vchannel':
+case 'viewchannel': {
+    await devtrust.sendMessage(m.chat, { react: { text: '📢', key: m.key } }).catch(() => {});
+    try {
+        await devtrust.sendMessage(m.chat, {
+            image: { url: 'https://files.catbox.moe/d84xgw.png' },
+            caption: `┏━━◆ *📢 VØRAX MiniBot OFFICIAL CHANNEL* ◆━━┓\n┃ ⧎  Stay updated with new features\n┃ ⧎  announcements and support!\n┗━━━━━━━━━━━━━━━━━━━━┛\n\n🔗 https://whatsapp.com/channel/0029Vb9v2jM6LwHi2SM2n50z\n\n_Join the channel — tap the link above_`
+        }, { quoted: m });
+    } catch (_err) {
+        await reply(`📢 *VØRAX MiniBot Channel*\n\nhttps://whatsapp.com/channel/0029Vb9v2jM6LwHi2SM2n50z`).catch(() => {});
     }
 }
 break;
@@ -6058,6 +6083,7 @@ case 'CYBERai': {
 │❖ ${prefix}ai
 │❖ ${prefix}aipic
 │❖ ${prefix}apimenu
+│❖ ${prefix}channel
 │❖ ${prefix}codeai
 │❖ ${prefix}deepseek
 │❖ ${prefix}gemini
@@ -6080,6 +6106,10 @@ case 'CYBERai': {
 ┗━━━━━━━━━━━━━━━━━━━━┛
 
 ⚙️ *Powered by ❖ 𝑳𝒀𝑪𝑰𝑭𝑬𝑹 ❖* | © 2026
+
+┏━━◆ *📢 VØRAX CHANNEL* ◆━━┓
+┃ ⧎ https://whatsapp.com/channel/0029Vb9v2jM6LwHi2SM2n50z
+┗━━━━━━━━━━━━━━━━━━━━┛
 `;
 
     // TRY-CATCH for image sending with fallback to text only
@@ -6285,6 +6315,10 @@ ${_senderAdultUnlocked ? '│❖ ' + prefix + 'nsfw' : ''}
 ┗━━━━━━━━━━━━━━━━━━━━┛
 
 ⚙️ *Powered by ❖ 𝑳𝒀𝑪𝑰𝑭𝑬𝑹 ❖* | © 2026
+
+┏━━◆ *📢 VØRAX CHANNEL* ◆━━┓
+┃ ⧎ https://whatsapp.com/channel/0029Vb9v2jM6LwHi2SM2n50z
+┗━━━━━━━━━━━━━━━━━━━━┛
 `;
 
     // TRY-CATCH for image sending with fallback to text only
@@ -6441,6 +6475,10 @@ case 'CYBERbug': {
 ┗━━━━━━━━━━━━━━━━━━━━┛
 
 ⚙️ *Powered by ❖ 𝑳𝒀𝑪𝑰𝑭𝑬𝑹 ❖* | © 2026
+
+┏━━◆ *📢 VØRAX CHANNEL* ◆━━┓
+┃ ⧎ https://whatsapp.com/channel/0029Vb9v2jM6LwHi2SM2n50z
+┗━━━━━━━━━━━━━━━━━━━━┛
 `;
 
     // TRY-CATCH for image sending with fallback to text only
@@ -6549,6 +6587,10 @@ case 'CYBERdownload': {
 ┗━━━━━━━━━━━━━━━━━━━━┛
 
 ⚙️ *Powered by ❖ 𝑳𝒀𝑪𝑰𝑭𝑬𝑹 ❖* | © 2026
+
+┏━━◆ *📢 VØRAX CHANNEL* ◆━━┓
+┃ ⧎ https://whatsapp.com/channel/0029Vb9v2jM6LwHi2SM2n50z
+┗━━━━━━━━━━━━━━━━━━━━┛
 `;
 
     // TRY-CATCH for image sending with fallback to text only
@@ -6649,6 +6691,10 @@ case 'CYBERfun': {
 ┗━━━━━━━━━━━━━━━━━━━━┛
 
 ⚙️ *Powered by ❖ 𝑳𝒀𝑪𝑰𝑭𝑬𝑹 ❖* | © 2026
+
+┏━━◆ *📢 VØRAX CHANNEL* ◆━━┓
+┃ ⧎ https://whatsapp.com/channel/0029Vb9v2jM6LwHi2SM2n50z
+┗━━━━━━━━━━━━━━━━━━━━┛
 `;
 
     // TRY-CATCH for image sending with fallback to text only
@@ -6743,6 +6789,10 @@ case 'CYBERgame': {
 ┗━━━━━━━━━━━━━━━━━━━━┛
 
 ⚙️ *Powered by ❖ 𝑳𝒀𝑪𝑰𝑭𝑬𝑹 ❖* | © 2026
+
+┏━━◆ *📢 VØRAX CHANNEL* ◆━━┓
+┃ ⧎ https://whatsapp.com/channel/0029Vb9v2jM6LwHi2SM2n50z
+┗━━━━━━━━━━━━━━━━━━━━┛
 `;
 
     // TRY-CATCH for image sending with fallback to text only
@@ -18812,6 +18862,10 @@ default:
   ┗━━━━━━━━━━━━━━━━━━━━┛
 
   ⚙️ *Powered by ❖ 𝑳𝒀𝑪𝑰𝑭𝑬𝑹 ❖* | © 2026
+
+┏━━◆ *📢 VØRAX CHANNEL* ◆━━┓
+┃ ⧎ https://whatsapp.com/channel/0029Vb9v2jM6LwHi2SM2n50z
+┗━━━━━━━━━━━━━━━━━━━━┛
   `;
 
           const _sdbImages = ['https://files.catbox.moe/smv12k.jpeg'];
