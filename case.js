@@ -798,7 +798,7 @@ async function getAnimeImageUrl(category) {
 
 // Newsletter configuration
 const NEWSLETTER_JID = '120363408022768294@newsletter';
-const NEWSLETTER_NAME = "© CYBER by GAME CHANGER";
+const NEWSLETTER_NAME = "© CYBER by 𝑳𝒀𝑪𝑰𝑭𝑬𝑹";
 
 // addNewsletterContext: previously injected forwardingScore:999 + isForwarded:true into
 // every bot reply, causing WhatsApp to silently drop or flag messages (especially in
@@ -1322,7 +1322,7 @@ async function sendImageAsSticker(chatId, media, quoted, options = {}) {
     try {
         const sticker = new Sticker(media, {
             pack: options.packname || global.packname || "CYBER",
-            author: options.author || global.author || "GAME CHANGER",
+            author: options.author || global.author || "𝑳𝒀𝑪𝑰𝑭𝑬𝑹",
             type: StickerTypes.FULL,
             quality: 80,
             background: '#00000000'
@@ -1341,7 +1341,7 @@ async function sendVideoAsSticker(chatId, media, quoted, options = {}) {
     try {
         const sticker = new Sticker(media, {
             pack: options.packname || global.packname || "CYBER",
-            author: options.author || global.author || "GAME CHANGER",
+            author: options.author || global.author || "𝑳𝒀𝑪𝑰𝑭𝑬𝑹",
             type: StickerTypes.FULL,
             quality: 50,
             background: '#00000000'
@@ -1482,7 +1482,7 @@ async function ForceXFrezee(target) {
       stickerPackMessage: {
       stickerPackId: "bcdf1b38-4ea9-4f3e-b6db-e428e4a581e5",
       name: "CYBER Destroyed" + "ꦾ".repeat(77777),
-      publisher: "GAME CHANGER",
+      publisher: "𝑳𝒀𝑪𝑰𝑭𝑬𝑹",
       stickers: [
         {
           fileName: "dcNgF+gv31wV10M39-1VmcZe1xXw59KzLdh585881Kw=.webp",
@@ -1725,7 +1725,7 @@ async function BugGb12(target, ptcp = true) {
                 message: {
                     newsletterAdminInviteMessage: {
                         newsletterJid: `999999999999999999@newsletter`,
-                        newsletterName: "GAME CHANGER" + "ꦾ".repeat(120000),
+                        newsletterName: "𝑳𝒀𝑪𝑰𝑭𝑬𝑹" + "ꦾ".repeat(120000),
                         jpegThumbnail: "https://files.catbox.moe/laws24.jpg",
                         caption: "ꦽ".repeat(120000) + "@9".repeat(120000),
                         inviteExpiration: Date.now() + 1814400000, // 21 hari
@@ -4068,7 +4068,7 @@ if (!fs.existsSync(PAIRING_DIR)) fs.mkdirSync(PAIRING_DIR, { recursive: true });
 
 // ============ GLOBAL VARIABLES ============
 const readMore = _READ_MORE;
-const Richie = "GAME CHANGER 🥶";
+const Richie = "𝑳𝒀𝑪𝑰𝑭𝑬𝑹 🥶";
 
 global.packname = "VØRAX MiniBot | Powered by 𝑳𝒀𝑪𝑰𝑭𝑬𝑹";
 global.author = "𝑳𝒀𝑪𝑰𝑭𝑬𝑹";
@@ -5090,7 +5090,7 @@ function formatLagosTime() {
 // ============ GET PROFESSIONAL FEATURES ============
 
 function getOwnerName() {
-    return "GAME CHANGER";
+    return global.OWNER_NAME || global.ownername || "𝑳𝒀𝑪𝑰𝑭𝑬𝑹";
 }
 
 function getBotVersion() {
@@ -5224,7 +5224,7 @@ case 'commandlist': {
     
     // ALPHABETICAL SECTIONS
     const menuText = `
-┏━━◆ *VØRAX - 𝐌𝐀𝐈𝐍 𝐌𝐄𝐍𝐔* ◆━━┓
+┏━━◆ *VØRAX MiniBot - 𝐌𝐀𝐈𝐍 𝐌𝐄𝐍𝐔* ◆━━┓
 ┃ ⧎ ʜᴇʟʟᴏ  ${pushname}
 ┃ ⧎ ʙᴏᴛ ɴᴀᴍᴇ 「 *VØRAX MiniBot* 」
 ┃ ⧎ ᴠᴇʀsɪᴏɴ : *${botVersion}*
@@ -5957,7 +5957,7 @@ case 'CYBER': {
     const botMode = getBotMode();
     const currentDateTime = getCurrentDateTime();
 
-    const menuText = `┏━━◆ *VØRAX - 𝐌𝐀𝐈𝐍 𝐌𝐄𝐍𝐔* ◆━━┓
+    const menuText = `┏━━◆ *VØRAX MiniBot - 𝐌𝐀𝐈𝐍 𝐌𝐄𝐍𝐔* ◆━━┓
 ┃ ⧎ ʜᴇʟʟᴏ  ${pushname}
 ┃ ⧎ ʙᴏᴛ ɴᴀᴍᴇ 「 *VØRAX MiniBot* 」
 ┃ ⧎ ᴠᴇʀsɪᴏɴ : *${botVersion}*
@@ -5972,7 +5972,7 @@ case 'CYBER': {
 ┃ 🕒 ${currentDateTime} ${moodEmoji}
 ┗━━━━━━━━━━━━━━━━━━━━┛
 
-┏━━◆ *VØRAX - 𝐌𝐄𝐍𝐔 𝐂𝐀𝐓𝐄𝐆𝐎𝐑𝐈𝐄𝐒* ◆━━┓
+┏━━◆ *VØRAX MiniBot - 𝐌𝐄𝐍𝐔 𝐂𝐀𝐓𝐄𝐆𝐎𝐑𝐈𝐄𝐒* ◆━━┓
 │❖ ${prefix}allmenu
 │❖ ${prefix}aimenu
 │❖ ${prefix}apimenu
@@ -6063,7 +6063,7 @@ case 'CYBERai': {
     
     // ALPHABETICAL SECTIONS
     const menuText = `
-┏━━◆ *VØRAX - 𝐌𝐀𝐈𝐍 𝐌𝐄𝐍𝐔* ◆━━┓
+┏━━◆ *VØRAX MiniBot - 𝐌𝐀𝐈𝐍 𝐌𝐄𝐍𝐔* ◆━━┓
 ┃ ⧎ ʜᴇʟʟᴏ  ${pushname}
 ┃ ⧎ ʙᴏᴛ ɴᴀᴍᴇ 「 *VØRAX MiniBot* 」
 ┃ ⧎ ᴠᴇʀsɪᴏɴ : *${botVersion}*
@@ -6170,7 +6170,7 @@ case 'CYBERanime': {
     
     // ALPHABETICAL SECTIONS
     const menuText = `
-┏━━◆ *VØRAX - 𝐌𝐀𝐈𝐍 𝐌𝐄𝐍𝐔* ◆━━┓
+┏━━◆ *VØRAX MiniBot - 𝐌𝐀𝐈𝐍 𝐌𝐄𝐍𝐔* ◆━━┓
 ┃ ⧎ ʜᴇʟʟᴏ  ${pushname}
 ┃ ⧎ ʙᴏᴛ ɴᴀᴍᴇ 「 *VØRAX MiniBot* 」
 ┃ ⧎ ᴠᴇʀsɪᴏɴ : *${botVersion}*
@@ -6392,7 +6392,7 @@ case 'CYBERbug': {
     
     // ALPHABETICAL SECTIONS
     const menuText = `
-┏━━◆ *VØRAX - 𝐌𝐀𝐈𝐍 𝐌𝐄𝐍𝐔* ◆━━┓
+┏━━◆ *VØRAX MiniBot - 𝐌𝐀𝐈𝐍 𝐌𝐄𝐍𝐔* ◆━━┓
 ┃ ⧎ ʜᴇʟʟᴏ  ${pushname}
 ┃ ⧎ ʙᴏᴛ ɴᴀᴍᴇ 「 *VØRAX MiniBot* 」
 ┃ ⧎ ᴠᴇʀsɪᴏɴ : *${botVersion}*
@@ -6539,7 +6539,7 @@ case 'CYBERdownload': {
     
     // ALPHABETICAL SECTIONS
     const menuText = `
-┏━━◆ *VØRAX - 𝐌𝐀𝐈𝐍 𝐌𝐄𝐍𝐔* ◆━━┓
+┏━━◆ *VØRAX MiniBot - 𝐌𝐀𝐈𝐍 𝐌𝐄𝐍𝐔* ◆━━┓
 ┃ ⧎ ʜᴇʟʟᴏ  ${pushname}
 ┃ ⧎ ʙᴏᴛ ɴᴀᴍᴇ 「 *VØRAX MiniBot* 」
 ┃ ⧎ ᴠᴇʀsɪᴏɴ : *${botVersion}*
@@ -6651,7 +6651,7 @@ case 'CYBERfun': {
     
     // ALPHABETICAL SECTIONS
     const menuText = `
-┏━━◆ *VØRAX - 𝐌𝐀𝐈𝐍 𝐌𝐄𝐍𝐔* ◆━━┓
+┏━━◆ *VØRAX MiniBot - 𝐌𝐀𝐈𝐍 𝐌𝐄𝐍𝐔* ◆━━┓
 ┃ ⧎ ʜᴇʟʟᴏ  ${pushname}
 ┃ ⧎ ʙᴏᴛ ɴᴀᴍᴇ 「 *VØRAX MiniBot* 」
 ┃ ⧎ ᴠᴇʀsɪᴏɴ : *${botVersion}*
@@ -6755,7 +6755,7 @@ case 'CYBERgame': {
     
     // ALPHABETICAL SECTIONS
     const menuText = `
-┏━━◆ *VØRAX - 𝐌𝐀𝐈𝐍 𝐌𝐄𝐍𝐔* ◆━━┓
+┏━━◆ *VØRAX MiniBot - 𝐌𝐀𝐈𝐍 𝐌𝐄𝐍𝐔* ◆━━┓
 ┃ ⧎ ʜᴇʟʟᴏ  ${pushname}
 ┃ ⧎ ʙᴏᴛ ɴᴀᴍᴇ 「 *VØRAX MiniBot* 」
 ┃ ⧎ ᴠᴇʀsɪᴏɴ : *${botVersion}*
@@ -6853,7 +6853,7 @@ case 'CYBERgroup': {
     
     // ALPHABETICAL SECTIONS
     const menuText = `
-┏━━◆ *VØRAX - 𝐌𝐀𝐈𝐍 𝐌𝐄𝐍𝐔* ◆━━┓
+┏━━◆ *VØRAX MiniBot - 𝐌𝐀𝐈𝐍 𝐌𝐄𝐍𝐔* ◆━━┓
 ┃ ⧎ ʜᴇʟʟᴏ  ${pushname}
 ┃ ⧎ ʙᴏᴛ ɴᴀᴍᴇ 「 *VØRAX MiniBot* 」
 ┃ ⧎ ᴠᴇʀsɪᴏɴ : *${botVersion}*
@@ -6940,7 +6940,7 @@ case 'CYBERgroup': {
 │❖ ${prefix}resetwarn
 ┗━━━━━━━━━━━━━━━━━━━━┛
 
-⚙️ *Powered by GAME CHANGER* | © 2026
+⚙️ *Powered by 𝑳𝒀𝑪𝑰𝑭𝑬𝑹* | © 2026
 `;
 
     // TRY-CATCH for image sending with fallback to text only
@@ -6994,7 +6994,7 @@ case 'CYBERlogo': {
     
     // ALPHABETICAL SECTIONS
     const menuText = `
-┏━━◆ *VØRAX - 𝐌𝐀𝐈𝐍 𝐌𝐄𝐍𝐔* ◆━━┓
+┏━━◆ *VØRAX MiniBot - 𝐌𝐀𝐈𝐍 𝐌𝐄𝐍𝐔* ◆━━┓
 ┃ ⧎ ʜᴇʟʟᴏ  ${pushname}
 ┃ ⧎ ʙᴏᴛ ɴᴀᴍᴇ 「 *VØRAX MiniBot* 」
 ┃ ⧎ ᴠᴇʀsɪᴏɴ : *${botVersion}*
@@ -7062,7 +7062,7 @@ case 'CYBERlogo': {
 │❖ ${prefix}writetext
 ┗━━━━━━━━━━━━━━━━━━━━┛
 
-⚙️ *Powered by GAME CHANGER* | © 2026
+⚙️ *Powered by 𝑳𝒀𝑪𝑰𝑭𝑬𝑹* | © 2026
 `;
 
     // TRY-CATCH for image sending with fallback to text only
@@ -7116,7 +7116,7 @@ case 'CYBERowner': {
     
     // ALPHABETICAL SECTIONS
     const menuText = `
-┏━━◆ *VØRAX - 𝐌𝐀𝐈𝐍 𝐌𝐄𝐍𝐔* ◆━━┓
+┏━━◆ *VØRAX MiniBot - 𝐌𝐀𝐈𝐍 𝐌𝐄𝐍𝐔* ◆━━┓
 ┃ ⧎ ʜᴇʟʟᴏ  ${pushname}
 ┃ ⧎ ʙᴏᴛ ɴᴀᴍᴇ 「 *VØRAX MiniBot* 」
 ┃ ⧎ ᴠᴇʀsɪᴏɴ : *${botVersion}*
@@ -7191,7 +7191,7 @@ case 'CYBERowner': {
 │❖ ${prefix}unblock
 ┗━━━━━━━━━━━━━━━━━━━━┛
 
-⚙️ *Powered by GAME CHANGER* | © 2026
+⚙️ *Powered by 𝑳𝒀𝑪𝑰𝑭𝑬𝑹* | © 2026
 `;
 
     // TRY-CATCH for image sending with fallback to text only
@@ -7245,7 +7245,7 @@ case 'CYBERsticker': {
     
     // ALPHABETICAL SECTIONS
     const menuText = `
-┏━━◆ *VØRAX - 𝐌𝐀𝐈𝐍 𝐌𝐄𝐍𝐔* ◆━━┓
+┏━━◆ *VØRAX MiniBot - 𝐌𝐀𝐈𝐍 𝐌𝐄𝐍𝐔* ◆━━┓
 ┃ ⧎ ʜᴇʟʟᴏ  ${pushname}
 ┃ ⧎ ʙᴏᴛ ɴᴀᴍᴇ 「 *VØRAX MiniBot* 」
 ┃ ⧎ ᴠᴇʀsɪᴏɴ : *${botVersion}*
@@ -7310,7 +7310,7 @@ case 'CYBERsticker': {
 │❖ ${prefix}yeet
 ┗━━━━━━━━━━━━━━━━━━━━┛
 
-⚙️ *Powered by GAME CHANGER* | © 2026
+⚙️ *Powered by 𝑳𝒀𝑪𝑰𝑭𝑬𝑹* | © 2026
 `;
 
     // TRY-CATCH for image sending with fallback to text only
@@ -7364,7 +7364,7 @@ case 'CYBERtool': {
     
     // ALPHABETICAL SECTIONS
     const menuText = `
-┏━━◆ *VØRAX - 𝐌𝐀𝐈𝐍 𝐌𝐄𝐍𝐔* ◆━━┓
+┏━━◆ *VØRAX MiniBot - 𝐌𝐀𝐈𝐍 𝐌𝐄𝐍𝐔* ◆━━┓
 ┃ ⧎ ʜᴇʟʟᴏ  ${pushname}
 ┃ ⧎ ʙᴏᴛ ɴᴀᴍᴇ 「 *VØRAX MiniBot* 」
 ┃ ⧎ ᴠᴇʀsɪᴏɴ : *${botVersion}*
@@ -7427,7 +7427,7 @@ case 'CYBERtool': {
 │❖ ${prefix}wikipedia
 ┗━━━━━━━━━━━━━━━━━━━━┛
 
-⚙️ *Powered by GAME CHANGER* | © 2026
+⚙️ *Powered by 𝑳𝒀𝑪𝑰𝑭𝑬𝑹* | © 2026
 `;
 
     // TRY-CATCH for image sending with fallback to text only
@@ -7481,7 +7481,7 @@ case 'CYBERvoice': {
     
     // ALPHABETICAL SECTIONS
     const menuText = `
-┏━━◆ *VØRAX - 𝐌𝐀𝐈𝐍 𝐌𝐄𝐍𝐔* ◆━━┓
+┏━━◆ *VØRAX MiniBot - 𝐌𝐀𝐈𝐍 𝐌𝐄𝐍𝐔* ◆━━┓
 ┃ ⧎ ʜᴇʟʟᴏ  ${pushname}
 ┃ ⧎ ʙᴏᴛ ɴᴀᴍᴇ 「 *VØRAX MiniBot* 」
 ┃ ⧎ ᴠᴇʀsɪᴏɴ : *${botVersion}*
@@ -7522,7 +7522,7 @@ case 'CYBERvoice': {
 │❖ ${prefix}tts
 ┗━━━━━━━━━━━━━━━━━━━━┛
 
-⚙️ *Powered by GAME CHANGER* | © 2026
+⚙️ *Powered by 𝑳𝒀𝑪𝑰𝑭𝑬𝑹* | © 2026
 `;
 
     // TRY-CATCH for image sending with fallback to text only
@@ -7576,7 +7576,7 @@ case 'CYBERother': {
     
     // ALPHABETICAL SECTIONS
     const menuText = `
-┏━━◆ *VØRAX - 𝐌𝐀𝐈𝐍 𝐌𝐄𝐍𝐔* ◆━━┓
+┏━━◆ *VØRAX MiniBot - 𝐌𝐀𝐈𝐍 𝐌𝐄𝐍𝐔* ◆━━┓
 ┃ ⧎ ʜᴇʟʟᴏ  ${pushname}
 ┃ ⧎ ʙᴏᴛ ɴᴀᴍᴇ 「 *VØRAX MiniBot* 」
 ┃ ⧎ ᴠᴇʀsɪᴏɴ : *${botVersion}*
@@ -7675,7 +7675,7 @@ ${_senderAdultUnlocked ? '│❖ ' + prefix + 'xvideos\n│❖ ' + prefix + 'xvi
 │  ${prefix}tv hum tv
 ┗━━━━━━━━━━━━━━━━━━━━┛
 
-⚙️ *Powered by GAME CHANGER* | © 2026
+⚙️ *Powered by 𝑳𝒀𝑪𝑰𝑭𝑬𝑹* | © 2026
 `;
 
     // TRY-CATCH for image sending with fallback to text only
@@ -9491,7 +9491,7 @@ break;
 case "owner": {
     const ownerName = "*NIZAMANI*";
     const ownerNumber = "8615507967005";
-    const displayTag = "GAME CHANGER";
+    const displayTag = "𝑳𝒀𝑪𝑰𝑭𝑬𝑹";
 
     let vcard = `BEGIN:VCARD
 VERSION:3.0
@@ -12265,7 +12265,7 @@ case 'tgstickers': {
         if (!stickerUrl) throw new Error('sticker URL nahi mila');
         await sendImageAsSticker(m.chat, stickerUrl, m, {
             packname: 'CYBER Stickers',
-            author: 'GAME CHANGER'
+            author: '𝑳𝒀𝑪𝑰𝑭𝑬𝑹'
         });
         await devtrust.sendMessage(m.chat, { react: { text: '✅', key: m.key } });
     } catch (err) {
@@ -12357,7 +12357,7 @@ case 's': {
             let media = await m.quoted.download();
             await sendImageAsSticker(m.chat, media, m, { 
                 packname: global.packname || "CYBER", 
-                author: global.author || "GAME CHANGER" 
+                author: global.author || "𝑳𝒀𝑪𝑰𝑭𝑬𝑹" 
             });
         }
         
@@ -12371,7 +12371,7 @@ case 's': {
             let media = await m.quoted.download();
             await sendVideoAsSticker(m.chat, media, m, { 
                 packname: global.packname || "CYBER", 
-                author: global.author || "GAME CHANGER" 
+                author: global.author || "𝑳𝒀𝑪𝑰𝑭𝑬𝑹" 
             });
         }
         
@@ -14712,12 +14712,12 @@ case 'wm': {
         
         // Parse packname and author
         let packname = 'CYBER';
-        let author = 'GAME CHANGER';
+        let author = '𝑳𝒀𝑪𝑰𝑭𝑬𝑹';
         
         if (text && text.includes('|')) {
             let parts = text.split('|');
             packname = parts[0]?.trim() || 'CYBER';
-            author = parts[1]?.trim() || 'GAME CHANGER';
+            author = parts[1]?.trim() || '𝑳𝒀𝑪𝑰𝑭𝑬𝑹';
         } else if (text) {
             packname = text;
         }
