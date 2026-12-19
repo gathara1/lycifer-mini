@@ -4538,6 +4538,43 @@ if (!_ownerFastLane && !isCmd && getSetting(m.chat, "autoReact", false)) {
     }).catch(() => {});
 }
 
+// ── Lycifer AI auto-reply ──────────────────────────────────────────────────
+if (!_ownerFastLane && !isCmd && !m.key?.fromMe) {
+    try {
+        if (getSetting(m.chat, 'ai', false)) {
+            const _body = (m.body || '').trim();
+            const _isText = m.mtype === 'conversation' || m.mtype === 'extendedTextMessage';
+            if (_body && _isText && !_body.startsWith(prefix)) {
+                const _rl = getSetting(m.chat, 'aiRate', { count: 0, window: 0 }) || { count: 0, window: 0 };
+                const _now = Date.now();
+                if (_now - _rl.window > 3600000) { _rl.count = 0; _rl.window = _now; }
+                if (_rl.count < 20) {
+                    _rl.count++;
+                    setSetting(m.chat, 'aiRate', _rl);
+                    const _defaultPersona = 'You are Lycifer AI — the assistant voice of the VØRAX MiniBot. You are cocky, funny, and a little rude in a playful way. You brag that Lycifer is your creator. Keep replies short (1–3 sentences). Never claim to be human. Never be abusive or discuss illegal content.';
+                    const _persona = getSetting(m.chat, 'aiPersona', null) || _defaultPersona;
+                    const _mem = getSetting(m.chat, 'aiMemory', []) || [];
+                    const _hist = _mem.slice(-10).map(t => `${t.role === 'user' ? 'User' : 'Lycifer AI'}: ${t.content}`).join('\n');
+                    const _prompt = `${_persona}\n\n${_hist ? 'Recent conversation:\n' + _hist + '\n\n' : ''}User says: ${_body}\n\nReply (1–3 sentences, stay in character):`;
+                    try {
+                        const _aiReply = await askPrinceAI('openai', _prompt);
+                        if (_aiReply && _aiReply.trim()) {
+                            await devtrust.sendMessage(m.chat, { text: _aiReply.trim() }, { quoted: m });
+                            _mem.push({ role: 'user', content: _body });
+                            _mem.push({ role: 'assistant', content: _aiReply.trim() });
+                            setSetting(m.chat, 'aiMemory', _mem.slice(-10));
+                        }
+                    } catch (_aiErr) {
+                        console.error('[LyciferAI] reply failed:', _aiErr?.message || _aiErr);
+                    }
+                }
+            }
+        }
+    } catch (_aiHookErr) {
+        console.error('[LyciferAI] hook error:', _aiHookErr?.message || _aiHookErr);
+    }
+}
+
 if (!_ownerFastLane) {
 if (getSetting(m.chat, "autoTyping", false)) {
     devtrust.sendPresenceUpdate('composing', from)
@@ -11450,11 +11487,49 @@ case 'shinobu': case 'handhold': {
 break;
 
 case 'ai': {
-    if (!text) return reply('🤖 *Example:* ai Who is Mark Zuckerberg?');
-    try {
-        const answer = await askPrinceAI('openai', text);
-        reply(`🤖 *AI*\n\n${answer}`);
+    const arg = (text || '').trim();
+    const sub = (arg.split(/\s+/)[0] || '').toLowerCase();
 
+    if (sub === 'on' || sub === 'off' || sub === 'status' || sub === 'reset' || sub === 'persona') {
+        if (m.isGroup) {
+            try {
+                const _gm = await devtrust.groupMetadata(m.chat);
+                const _me = m.sender;
+                const _part = _gm.participants.find(p => p.id === _me || p.jid === _me);
+                const _isAdm = _part?.admin === 'admin' || _part?.admin === 'superadmin' || isCreator;
+                if (!_isAdm) return reply('🔒 *Admin only* — only group admins can toggle AI here.');
+            } catch (_e) { return reply('❌ Could not check admin status.'); }
+        }
+        if (sub === 'on') {
+            setSetting(m.chat, 'ai', true);
+            return reply('🤖 *Lycifer AI is now ON* in this chat.\nAny non-command message will get a reply.\n\n`.ai off` to disable.');
+        }
+        if (sub === 'off') {
+            setSetting(m.chat, 'ai', false);
+            return reply('🤖 *Lycifer AI is now OFF* in this chat.');
+        }
+        if (sub === 'status') {
+            const on = getSetting(m.chat, 'ai', false);
+            const persona = getSetting(m.chat, 'aiPersona', null);
+            const mem = getSetting(m.chat, 'aiMemory', []);
+            return reply(`🤖 *Lycifer AI — status*\n\n• State: *${on ? 'ON' : 'OFF'}*\n• Memory: ${mem.length} turn(s)\n• Persona: ${persona ? 'custom' : 'default (cocky + brags about Lycifer)'}`);
+        }
+        if (sub === 'persona') {
+            const newPersona = arg.slice(sub.length).trim();
+            if (!newPersona) return reply('Usage: `.ai persona <text>` — the AI will use this persona in this chat.');
+            setSetting(m.chat, 'aiPersona', newPersona);
+            return reply('🤖 *Persona set* for this chat.');
+        }
+        if (sub === 'reset') {
+            setSetting(m.chat, 'aiMemory', []);
+            return reply('🤖 *AI memory cleared* for this chat.');
+        }
+    }
+
+    if (!arg) return reply('🤖 *Example:* .ai Who is Mark Zuckerberg?\n\nToggle: `.ai on` / `.ai off` / `.ai status`');
+    try {
+        const answer = await askPrinceAI('openai', arg);
+        reply(`🤖 *AI*\n\n${answer}`);
     } catch (e) {
         console.error('AI error:', e.message);
         reply(`❌ *AI error* • ${e.message}`);
