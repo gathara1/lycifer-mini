@@ -78,7 +78,7 @@ export default function Setup() {
         className="relative z-10 w-full max-w-md"
       >
         <div className="text-center mb-8">
-          <img src={LOGO} alt="TEDDY-XMD-MINI"
+          <img src={LOGO} alt="VØRAX MiniBot"
             className="w-14 h-14 rounded-xl object-cover mx-auto mb-5 ring-1 ring-white/10 shadow-premium" />
           <h1 className="text-2xl font-display font-bold text-white tracking-tight mb-1">
             First-run setup

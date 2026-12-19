@@ -50,10 +50,10 @@ export default function Login() {
         className="relative z-10 w-full max-w-md mx-4">
 
         <div className="text-center mb-8">
-          <img src={LOGO} alt="TEDDY-XMD-MINI"
+          <img src={LOGO} alt="VØRAX MiniBot"
             className="w-14 h-14 object-contain rounded-xl mx-auto mb-5 ring-1 ring-white/10 shadow-premium" />
           <h1 className="font-display font-bold text-2xl text-white tracking-tight">Welcome back</h1>
-          <p className="text-sm text-slate-400 mt-2">Sign in to your TEDDY-XMD-MINI account</p>
+          <p className="text-sm text-slate-400 mt-2">Sign in to your VØRAX MiniBot account</p>
         </div>
 
         <div className="glass rounded-2xl p-8">

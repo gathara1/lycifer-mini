@@ -24,7 +24,7 @@ function _connectionLive() {
 const isDbReady = () => _dbReady && _connectionLive();
 
 const MONGO_OPTS = {
-  dbName: process.env.MONGO_DB_NAME || 'teddyDb',
+  dbName: process.env.MONGO_DB_NAME || 'voraxDb',
   serverSelectionTimeoutMS: 15000,
   socketTimeoutMS:          60000,
   connectTimeoutMS:         20000,

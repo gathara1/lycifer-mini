@@ -16,7 +16,7 @@ const MatrixRain = () => {
     const ctx = canvas.getContext('2d');
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
-    const chars = '01アイウエオカキクケコCSP<>{}[]|=+*/\\TEDDY-XMD';
+    const chars = '01アイウエオカキクケコCSP<>{}[]|=+*/\\VØRAX';
     const fontSize = 13;
     const cols = Math.floor(canvas.width / fontSize);
     const drops = Array(cols).fill(1);
@@ -154,7 +154,7 @@ const HeroLogo3D = () => (
     <div className="hero-logo-3d-ring" />
     <div className="hero-logo-3d">
       <div className="hero-logo-3d-face">
-        <img src={HERO_IMG} alt="TEDDY-XMD-MINI" />
+        <img src={HERO_IMG} alt="VØRAX MiniBot" />
       </div>
     </div>
   </motion.div>
@@ -197,8 +197,8 @@ const PRICING = [
 ];
 
 const TESTIMONIALS = [
-  { name: 'Alex_X', role: 'Bot Developer', text: 'TEDDY-XMD-MINI transformed how I manage my bot infrastructure. Clean and easy to use.', rating: 5, color: '#22d3ee' },
-  { name: 'TeddyOps', role: 'Tech Lead', text: 'Best SaaS platform I\'ve ever used. The security features are unmatched in every way.', rating: 5, color: '#8b5cf6' },
+  { name: 'Alex_X', role: 'Bot Developer', text: 'VØRAX MiniBot transformed how I manage my bot infrastructure. Clean and easy to use.', rating: 5, color: '#22d3ee' },
+  { name: 'VØRAX_OPS', role: 'Tech Lead', text: 'Best SaaS platform I\'ve ever used. The security features are unmatched in every way.', rating: 5, color: '#8b5cf6' },
   { name: 'NexusOp', role: 'System Admin', text: 'Migrated 50+ numbers seamlessly. The admin panel is a complete game changer for teams.', rating: 5, color: '#a78bfa' },
 ];
 
@@ -266,7 +266,7 @@ export default function Landing() {
         className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 py-3.5 bg-[#0f1629]/92 backdrop-blur-xl border-b border-white/8"
         style={{ paddingTop: 'max(0.875rem, env(safe-area-inset-top))' }}>
         <div className="flex flex-col gap-0.5">
-          <div className="font-display font-bold text-[15px] text-white tracking-tight leading-none">TEDDY-XMD-MINI</div>
+          <div className="font-display font-bold text-[15px] text-white tracking-tight leading-none">VØRAX MiniBot</div>
           <div className="flex items-center gap-1.5 md:hidden">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_#34d399]" />
             <span className="text-[9px] font-semibold text-emerald-400 uppercase tracking-wider">Online</span>
@@ -368,7 +368,7 @@ export default function Landing() {
             <span className="block md:hidden">NEXT-GEN</span>
             <span className="block md:hidden text-cyan-400">BOT PLATFORM</span>
             <span className="hidden md:inline">
-              <GlitchText className="text-cyan-400">TEDDY-XMD</GlitchText>
+              <GlitchText className="text-cyan-400">VØRAX</GlitchText>
               <span className="text-white">SEC</span>
               <GlitchText className="text-violet-400">PRO</GlitchText>
             </span>
@@ -473,7 +473,7 @@ export default function Landing() {
             <p className="text-xs font-semibold text-emerald-400 mb-3 uppercase tracking-wider">Bot capabilities</p>
             <h2 className="font-display font-bold text-3xl sm:text-4xl mb-4"
               style={{ background: 'linear-gradient(135deg, #10b981, #6366f1)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
-              What TEDDY-XMD-MINI Can Do
+              What VØRAX MiniBot Can Do
             </h2>
             <div className="mt-3 h-px max-w-xs mx-auto bg-gradient-to-r from-transparent via-emerald-500/50 to-transparent" />
           </motion.div>
@@ -691,7 +691,7 @@ export default function Landing() {
             Ready to get started?
           </h2>
           <p className="text-slate-400 text-base mb-10 relative z-10 max-w-lg mx-auto">
-            Join thousands of operators using TEDDY-XMD-MINI to manage their bot infrastructure
+            Join thousands of operators using VØRAX MiniBot to manage their bot infrastructure
           </p>
           <Link to="/signup">
             <motion.button whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
@@ -706,13 +706,13 @@ export default function Landing() {
       <footer className="relative z-10 py-12 px-4 sm:px-8 bg-[#0f1629]/90 border-t border-white/8">
         <div className="max-w-6xl mx-auto flex flex-col items-center gap-6">
           <div className="flex items-center gap-3">
-            <img src={HERO_IMG} alt="TEDDY-XMD-MINI" className="w-9 h-9 object-cover rounded-xl ring-1 ring-white/10" />
-            <span className="font-display text-base font-semibold text-white">TEDDY-XMD-MINI</span>
+            <img src={HERO_IMG} alt="VØRAX MiniBot" className="w-9 h-9 object-cover rounded-xl ring-1 ring-white/10" />
+            <span className="font-display text-base font-semibold text-white">VØRAX MiniBot</span>
           </div>
           <div className="h-px w-40 bg-gradient-to-r from-transparent via-white/10 to-transparent" />
           <div className="text-center">
             <div className="text-sm text-slate-400 mb-1">
-              Powered by <span className="font-semibold text-white">Teddy Tech Inc</span>
+              Powered by <span className="font-semibold text-white">LYCIFER</span>
             </div>
             <div className="text-xs text-slate-500">
               For Premium Plans:{' '}
@@ -730,13 +730,13 @@ export default function Landing() {
             <Link to="/signup" className="text-sm text-slate-500 hover:text-white transition-colors">Sign up</Link>
           </div>
           <div className="text-xs text-slate-600 text-center">
-            © 2026 TEDDY-XMD-MINI — Professional Bot Management Platform
+            © 2026 VØRAX MiniBot — Professional Bot Management Platform
           </div>
           <div className="text-xs text-center text-slate-500">
             Web by{' '}
             <a href={DEVELOPER_LINK} target="_blank" rel="noreferrer"
               className="text-brand-400 hover:text-brand-300 transition-colors">
-              Teddy Tech Inc
+              LYCIFER
             </a>
           </div>
         </div>

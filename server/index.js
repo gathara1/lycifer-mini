@@ -94,14 +94,14 @@ if (!process.env.DATABASE_URL && process.env.DATABASE_PUBLIC_URL) {
 // (already secret) database URL so logins survive restarts; warn loudly.
 if (!process.env.JWT_SECRET && (process.env.MONGO_URL || process.env.DATABASE_URL)) {
   process.env.JWT_SECRET = require('crypto').createHash('sha256')
-    .update('teddyDb-jwt:' + (process.env.MONGO_URL || process.env.DATABASE_URL)).digest('hex');
+    .update('voraxDb-jwt:' + (process.env.MONGO_URL || process.env.DATABASE_URL)).digest('hex');
   console.warn('⚠️  JWT_SECRET not set — using a secret derived from the database URL. Set JWT_SECRET for best security.');
 }
 
 (function printStartupDiagnostics() {
   console.log('');
   console.log('╔══════════════════════════════════════════════════╗');
-  console.log('║           TEDDY-XMD-MINI — STARTUP CHECK            ║');
+  console.log('║           VØRAX MiniBot — STARTUP CHECK            ║');
   console.log('╚══════════════════════════════════════════════════╝');
   console.log('Node.js  :', process.version);
   console.log('Env      :', process.env.NODE_ENV || 'development');
@@ -514,7 +514,7 @@ app.get('/api/health', (req, res) => {
 
   res.json({
     status: 'online',
-    app: 'TEDDY-XMD-MINI',
+    app: 'VØRAX MiniBot',
     db: isDbReady() ? (process.env.MONGO_URL ? 'MongoDB' : 'PostgreSQL') : 'disconnected',
     sessions: sessionCount,
     uptime,
@@ -608,7 +608,7 @@ const server = app.listen(PORT, '0.0.0.0', () => {
   server.keepAliveTimeout = 65000;         // Heroku load balancer ke saath sync
   server.headersTimeout   = 66000;         // keepAliveTimeout se thoda zyada
 
-  console.log(`🚀 TEDDY-XMD-MINI API running on port ${PORT}`);
+  console.log(`🚀 VØRAX MiniBot API running on port ${PORT}`);
   startKeepAlive();
 
   // Start Telegram bot (OPTIONAL — only if TELEGRAM_BOT_TOKEN is set)

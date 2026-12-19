@@ -98,10 +98,10 @@ export default function Signup() {
         className="relative z-10 w-full max-w-md mx-4">
 
         <div className="text-center mb-8">
-          <img src={LOGO} alt="TEDDY-XMD-MINI"
+          <img src={LOGO} alt="VØRAX MiniBot"
             className="w-14 h-14 object-contain rounded-xl mx-auto mb-5 ring-1 ring-white/10 shadow-premium" />
           <h1 className="font-display font-bold text-2xl text-white tracking-tight">Create your account</h1>
-          <p className="text-sm text-slate-400 mt-2">Get started with TEDDY-XMD-MINI for free</p>
+          <p className="text-sm text-slate-400 mt-2">Get started with VØRAX MiniBot for free</p>
         </div>
 
         <div className="glass-purple rounded-2xl p-8">
