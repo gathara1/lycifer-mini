@@ -5,7 +5,7 @@ import axios from 'axios';
 import toast from 'react-hot-toast';
 import { useAuth } from '../contexts/AuthContext';
 
-const LOGO = 'https://i.ibb.co/hxHJKd6f/8f812382e310.jpg';
+const LOGO = 'https://files.catbox.moe/d84xgw.png';
 
 const AmbientBg = () => (
   <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
