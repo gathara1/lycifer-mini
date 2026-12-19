@@ -22,7 +22,10 @@ const {
     Boom
 } = require('@hapi/boom')
 const EventEmitter = require('events');
-const crypto = require('crypto');
+const crypto = require('crypto')
+// Pending 440 conflict-exit timers — keyed by clean number, module-level
+// so they survive tracker-object replacement during reconnect.
+const _conflictExitTimers = new Map();;
 const PhoneNumber = require('awesome-phonenumber')
 let phoneNumber = process.env.BOT_NUMBER || process.argv[2] || "";
 // Always enable pairing-code mode — actual number comes from startpairing(nexusDevNumber) arg
@@ -1271,7 +1274,16 @@ async function _startpairing(nexusDevNumber, options = {}) {
         const { connection, lastDisconnect } = update;
         const tracker = rentbotTracker.get(nexusDevNumber);
         // Ignore late events from a socket superseded by a newer reconnect.
-        if (!tracker || tracker.connection !== nexus) return;
+        // Exception: the "open" event after a 440 conflict — tracker.connection
+        // was set to null during the close handler, so the strict check would
+        // block the new socket's open and prevent cancelling the 440 exit timer.
+        if (!tracker) return;
+        if (update.connection !== 'open' && tracker.connection && tracker.connection !== nexus) return;
+        if (update.connection === 'open' && tracker.connection === null) {
+            // Tracker's connection was nulled by 440 close — this is the
+            // reconnect socket. Re-attach it so the rest of the handler works.
+            tracker.connection = nexus;
+        }
 
         if (connection === "close") {
             // ✅ Always clear old watchdog before any reconnect attempt
@@ -1367,18 +1379,17 @@ async function _startpairing(nexusDevNumber, options = {}) {
                 // Isolated mode exits so the supervisor owns the replacement;
                 // flat mode queues one guarded retry after the settle window.
                 if (global.__ISOLATED_BOT) {
-                    // Save timer on tracker so a successful reconnect can cancel it.
-                    // Without this, a 440 followed by reconnect still exits 30s later.
-                    if (tracker.conflictExitTimer) clearTimeout(tracker.conflictExitTimer);
-                    console.log(`[${nexusDevNumber}] 440 → scheduling conflictExitTimer (30s)`);
-                    tracker.conflictExitTimer = setTimeout(() => {
-                        if (tracker.disconnected) {
-                            if (typeof global._botRunnerExit === 'function') global._botRunnerExit(440);
-                            else process.exit(440);
-                        } else {
-                            console.log(`[${nexusDevNumber}] Conflict exit skipped — socket reconnected before 30s`);
-                        }
-                    }, 30_000);
+                    // Store in module-level Map — tracker may be replaced during
+                    // reconnect, so tracker-scoped state is lost between close and open.
+                    if (_conflictExitTimers.has(nexusDevNumber)) {
+                        clearTimeout(_conflictExitTimers.get(nexusDevNumber));
+                    }
+                    console.log(`[${nexusDevNumber}] 440 → scheduling conflictExitTimer (30s) [Map]`);
+                    _conflictExitTimers.set(nexusDevNumber, setTimeout(() => {
+                        _conflictExitTimers.delete(nexusDevNumber);
+                        if (typeof global._botRunnerExit === 'function') global._botRunnerExit(440);
+                        else process.exit(440);
+                    }, 30_000));
                 } else {
                     setTimeout(() => {
                         const current = rentbotTracker.get(nexusDevNumber);
@@ -1538,10 +1549,12 @@ async function _startpairing(nexusDevNumber, options = {}) {
         } else if (connection === "open") {
             console.log(chalk.bgGreen.black(`✅ Connected: ${nexusDevNumber}`));
             // Cancel any pending 440 conflict-exit timer — we reconnected.
-            if (tracker.conflictExitTimer) {
-                console.log(`[${nexusDevNumber}] ✅ 440 conflictExitTimer CANCELLED — reconnect succeeded`);
-                clearTimeout(tracker.conflictExitTimer);
-                tracker.conflictExitTimer = null;
+            if (_conflictExitTimers.has(nexusDevNumber)) {
+                console.log(`[${nexusDevNumber}] ✅ 440 timer CANCELLED on reconnect`);
+                clearTimeout(_conflictExitTimers.get(nexusDevNumber));
+                _conflictExitTimers.delete(nexusDevNumber);
+            } else {
+                console.log(`[${nexusDevNumber}] [open] no 440 timer pending`);
             }
             tracker.retryCount = 0;
             tracker.disconnected = false;
