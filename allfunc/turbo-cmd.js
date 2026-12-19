@@ -31,11 +31,11 @@ function buildMenuText({ pushname, prefix, sender, botMode, totalCommands }) {
     const ram = `${((os.totalmem() - os.freemem()) / 1073741824).toFixed(1)}GB / ${(os.totalmem() / 1073741824).toFixed(1)}GB`;
     const senderTag = String(sender || '').split('@')[0].split(':')[0];
 
-    return `┏━━◆ *TEDDY-XMD - 𝐌𝐀𝐈𝐍 𝐌𝐄𝐍𝐔* ◆━━┓
+    return `┏━━◆ *VØRAX MiniBot - 𝐌𝐀𝐈𝐍 𝐌𝐄𝐍𝐔** ◆━━┓
 ┃ ⧎ ʜᴇʟʟᴏ  ${pushname}
-┃ ⧎ ʙᴏᴛ ɴᴀᴍᴇ 「 *TEDDY-XMD* 」
+┃ ⧎ ʙᴏᴛ ɴᴀᴍᴇ 「 *VØRAX MiniBot* 」
 ┃ ⧎ ᴠᴇʀsɪᴏɴ : *1.1*
-┃ ⧎ ᴏᴡɴᴇʀ : *GAME CHANGER*
+┃ ⧎ ᴏᴡɴᴇʀ : *𝑳𝒀𝑪𝑰𝑭𝑬𝑹*
 ┃ ⧎ ᴍᴏᴅᴇ : *${botMode}*
 ┃ ⧎ ʀᴜɴᴛɪᴍᴇ : ${uptime}
 ┃ ⧎ ᴘʀᴇғɪx : 「 ${prefix} 」
@@ -44,11 +44,11 @@ function buildMenuText({ pushname, prefix, sender, botMode, totalCommands }) {
 ┃ *${greeting}*, @${senderTag}
 ┗━━━━━━━━━━━━━━━━━━━━┛
 
-┏━━◆ *TEDDY-XMD - 𝐌𝐄𝐍𝐔 𝐂𝐀𝐓𝐄𝐆𝐎𝐑𝐈𝐄𝐒* ◆━━┓
+┏━━◆ *VØRAX MiniBot - 𝐌𝐄𝐍𝐔 𝐂𝐀𝐓𝐄𝐆𝐎𝐑𝐈𝐄𝐒** ◆━━┓
 ${_menuCategories(prefix, false)}
 ┗━━━━━━━━━━━━━━━━━━━━┛
 
-⚙️ *Powered by ❖ 𝐂𝐘𝐁𝐄𝐑 𝐒𝐄𝐂 𝐏𝐑𝐎 ❖* | © 2026`;
+⚙️ *Powered by ❖ 𝑳𝒀𝑪𝑰𝑭𝑬𝑹 ❖* | © 2026`;
 }
 
 // NOTE: 'menu' and 'cyber' removed from turbo set.
@@ -95,12 +95,12 @@ async function tryTurboCommand(devtrust, m, ctx) {
 
     if (cmd === 'ping' || cmd === 'speed') {
         const _t1 = Date.now();
-        await send({ text: `⚡ *TEDDY-XMD Ping*\n\n📡 Calculating...` });
+        await send({ text: `⚡ *VØRAX MiniBot Ping*\n\n📡 Calculating...` });
         const _ms = Date.now() - _t1;
         const up = process.uptime();
         const h = Math.floor(up / 3600);
         const min = Math.floor((up % 3600) / 60);
-        await send({ text: `⚡ *TEDDY-XMD BOT - PING*\n\n📡 Response: *${_ms}ms*\n⏱ Uptime: ${h}h ${min}m\n✅ Bot is Online!` });
+        await send({ text: `⚡ *VØRAX MiniBot - PING*\n\n📡 Response: *${_ms}ms*\n⏱ Uptime: ${h}h ${min}m\n✅ Bot is Online!` });
         return true;
     }
 
@@ -109,7 +109,7 @@ async function tryTurboCommand(devtrust, m, ctx) {
         const h = Math.floor(up / 3600);
         const min = Math.floor((up % 3600) / 60);
         const sec = Math.floor(up % 60);
-        await send({ text: `✅ *TEDDY-XMD BOT ALIVE*\n\n⏱ Uptime: ${h}h ${min}m ${sec}s\n🤖 Mode: ${ctx.botMode || 'PUBLIC'}` });
+        await send({ text: `✅ *VØRAX MiniBot ALIVE*\n\n⏱ Uptime: ${h}h ${min}m ${sec}s\n🤖 Mode: ${ctx.botMode || 'PUBLIC'}` });
         return true;
     }
 
