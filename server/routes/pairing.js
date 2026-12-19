@@ -16,6 +16,7 @@ async function requirePairingOwner(req, res, next) {
     const { isNumberOwnedByUser } = require('../db-service');
     console.log(`[Pairing][debug] req.user.id=${req.user.id} req.user._id=${req.user._id} clean=${clean}`);
     console.log(`[Pairing][debug] id=${req.user.id} _id=${req.user._id} clean=${clean}`);
+    console.log(`[Pairing][debug] id=${req.user.id} _id=${req.user._id} clean=${clean}`);
     let owned = await isNumberOwnedByUser(clean, req.user.id);
     if (!owned) {
       try {
