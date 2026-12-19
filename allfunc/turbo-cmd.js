@@ -31,7 +31,7 @@ function buildMenuText({ pushname, prefix, sender, botMode, totalCommands }) {
     const ram = `${((os.totalmem() - os.freemem()) / 1073741824).toFixed(1)}GB / ${(os.totalmem() / 1073741824).toFixed(1)}GB`;
     const senderTag = String(sender || '').split('@')[0].split(':')[0];
 
-    return `┏━━◆ *VØRAX MiniBot - 𝐌𝐀𝐈𝐍 𝐌𝐄𝐍𝐔** ◆━━┓
+    return `┏━━◆ *VØRAX MiniBot - 𝐌𝐀𝐈𝐍 𝐌𝐄𝐍𝐔* ◆━━┓
 ┃ ⧎ ʜᴇʟʟᴏ  ${pushname}
 ┃ ⧎ ʙᴏᴛ ɴᴀᴍᴇ 「 *VØRAX MiniBot* 」
 ┃ ⧎ ᴠᴇʀsɪᴏɴ : *1.1*
@@ -44,7 +44,7 @@ function buildMenuText({ pushname, prefix, sender, botMode, totalCommands }) {
 ┃ *${greeting}*, @${senderTag}
 ┗━━━━━━━━━━━━━━━━━━━━┛
 
-┏━━◆ *VØRAX MiniBot - 𝐌𝐄𝐍𝐔 𝐂𝐀𝐓𝐄𝐆𝐎𝐑𝐈𝐄𝐒** ◆━━┓
+┏━━◆ *VØRAX MiniBot - 𝐌𝐄𝐍𝐔 𝐂𝐀𝐓𝐄𝐆𝐎𝐑𝐈𝐄𝐒* ◆━━┓
 ${_menuCategories(prefix, false)}
 ┗━━━━━━━━━━━━━━━━━━━━┛
 
