@@ -147,11 +147,15 @@ async function startBotFor(clean) {
   // Pairing is not complete until the real command socket reports ready.
   const service = require('../server/db-service');
   const deadline = Date.now() + 90_000;
+  const startedAt = Date.now();
   while (Date.now() < deadline) {
     const sessions = await service.getBotSessionsByNumbers([clean]).catch(() => ({}));
     const session = sessions?.[clean];
     if (session?.commandReady === true && session?.connectionStatus === 'CONNECTED') return true;
-    if (session?.connectionStatus === 'LOGGED_OUT' || session?.connectionStatus === 'ERROR') {
+    if (session?.connectionStatus === 'LOGGED_OUT') {
+      throw new Error(session?.lastErrorMessage || `Bot +${clean} logged out`);
+    }
+    if (session?.connectionStatus === 'ERROR' && (Date.now() - startedAt) > 20_000) {
       throw new Error(session?.lastErrorMessage || `Bot +${clean} failed to connect`);
     }
     await sleep(1500);
