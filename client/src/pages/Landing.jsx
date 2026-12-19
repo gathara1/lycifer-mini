@@ -2,11 +2,11 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 
-const HERO_IMG = 'https://i.ibb.co/hxHJKd6f/8f812382e310.jpg';
-const CONTACT = '+254799963583';
-const WHATSAPP_CHANNEL = 'https://whatsapp.com/channel/0029VbBXuGe4yltMLngL582d';
-const WHATSAPP_GROUP = 'https://chat.whatsapp.com/CLClgqJIC59GrcI4sRzLu8';
-const DEVELOPER_LINK = 'https://whatsapp.com/channel/0029VbBXuGe4yltMLngL582d';
+const HERO_IMG = 'https://files.catbox.moe/d84xgw.png';
+const CONTACT = '+254735638957';
+const WHATSAPP_CHANNEL = 'https://chat.whatsapp.com/KmbpGSw41KT09ohFetNdHA';
+const WHATSAPP_GROUP = 'https://chat.whatsapp.com/KmbpGSw41KT09ohFetNdHA';
+const DEVELOPER_LINK = 'https://chat.whatsapp.com/KmbpGSw41KT09ohFetNdHA';
 
 const MatrixRain = () => {
   const canvasRef = useRef(null);
@@ -369,8 +369,7 @@ export default function Landing() {
             <span className="block md:hidden text-cyan-400">BOT PLATFORM</span>
             <span className="hidden md:inline">
               <GlitchText className="text-cyan-400">VØRAX</GlitchText>
-              <span className="text-white">SEC</span>
-              <GlitchText className="text-violet-400">PRO</GlitchText>
+              <span className="text-white"> MiniBot</span>
             </span>
           </motion.h1>
 
