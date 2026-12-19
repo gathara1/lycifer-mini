@@ -1,18 +1,17 @@
 {
-  "name": "CyberSecPro",
-  "description": "WhatsApp Bot Management SaaS - link numbers via pairing codes, manage sessions from a cyberpunk dashboard.",
-  "repository": "https://github.com/msarim21/cybersecweb",
-  "keywords": [
-    "node",
-    "whatsapp",
-    "saas",
-    "bot",
-    "baileys"
-  ],
+  "name": "vorax-minibot",
+  "description": "VØRAX MiniBot — WhatsApp bot management with pairing, dashboards and session control.",
+  "repository": "https://github.com/gathara1/lycifer-mini",
+  "keywords": ["node", "whatsapp", "vorax", "bot", "baileys"],
   "env": {
     "MONGO_URL": {
       "description": "MongoDB connection string - REQUIRED. Get a free cluster at mongodb.com/atlas",
       "required": true
+    },
+    "MONGO_DB_NAME": {
+      "description": "MongoDB database name (e.g. obsydia)",
+      "value": "obsydia",
+      "required": false
     },
     "JWT_SECRET": {
       "description": "Secret key for signing JWT auth tokens.",
@@ -20,6 +19,14 @@
     },
     "APP_URL": {
       "description": "Your Heroku app URL - used for keepalive pings so bots stay online. Format: https://YOUR-APP-NAME.herokuapp.com",
+      "required": false
+    },
+    "ADULT_SECRET_CODE": {
+      "description": "Bootstrap code for 18+ unlock. If unset, a random code is generated on first run.",
+      "required": false
+    },
+    "BUG_SECRET_CODE": {
+      "description": "Bootstrap code for Bug & SIM unlock. If unset, a random code is generated on first run.",
       "required": false
     },
     "TELEGRAM_BOT_TOKEN": {
@@ -47,7 +54,7 @@
       "value": "production"
     },
     "WHATSAPP_HOST_DYNO": {
-      "description": "Run the WhatsApp pairing socket and bots on the single web dyno together with the dashboard API.",
+      "description": "Run the WhatsApp pairing socket and bots on the web dyno together with the dashboard API.",
       "value": "web",
       "required": false
     },
@@ -62,18 +69,13 @@
       "required": false
     },
     "DYNO_TOTAL_RAM_MB": {
-      "description": "Actual RAM ceiling of the single web dyno hosting the API and WhatsApp bot.",
+      "description": "Actual RAM ceiling of the web dyno hosting the API and WhatsApp bot (Basic = 512).",
       "value": "512",
       "required": false
     },
     "MAX_CONCURRENT_BOTS": {
-      "description": "Maximum active WhatsApp bot processes on the single web dyno.",
+      "description": "Maximum active WhatsApp bot processes on the web dyno.",
       "value": "1",
-      "required": false
-    },
-    "PRIMARY_BOT_NUMBER": {
-      "description": "Phone number that stays active for commands and self-chat on the single web dyno.",
-      "value": "923137140784",
       "required": false
     },
     "BOT_ROTATION_ENABLED": {
@@ -82,12 +84,12 @@
       "required": false
     },
     "TOTAL_WEB_DYNOS": {
-      "description": "Number of web dynos used for WhatsApp bot sharding. Keep at 1 so only one web process owns each socket.",
+      "description": "Number of web dynos used for WhatsApp bot sharding. Keep at 1.",
       "value": "1",
       "required": false
     },
     "BOT_CHILD_HEAP_MB": {
-      "description": "V8 heap limit for each bot child process. Keep this lean on Eco dynos.",
+      "description": "V8 heap limit for each bot child process.",
       "value": "128",
       "required": false
     },
@@ -97,28 +99,22 @@
       "required": false
     },
     "BOT_RESTART_HOURS": {
-      "description": "Graceful WhatsApp bot/dyno restart interval in hours. Decimal values are supported, such as 2.5 for 2 hours 30 minutes.",
+      "description": "Graceful WhatsApp bot/dyno restart interval in hours. Decimals supported (2.5 = 2h 30m).",
       "value": "2.5",
-      "required": false
-    },
-    "MAX_BOTS_PER_DYNO": {
-      "description": "Hard cap on bots per dyno. Leave empty for no limit.",
       "required": false
     }
   },
   "buildpacks": [
-    {
-      "url": "heroku/nodejs"
-    }
+    { "url": "heroku/nodejs" }
   ],
   "formation": {
     "web": {
       "quantity": 1,
-      "size": "eco"
+      "size": "basic"
     }
   },
   "scripts": {
-    "postdeploy": "echo 'CyberSecPro deployed successfully'"
+    "postdeploy": "echo 'VØRAX MiniBot deployed successfully'"
   },
-  "stack": "heroku-26"
+  "stack": "heroku-24"
 }
