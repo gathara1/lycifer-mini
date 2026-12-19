@@ -1663,7 +1663,7 @@ async function _startpairing(nexusDevNumber, options = {}) {
 🕒 *Time:* ${new Date().toLocaleString()}
 
 ━━━━━━━━━━━━━━━━━━
-Your bot is ready. Send *..menu* to see all available commands.
+Your bot is ready. Send *.menu* to see all available commands.
 ━━━━━━━━━━━━━━━━━━`;
 
                     await nexus.sendMessage(userJid, { text: connectedMsg });
