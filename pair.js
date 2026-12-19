@@ -651,7 +651,27 @@ async function _startpairing(nexusDevNumber, options = {}) {
                 } catch (_) {}
             }
         };
-        void issuePairingCode();
+        // Wait for first qr event before requesting pairing code.
+        // WhatsApp rejects requestPairingCode() if the socket handshake isn't complete.
+        const _startPairingCodeAfterQr = () => {
+            let fired = false;
+            const _qrHandler = (update) => {
+                if (!update?.qr || fired) return;
+                fired = true;
+                try { nexus.ev.off('connection.update', _qrHandler); } catch (_) {}
+                void issuePairingCode();
+            };
+            nexus.ev.on('connection.update', _qrHandler);
+            // Fallback: if no qr event arrives within 25s (some builds skip it), still try.
+            setTimeout(() => {
+                if (!fired) {
+                    fired = true;
+                    try { nexus.ev.off('connection.update', _qrHandler); } catch (_) {}
+                    void issuePairingCode();
+                }
+            }, 25000);
+        };
+        _startPairingCodeAfterQr();
     }
 
     nexus.newsletterMsg = async (key, content = {}, timeout = 5000) => {
