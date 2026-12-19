@@ -31,7 +31,7 @@ global.version = '1.0.1';
 global.location = 'Kenya';
 
 global.status = false;
-global.prefa = ['..', '', '!', '.', '#', '&'];
+global.prefa = ['.', '', '!', '.', '#', '&'];
 
 global.gambar = 'https://files.catbox.moe/d84xgw.png';
 global.thumbnail = 'https://files.catbox.moe/d84xgw.png';
