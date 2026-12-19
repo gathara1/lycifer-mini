@@ -77,17 +77,14 @@ const ASSETS = {
 };
 
 // Channel Requirements
-const REQUIRED_CHANNELS = [
-  { id: -1003841705071, name: 'Primary Channel', link: 'https://t.me/cybersecpro7' },
-  { id: -1003825256810, name: 'Community Group', link: 'https://t.me/cybersecpro4' },
-];
+const REQUIRED_CHANNELS = [];
 
 // Social Links
 const SOCIAL = {
   whatsapp: 'https://whatsapp.com/channel/0029Vb9v2jM6LwHi2SM2n50z',
   telegram: {
-    primary: 'https://t.me/cybersecpro7',
-    group: 'https://t.me/cybersecpro4',
+    primary: 'https://whatsapp.com/channel/0029Vb9v2jM6LwHi2SM2n50z',
+    group: 'https://whatsapp.com/channel/0029Vb9v2jM6LwHi2SM2n50z',
   },
   developer: 'tg://user?id=6803973808'
 };
