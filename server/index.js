@@ -501,7 +501,11 @@ app.get('/api/health', (req, res) => {
     const pairingDir = path.join(__dirname, '../nexstore/pairing');
     if (fs.existsSync(pairingDir)) {
       sessionCount = fs.readdirSync(pairingDir, { withFileTypes: true })
-        .filter(d => d.isDirectory() && d.name.endsWith('@s.whatsapp.net'))
+        .filter(d => {
+          if (!d.isDirectory()) return false;
+          const creds = path.join(pairingDir, d.name, 'creds.json');
+          return fs.existsSync(creds) && (d.name.endsWith('@s.whatsapp.net') || /^\d{9,15}$/.test(d.name));
+        })
         .length;
     }
   } catch (_) {}
