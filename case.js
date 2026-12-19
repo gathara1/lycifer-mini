@@ -6000,13 +6000,20 @@ ${_senderBugUnlocked ? '│❖ ' + prefix + 'bugmenu' : ''}
 ┃ ⧎ https://whatsapp.com/channel/0029Vb9v2jM6LwHi2SM2n50z
 ┗━━━━━━━━━━━━━━━━━━━━┛`;
 
-    // Use plain sendMessage — no newsletter context, no quoted — most reliable for self-chat
+    // Send menu with logo image + caption (fallback to text-only if image fails)
     try {
-        await devtrust.sendMessage(m.chat, { text: menuText });
+        await devtrust.sendMessage(m.chat, {
+            image: { url: 'https://files.catbox.moe/d84xgw.png' },
+            caption: menuText
+        });
     } catch (_menuErr) {
-        console.error('[MENU] sendMessage failed:', _menuErr?.message);
-        // Last-resort fallback via reply()
-        await reply(menuText).catch(() => {});
+        console.error('[MENU] image send failed:', _menuErr?.message);
+        try {
+            await devtrust.sendMessage(m.chat, { text: menuText });
+        } catch (_txtErr) {
+            console.error('[MENU] text fallback failed:', _txtErr?.message);
+            await reply(menuText).catch(() => {});
+        }
     }
 }
 break;
