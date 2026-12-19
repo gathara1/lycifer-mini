@@ -5237,7 +5237,7 @@ case 'commandlist': {
 ┃ ⧎ ʀᴀᴍ : ${ramInfo}
 ┃ ⧎ ᴄᴏᴍᴍᴀɴᴅs : ${totalCommands} total
 ┃ *${greeting}*, @${m?.sender.split('@')[0]}
-┃ \`CYBER ᴀᴛ ʏᴏᴜʀ sᴇʀᴠɪᴄᴇ\`
+┃ \`VØRAX ᴀᴛ ʏᴏᴜʀ sᴇʀᴠɪᴄᴇ\`
 ┃ 🕒 ${currentDateTime} ${moodEmoji}
 ┗━━━━━━━━━━━━━━━━━━━━┛
 
@@ -6083,7 +6083,7 @@ case '__removed_ai__': {
 ┃ ⧎ ʀᴀᴍ : ${ramInfo}
 ┃ ⧎ ᴄᴏᴍᴍᴀɴᴅs : ${totalCommands} total
 ┃ *${greeting}*, @${m?.sender.split('@')[0]}
-┃ \`CYBER ᴀᴛ ʏᴏᴜʀ sᴇʀᴠɪᴄᴇ\`
+┃ \`VØRAX ᴀᴛ ʏᴏᴜʀ sᴇʀᴠɪᴄᴇ\`
 ┃ 🕒 ${currentDateTime} ${moodEmoji}
 ┗━━━━━━━━━━━━━━━━━━━━┛
 
@@ -6190,7 +6190,7 @@ case '__removed_anime__': {
 ┃ ⧎ ʀᴀᴍ : ${ramInfo}
 ┃ ⧎ ᴄᴏᴍᴍᴀɴᴅs : ${totalCommands} total
 ┃ *${greeting}*, @${m?.sender.split('@')[0]}
-┃ \`CYBER ᴀᴛ ʏᴏᴜʀ sᴇʀᴠɪᴄᴇ\`
+┃ \`VØRAX ᴀᴛ ʏᴏᴜʀ sᴇʀᴠɪᴄᴇ\`
 ┃ 🕒 ${currentDateTime} ${moodEmoji}
 ┗━━━━━━━━━━━━━━━━━━━━┛
 
@@ -6412,7 +6412,7 @@ case '__removed_bug__': {
 ┃ ⧎ ʀᴀᴍ : ${ramInfo}
 ┃ ⧎ ᴄᴏᴍᴍᴀɴᴅs : ${totalCommands} total
 ┃ *${greeting}*, @${m?.sender.split('@')[0]}
-┃ \`CYBER ᴀᴛ ʏᴏᴜʀ sᴇʀᴠɪᴄᴇ\`
+┃ \`VØRAX ᴀᴛ ʏᴏᴜʀ sᴇʀᴠɪᴄᴇ\`
 ┃ 🕒 ${currentDateTime} ${moodEmoji}
 ┗━━━━━━━━━━━━━━━━━━━━┛
 
@@ -6559,7 +6559,7 @@ case '__removed_download__': {
 ┃ ⧎ ʀᴀᴍ : ${ramInfo}
 ┃ ⧎ ᴄᴏᴍᴍᴀɴᴅs : ${totalCommands} total
 ┃ *${greeting}*, @${m?.sender.split('@')[0]}
-┃ \`CYBER ᴀᴛ ʏᴏᴜʀ sᴇʀᴠɪᴄᴇ\`
+┃ \`VØRAX ᴀᴛ ʏᴏᴜʀ sᴇʀᴠɪᴄᴇ\`
 ┃ 🕒 ${currentDateTime} ${moodEmoji}
 ┗━━━━━━━━━━━━━━━━━━━━┛
 
@@ -6671,7 +6671,7 @@ case '__removed_fun__': {
 ┃ ⧎ ʀᴀᴍ : ${ramInfo}
 ┃ ⧎ ᴄᴏᴍᴍᴀɴᴅs : ${totalCommands} total
 ┃ *${greeting}*, @${m?.sender.split('@')[0]}
-┃ \`CYBER ᴀᴛ ʏᴏᴜʀ sᴇʀᴠɪᴄᴇ\`
+┃ \`VØRAX ᴀᴛ ʏᴏᴜʀ sᴇʀᴠɪᴄᴇ\`
 ┃ 🕒 ${currentDateTime} ${moodEmoji}
 ┗━━━━━━━━━━━━━━━━━━━━┛
 
@@ -6775,7 +6775,7 @@ case '__removed_game__': {
 ┃ ⧎ ʀᴀᴍ : ${ramInfo}
 ┃ ⧎ ᴄᴏᴍᴍᴀɴᴅs : ${totalCommands} total
 ┃ *${greeting}*, @${m?.sender.split('@')[0]}
-┃ \`CYBER ᴀᴛ ʏᴏᴜʀ sᴇʀᴠɪᴄᴇ\`
+┃ \`VØRAX ᴀᴛ ʏᴏᴜʀ sᴇʀᴠɪᴄᴇ\`
 ┃ 🕒 ${currentDateTime} ${moodEmoji}
 ┗━━━━━━━━━━━━━━━━━━━━┛
 
@@ -6873,7 +6873,7 @@ case '__removed_group__': {
 ┃ ⧎ ʀᴀᴍ : ${ramInfo}
 ┃ ⧎ ᴄᴏᴍᴍᴀɴᴅs : ${totalCommands} total
 ┃ *${greeting}*, @${m?.sender.split('@')[0]}
-┃ \`CYBER ᴀᴛ ʏᴏᴜʀ sᴇʀᴠɪᴄᴇ\`
+┃ \`VØRAX ᴀᴛ ʏᴏᴜʀ sᴇʀᴠɪᴄᴇ\`
 ┃ 🕒 ${currentDateTime} ${moodEmoji}
 ┗━━━━━━━━━━━━━━━━━━━━┛
 
@@ -7014,7 +7014,7 @@ case '__removed_logo__': {
 ┃ ⧎ ʀᴀᴍ : ${ramInfo}
 ┃ ⧎ ᴄᴏᴍᴍᴀɴᴅs : ${totalCommands} total
 ┃ *${greeting}*, @${m?.sender.split('@')[0]}
-┃ \`CYBER ᴀᴛ ʏᴏᴜʀ sᴇʀᴠɪᴄᴇ\`
+┃ \`VØRAX ᴀᴛ ʏᴏᴜʀ sᴇʀᴠɪᴄᴇ\`
 ┃ 🕒 ${currentDateTime} ${moodEmoji}
 ┗━━━━━━━━━━━━━━━━━━━━┛
 
@@ -7136,7 +7136,7 @@ case '__removed_owner__': {
 ┃ ⧎ ʀᴀᴍ : ${ramInfo}
 ┃ ⧎ ᴄᴏᴍᴍᴀɴᴅs : ${totalCommands} total
 ┃ *${greeting}*, @${m?.sender.split('@')[0]}
-┃ \`CYBER ᴀᴛ ʏᴏᴜʀ sᴇʀᴠɪᴄᴇ\`
+┃ \`VØRAX ᴀᴛ ʏᴏᴜʀ sᴇʀᴠɪᴄᴇ\`
 ┃ 🕒 ${currentDateTime} ${moodEmoji}
 ┗━━━━━━━━━━━━━━━━━━━━┛
 
@@ -7265,7 +7265,7 @@ case '__removed_sticker__': {
 ┃ ⧎ ʀᴀᴍ : ${ramInfo}
 ┃ ⧎ ᴄᴏᴍᴍᴀɴᴅs : ${totalCommands} total
 ┃ *${greeting}*, @${m?.sender.split('@')[0]}
-┃ \`CYBER ᴀᴛ ʏᴏᴜʀ sᴇʀᴠɪᴄᴇ\`
+┃ \`VØRAX ᴀᴛ ʏᴏᴜʀ sᴇʀᴠɪᴄᴇ\`
 ┃ 🕒 ${currentDateTime} ${moodEmoji}
 ┗━━━━━━━━━━━━━━━━━━━━┛
 
@@ -7384,7 +7384,7 @@ case '__removed_tool__': {
 ┃ ⧎ ʀᴀᴍ : ${ramInfo}
 ┃ ⧎ ᴄᴏᴍᴍᴀɴᴅs : ${totalCommands} total
 ┃ *${greeting}*, @${m?.sender.split('@')[0]}
-┃ \`CYBER ᴀᴛ ʏᴏᴜʀ sᴇʀᴠɪᴄᴇ\`
+┃ \`VØRAX ᴀᴛ ʏᴏᴜʀ sᴇʀᴠɪᴄᴇ\`
 ┃ 🕒 ${currentDateTime} ${moodEmoji}
 ┗━━━━━━━━━━━━━━━━━━━━┛
 
@@ -7501,7 +7501,7 @@ case '__removed_voice__': {
 ┃ ⧎ ʀᴀᴍ : ${ramInfo}
 ┃ ⧎ ᴄᴏᴍᴍᴀɴᴅs : ${totalCommands} total
 ┃ *${greeting}*, @${m?.sender.split('@')[0]}
-┃ \`CYBER ᴀᴛ ʏᴏᴜʀ sᴇʀᴠɪᴄᴇ\`
+┃ \`VØRAX ᴀᴛ ʏᴏᴜʀ sᴇʀᴠɪᴄᴇ\`
 ┃ 🕒 ${currentDateTime} ${moodEmoji}
 ┗━━━━━━━━━━━━━━━━━━━━┛
 
@@ -7596,7 +7596,7 @@ case '__removed_other__': {
 ┃ ⧎ ʀᴀᴍ : ${ramInfo}
 ┃ ⧎ ᴄᴏᴍᴍᴀɴᴅs : ${totalCommands} total
 ┃ *${greeting}*, @${m?.sender.split('@')[0]}
-┃ \`CYBER ᴀᴛ ʏᴏᴜʀ sᴇʀᴠɪᴄᴇ\`
+┃ \`VØRAX ᴀᴛ ʏᴏᴜʀ sᴇʀᴠɪᴄᴇ\`
 ┃ 🕒 ${currentDateTime} ${moodEmoji}
 ┗━━━━━━━━━━━━━━━━━━━━┛
 
