@@ -6,10 +6,10 @@ import toast from 'react-hot-toast';
 import { useAuth } from '../contexts/AuthContext';
 import * as THREE from 'three';
 
-const LOGO = 'https://i.ibb.co/hxHJKd6f/8f812382e310.jpg';
+const LOGO = 'https://files.catbox.moe/d84xgw.png';
 
 
-// ── TEDDY-XMD PULSE — Dramatic 3D Live Graph ────────────────────────────────────
+// ── VØRAX MiniBot PULSE — Dramatic 3D Live Graph ────────────────────────────────────
 const TAB_CONFIG = {
   overview: { label: 'TOTAL USERS',      subLabel: 'Platform Growth',  color: '#00f5ff', hex: 0x00f5ff, fetch: () => axios.get('/api/admin/stats').then(r => r.data.totalUsers   || 0) },
   users:    { label: 'ONLINE USERS',     subLabel: 'Active Right Now', color: '#8b5cf6', hex: 0x8b5cf6, fetch: () => axios.get('/api/admin/stats').then(r => r.data.onlineUsers  || 0) },
@@ -1161,7 +1161,7 @@ Ye action immediately apply hoga.`)) return;
         <div className="p-5 pt-6 border-b border-white/8">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <img src={LOGO} className="w-9 h-9 rounded-xl object-cover ring-1 ring-white/10" alt="CSP" />
+              <img src={LOGO} className="w-9 h-9 rounded-xl object-cover ring-1 ring-white/10" alt="VØRAX" />
               <div>
                 <div className="font-display text-xs font-bold text-violet-400">Admin</div>
                 <div className="font-display text-xs font-semibold text-white">Control</div>
@@ -1229,7 +1229,7 @@ Ye action immediately apply hoga.`)) return;
               className="w-9 h-9 rounded-xl flex items-center justify-center lg:hidden bg-violet-500/10 border border-violet-500/20 text-violet-400 hover:bg-violet-500/15 transition-all">☰</button>
             <div>
               <div className="font-display text-sm font-semibold text-white">Admin Control Center</div>
-              <div className="text-[11px] text-slate-500">TEDDY-XMD-MINI — Classified Access</div>
+              <div className="text-[11px] text-slate-500">VØRAX MiniBot — Classified Access</div>
             </div>
           </div>
           <div className="flex items-center gap-3">
