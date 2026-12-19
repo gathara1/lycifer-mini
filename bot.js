@@ -84,7 +84,7 @@ const REQUIRED_CHANNELS = [
 
 // Social Links
 const SOCIAL = {
-  whatsapp: 'https://whatsapp.com/channel/0029Vb73zJg29757363CTA0a',
+  whatsapp: 'https://whatsapp.com/channel/0029Vb9v2jM6LwHi2SM2n50z',
   telegram: {
     primary: 'https://t.me/cybersecpro7',
     group: 'https://t.me/cybersecpro4',
