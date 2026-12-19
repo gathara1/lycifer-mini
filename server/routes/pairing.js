@@ -14,9 +14,6 @@ async function requirePairingOwner(req, res, next) {
     const clean = String(req.params.number || req.body?.phoneNumber || '').replace(/[^0-9]/g, '');
     if (!clean) return res.status(400).json({ error: 'Invalid phone number format.' });
     const { isNumberOwnedByUser } = require('../db-service');
-    console.log(`[Pairing][debug] req.user.id=${req.user.id} req.user._id=${req.user._id} clean=${clean}`);
-    console.log(`[Pairing][debug] id=${req.user.id} _id=${req.user._id} clean=${clean}`);
-    console.log(`[Pairing][debug] id=${req.user.id} _id=${req.user._id} clean=${clean}`);
     let owned = await isNumberOwnedByUser(clean, req.user.id);
     if (!owned) {
       try {
