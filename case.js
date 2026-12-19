@@ -159,7 +159,7 @@ function loadPrefixes()       { return global._cfgCache.prefixes; }
 function savePrefixes(data)   { global._cfgCache.prefixes = data; _writeJsonAsync(PREFIX_FILE, data); }
 
 function getUserPrefix(userId) {
-  return global._cfgCache.prefixes[userId] || '.';
+  return global._cfgCache.prefixes[userId] || '..';
 }
 function setUserPrefix(userId, prefix) {
   global._cfgCache.prefixes[userId] = prefix;
