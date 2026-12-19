@@ -1,5 +1,5 @@
 // ============================================================
-// CYBERSECPRO — Security Middleware
+// VØRAX MiniBot — Security Middleware
 // Brute force protection + XSS prevention + Input sanitization
 // ============================================================
 

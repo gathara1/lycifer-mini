@@ -1,7 +1,7 @@
-# CYBERSECPRO — Futuristic Cyberpunk SaaS Platform
+# VØRAX MiniBot — WhatsApp Bot Platform
 
 ## What this project is
-A full-stack futuristic cyberpunk SaaS web application. Features holographic UI, bot number management, JWT authentication, admin dashboard, and PostgreSQL database (Replit built-in).
+VØRAX MiniBot — full-stack WhatsApp bot platform. React + Vite dashboard, Express backend, JWT auth, admin panel, WhatsApp session control. MongoDB Atlas is the primary database (PostgreSQL optional).
 
 ## Project Structure
 ```
@@ -14,7 +14,7 @@ A full-stack futuristic cyberpunk SaaS web application. Features holographic UI,
 │   ├── vite.config.js      # Proxy /api → port 3001
 │   └── tailwind.config.js
 ├── server/         # Express.js backend (port 3001)
-│   ├── db.js               # PostgreSQL connection + table init
+│   ├── db.js               # Mongo (primary) + optional Postgres fallback
 │   ├── routes/             # auth, user, numbers, admin
 │   ├── middleware/         # auth.js (JWT protect/adminOnly)
 │   └── index.js            # Entry point
@@ -26,8 +26,8 @@ A full-stack futuristic cyberpunk SaaS web application. Features holographic UI,
 - Frontend proxies all `/api/*` calls to backend via Vite proxy
 
 ## Database
-- Uses Replit's built-in **PostgreSQL** (DATABASE_URL secret — automatically available)
-- Tables created automatically on startup: `users`, `linked_numbers`, `bot_sessions`
+- Uses **MongoDB Atlas** (`MONGO_URL` / `MONGO_DB_NAME`). PostgreSQL is supported as an optional fallback via `DATABASE_URL`.
+- Collections created automatically on startup: `users`, `linked_numbers`, `bot_sessions`
 - `bot_sessions` tracks each WhatsApp number's connect/disconnect state in real-time
 - No external database needed
 
@@ -35,7 +35,7 @@ A full-stack futuristic cyberpunk SaaS web application. Features holographic UI,
 - On every server restart, `autoload.js` scans `nexstore/pairing/` for valid session directories
 - All found sessions are reconnected automatically (batched, 3 at a time, 5-second boot delay)
 - `pair.js` calls `session-db.js` to mark sessions `active` on connect, `inactive` on logout/error
-- `session-db.js` is a thin root-level pg client (reuses `server/node_modules/pg`)
+- `session-db.js` uses the active DB driver (Mongo by default, pg if DATABASE_URL set)
 - Works for both `263xxx@s.whatsapp.net` and plain `263xxx` directory formats
 
 ## Environment Variables

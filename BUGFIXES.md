@@ -1,4 +1,4 @@
-# CYBERSECPRO - Bug Fixes (6 Bugs)
+# VØRAX MiniBot — Bug Fixes
 
 ## Status: All Fixed & Pushed to GitHub
 

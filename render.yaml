@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: cybersecpro
+    name: vorax-minibot
     env: node
     region: oregon
     plan: free

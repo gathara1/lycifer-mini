@@ -1,4 +1,4 @@
-# CYBERSECPRO — production image (Railway / any Docker host)
+# VØRAX MiniBot — production image (Railway / any Docker host)
 FROM node:22-bookworm-slim
 
 ENV NODE_ENV=production \

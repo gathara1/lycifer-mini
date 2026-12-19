@@ -76,6 +76,30 @@ npm start
 
 If your deployment uses a separate web server, follow its configured start script.
 
+## DEPLOYMENT — HEROKU + MONGODB ATLAS
+
+### 1. MongoDB Atlas
+- Create a free cluster at cloud.mongodb.com
+- Database Access → create a user (letters + digits password, no special chars)
+- Network Access → allow 0.0.0.0/0 (Heroku dyno IPs are dynamic)
+- Copy the connection string: mongodb+srv://USER:PASS@cluster.mongodb.net/obsydia?retryWrites=true&w=majority
+
+### 2. Heroku config vars
+  heroku config:set MONGO_URL="mongodb+srv://USER:PASS@cluster.mongodb.net/obsydia?retryWrites=true&w=majority" -a <app>
+  heroku config:set MONGO_DB_NAME="obsydia" -a <app>
+  heroku config:set JWT_SECRET="<random 32-byte hex>" -a <app>
+  heroku config:set APP_URL="https://<app>.herokuapp.com" -a <app>
+
+### 3. Deploy
+Push to main on GitHub (with Heroku auto-deploy enabled) or git push heroku main.
+
+### 4. First-run admin
+Open https://<app>.herokuapp.com/setup — the setup page is only available while no admin account exists. Create the admin, then log in at /login and open /admin.
+
+### 5. Link a WhatsApp number
+Dashboard → LINK NEW WHATSAPP NUMBER → enter phone number + bot name → GET PAIRING CODE → on the phone: WhatsApp → Linked Devices → Link with phone number → enter the code.
+
+
 ## ◈ CONFIGURATION
 
 The bot identity uses the following branding:

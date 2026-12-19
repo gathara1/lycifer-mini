@@ -9,7 +9,7 @@
  * ║                                                       ║
  * ║  Required Heroku Config Vars:                         ║
  * ║    HEROKU_API_TOKEN  — Heroku API token               ║
- * ║    HEROKU_APP_NAME   — app name (e.g. cybersecpro)   ║
+ * ║    HEROKU_APP_NAME   — app name (e.g. vorax-minibot)   ║
  * ║    BOTS_PER_DYNO     — max bots per dyno (default 5) ║
  * ╚═══════════════════════════════════════════════════════╝
  */
