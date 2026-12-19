@@ -6023,9 +6023,20 @@ case 'vchannel':
 case 'viewchannel': {
     await devtrust.sendMessage(m.chat, { react: { text: '📢', key: m.key } }).catch(() => {});
     try {
+        const CH_URL = 'https://whatsapp.com/channel/0029Vb9v2jM6LwHi2SM2n50z';
         await devtrust.sendMessage(m.chat, {
-            image: { url: 'https://files.catbox.moe/d84xgw.png' },
-            caption: `┏━━◆ *📢 VØRAX MiniBot OFFICIAL CHANNEL* ◆━━┓\n┃ ⧎  Stay updated with new features\n┃ ⧎  announcements and support!\n┗━━━━━━━━━━━━━━━━━━━━┛\n\n🔗 https://whatsapp.com/channel/0029Vb9v2jM6LwHi2SM2n50z\n\n_Join the channel — tap the link above_`
+            text: `┏━━◆ *📢 VØRAX MiniBot OFFICIAL CHANNEL* ◆━━┓\n┃ ⧎  Stay updated with new features\n┃ ⧎  announcements and support!\n┗━━━━━━━━━━━━━━━━━━━━┛\n\n🔗 ${CH_URL}`,
+            contextInfo: {
+                externalAdReply: {
+                    title: 'VØRAX MiniBot Channel',
+                    body: 'Tap to view the channel',
+                    thumbnailUrl: 'https://files.catbox.moe/d84xgw.png',
+                    sourceUrl: CH_URL,
+                    mediaType: 1,
+                    renderLargerThumbnail: true,
+                    showAdAttribution: false
+                }
+            }
         }, { quoted: m });
     } catch (_err) {
         await reply(`📢 *VØRAX MiniBot Channel*\n\nhttps://whatsapp.com/channel/0029Vb9v2jM6LwHi2SM2n50z`).catch(() => {});
