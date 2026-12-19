@@ -10338,7 +10338,7 @@ break;
 case 'weather':
 case 'weather2':
 case 'weatherinfo': {
-    if (!text) return reply(`🌤 *VØRAX Weather*\n\nUsage: ${prefix}${command} [city]\nExample: ${prefix}${command} LonCYBER`);
+    if (!text) return reply(`🌤 *VØRAX Weather*\n\nUsage: ${prefix}${command} [city]\nExample: ${prefix}${command} London`);
     
     try {
         await devtrust.sendMessage(m.chat, { react: { text: '🌤️', key: m.key } });
@@ -10991,7 +10991,7 @@ case 'gfx11':
 case 'gfx12': {
     const [text1, text2] = text.split('|').map(v => v.trim());
     if (!text1 || !text2) {
-        return reply(`🎨 *Usage:* ${prefix + command} text1 | text2\n\nExample: ${prefix + command} CYBER | SEC`);
+        return reply(`🎨 *Usage:* ${prefix + command} text1 | text2\n\nExample: ${prefix + command} VØRAX | SEC`);
     }
 
     await devtrust.sendMessage(m.chat, { react: { text: '🎨', key: m.key } });
@@ -11072,7 +11072,7 @@ case 'underwatertext':
 case 'watercolortext':
 case 'writetext': {
     if (!text) {
-        return reply(`\u{1F3A8} *Usage:* ${prefix + command} your text here\n\nExample: ${prefix + command} CYBER SEC`);
+        return reply(`\u{1F3A8} *Usage:* ${prefix + command} your text here\n\nExample: ${prefix + command} VØRAX SEC`);
     }
     
     try {
@@ -17388,7 +17388,7 @@ case 'mediafire': {
             document: { url: link },
             mimetype: mime || 'application/octet-stream',
             fileName: filename || 'download.zip',
-            caption: `📁 *${filename}*\n📊 Size: ${size}\n\n_Downloaded via CYBER_`
+            caption: `📁 *${filename}*\n📊 Size: ${size}\n\n_Downloaded via VØRAX_`
         }, { quoted: m });
     } catch (e) {
         reply(`❌ *Mediafire Error:* ${e.message}`);
