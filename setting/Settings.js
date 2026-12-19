@@ -1,75 +1,103 @@
-const fs = require('fs');
+
+'use strict';
+
 const path = require('path');
-const { isBotIsolated, getBotConfigPaths } = require('../allfunc/bot-workspace');
+const fs = require('fs');
 
-function getSettingsPath() {
-  if (isBotIsolated()) {
-    return getBotConfigPaths().setting;
-  }
-  return './setting.json';
-}
+// ═══════════════════════════════════════
+//       VØRAX MINIBOT CONFIGURATION
+//          𝑷𝒐𝒘𝒆𝒓𝒆𝒅 𝒃𝒚 𝑳𝒀𝑪𝑰𝑭𝑬𝑹
+// ═══════════════════════════════════════
 
-const SETTINGS_PATH = getSettingsPath();
+global.owner = ['254735638957'];
+global.ownernumber = '254735638957';
+global.creator = '254735638957@s.whatsapp.net';
 
-let settings = {};
-try {
-  if (fs.existsSync(SETTINGS_PATH)) {
-    settings = JSON.parse(fs.readFileSync(SETTINGS_PATH, 'utf8') || '{}');
-  } else {
-    const dir = path.dirname(SETTINGS_PATH);
-    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(SETTINGS_PATH, JSON.stringify({}, null, 2));
-    settings = {};
-  }
-} catch (e) {
-  console.error('Failed to load settings', e);
-  settings = {};
-}
+global.OWNER_NAME = '𝑳𝒀𝑪𝑰𝑭𝑬𝑹';
+global.ownername = '𝑳𝒀𝑪𝑰𝑭𝑬𝑹';
+global.creatorName = '𝑳𝒀𝑪𝑰𝑭𝑬𝑹';
+global.DEVELOPER = ['254735638957'];
 
-// PERF FIX: Debounced async write — instead of blocking sync write on every
-// setSetting() call, we batch all changes and write once after 500ms idle.
-// Prevents event loop blocking when many settings change in quick succession.
-let _saveTimer = null;
-function saveSettings() {
-  if (_saveTimer) clearTimeout(_saveTimer);
-  _saveTimer = setTimeout(() => {
-    _saveTimer = null;
-    fs.writeFile(SETTINGS_PATH, JSON.stringify(settings, null, 2), (err) => {
-      if (err) console.error('[Settings] Failed to save:', err.message);
-    });
-  }, 500);
-}
+global.BOT_NAME = 'VØRAX MiniBot';
+global.botName = 'VØRAX MiniBot';
+global.botname = 'VØRAX MiniBot';
 
-// Force immediate flush (e.g. on process exit so no settings are lost)
-function flushSettings() {
-  if (_saveTimer) { clearTimeout(_saveTimer); _saveTimer = null; }
-  try { fs.writeFileSync(SETTINGS_PATH, JSON.stringify(settings, null, 2)); } catch (_) {}
-}
-process.once('exit',   flushSettings);
-process.once('SIGINT', flushSettings);
-process.once('SIGTERM', flushSettings);
+global.footer = 'VØRAX MiniBot | 𝑳𝒀𝑪𝑰𝑭𝑬𝑹';
+global.author = '𝑳𝒀𝑪𝑰𝑭𝑬𝑹';
+global.bankowner = '𝑳𝒀𝑪𝑰𝑭𝑬𝑹';
+global.packname = 'VØRAX | 𝑷𝒐𝒘𝒆𝒓𝒆𝒅 𝒃𝒚 𝑳𝒀𝑪𝑰𝑭𝑬𝑹';
 
-/**
- * Get a setting for a user, group, or bot.
- * @param {string} jid - User JID, group JID, or 'bot' for global bot settings
- * @param {string} key - Setting key
- * @param {*} defaultValue - Default value if key doesn't exist
- */
-function getSetting(jid, key, defaultValue = false) {
-  if (!settings[jid]) return defaultValue;
-  return settings[jid][key] !== undefined ? settings[jid][key] : defaultValue;
-}
+global.version = '1.0.1';
+global.location = 'Kenya';
 
-/**
- * Set a setting for a user, group, or bot.
- * @param {string} jid - User JID, group JID, or 'bot' for global bot settings
- * @param {string} key - Setting key
- * @param {*} value - Value to save
- */
-function setSetting(jid, key, value) {
-  if (!settings[jid]) settings[jid] = {};
-  settings[jid][key] = value;
-  saveSettings();
-}
+global.status = false;
+global.prefa = ['', '!', '.', '#', '&'];
+global.xprefix = '.';
 
-module.exports = { getSetting, setSetting, flushSettings };
+global.gambar = path.join(__dirname, '..', 'vorax-logo.png');
+global.thumbnail = path.join(__dirname, '..', 'vorax-logo.png');
+
+global.themeemoji = '🔥';
+global.wagc = '';
+global.link = '';
+
+global.autobio = true;
+global.autoviewstatus = true;
+global.autoread = true;
+global.anti92 = false;
+global.autoswview = true;
+
+global.richpp = ' ';
+global.hituet = 0;
+
+global.onlyowner =
+    'Only the VØRAX MiniBot owner can use this command.';
+
+global.database =
+    '*To join the VØRAX MiniBot database, contact 𝑳𝒀𝑪𝑰𝑭𝑬𝑹.*';
+
+global.mess = {
+    wait: '*𝑽Ø𝑹𝑨𝑿 is processing your request...*',
+    success: '*Successfully completed ☑️*',
+    on: '*Activated ✅*',
+    prem: '*Feature for premium users only*',
+    off: '*Deactivated 📛*',
+
+    query: {
+        text: '*Please provide a text query 📑*',
+        link: '*Please provide a valid link 🔗*'
+    },
+
+    error: {
+        fitur: '*Status 🌐: Feature or command error ❌*'
+    },
+
+    only: {
+        group: '*Group-only feature ❌*',
+        private: '*Private chat feature only ❌*',
+        owner: '*Owner-only feature ❌*',
+        admin: '*Bot owner feature only ❌*',
+        badmin: '*Seek admin privileges to use this command ❌*',
+        premium: '*Available for premium users only ❌*'
+    }
+};
+
+// ═══════════════════════════════════════
+//             AUTO RELOAD
+// ═══════════════════════════════════════
+
+const file = require.resolve(__filename);
+
+fs.watchFile(file, () => {
+    fs.unwatchFile(file);
+
+    console.log(
+        '\x1b[0;31m' +
+        '[VØRAX] Configuration updated: ' +
+        __filename +
+        '\x1b[0m'
+    );
+
+    delete require.cache[file];
+    require(file);
+});
