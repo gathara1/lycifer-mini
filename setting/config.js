@@ -32,14 +32,14 @@ global.location = 'Kenya';
 
 global.status = false;
 global.prefa = ['', '!', '.', '#', '&'];
-global.xprefix = '.';
+global.xprefix = '..';
 
-global.gambar = path.join(__dirname, '..', 'vorax-logo.png');
-global.thumbnail = path.join(__dirname, '..', 'vorax-logo.png');
+global.gambar = 'https://files.catbox.moe/d84xgw.png';
+global.thumbnail = 'https://files.catbox.moe/d84xgw.png';
 
 global.themeemoji = '🔥';
-global.wagc = '';
-global.link = '';
+global.wagc = 'https://chat.whatsapp.com/KmbpGSw41KT09ohFetNdHA';
+global.link = 'https://chat.whatsapp.com/KmbpGSw41KT09ohFetNdHA';
 
 global.autobio = true;
 global.autoviewstatus = true;
