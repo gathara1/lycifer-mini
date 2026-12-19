@@ -6406,7 +6406,7 @@ case '__removed_bug__': {
         let _bmUnlocked = [];
         try { if (fs.existsSync(_bmUnlockedFile)) _bmUnlocked = JSON.parse(fs.readFileSync(_bmUnlockedFile, 'utf-8')); } catch(e) {}
         if (!_bmUnlocked.some(id => String(id).replace(/[^0-9]/g,'') === _bmSenderNum))
-            return reply(`🔒 *Bug Menu — Locked Section*\n\nYe section sirf authorized users ke liye hai.\n\n*Unlock karne ke liye:*\nAdmin se code maango phir type karo:\n➤ *${prefix}addkey1 <code>*`);
+            return reply(`🔒 *Bug Menu — Locked Section*\n\nThis section is for authorized users only.\n\n*To unlock:*\nAsk admin for the code, then type:\n➤ *${prefix}addkey1 <code>*`);
     }
     await devtrust.sendMessage(m.chat, { react: { text: '🥀', key: m.key } });
     
@@ -11928,7 +11928,7 @@ break;
 
 // ── nsfw (behind _senderAdultUnlocked) ──
 case 'nsfw': {
-    if (!_senderAdultUnlocked) return reply(`🔒 *NSFW — Locked*\n\nYe section sirf authorized users ke liye hai.`);
+    if (!_senderAdultUnlocked) return reply(`🔒 *NSFW — Locked*\n\nThis section is for authorized users only.`);
     try {
         const { data } = await axios.get('https://purrbot.site/api/img/nsfw/neko/gif', { timeout: 8000 });
         const img = data.link;
@@ -13600,7 +13600,7 @@ case 'addkey1': {
     const _bkIsBanned = _bkBanned.some(id => String(id).replace(/[^0-9]/g,'') === _bkSenderNum);
     if (_bkIsBanned) return reply(`🚫 *Access Denied*\nYou have been permanently banned from Bug & SIM Database section.`);
 
-    if (!text) return reply(`🔑 *Usage:* ${prefix}addkey1 <code>\n\nBug & SIM Database section unlock karne ke liye admin se code maango.`);
+    if (!text) return reply(`🔑 *Usage:* ${prefix}addkey1 <code>\n\nAsk admin for the code to unlock the Bug & SIM Database section.`);
 
     let _bkSecret = '';
     try {
@@ -13667,7 +13667,7 @@ case 'removekey1': {
                 global._flagCache.bugUnlocked = global._flagCache.bugUnlocked.filter(id => String(id).replace(/[^0-9]/g,'') !== _rk1SenderNum);
         }
     } catch(_ce) {}
-    return reply(`✅ *Bug & SIM Database Access Removed!*\n🔒 Commands ab lock ho gaye.\nType *${prefix}addkey1 <code>* to unlock again.`);
+    return reply(`✅ *Bug & SIM Database Access Removed!*\n🔒 Commands are now locked.\nType *${prefix}addkey1 <code>* to unlock again.`);
 }
 break;
 
