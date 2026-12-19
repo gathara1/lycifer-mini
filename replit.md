@@ -40,15 +40,17 @@ VØRAX MiniBot — full-stack WhatsApp bot platform. React + Vite dashboard, Exp
 
 ## Environment Variables
 ```
-DATABASE_URL=...   # Auto-provided by Replit PostgreSQL
+MONGO_URL=...      # MongoDB Atlas connection string
+MONGO_DB_NAME=...  # MongoDB database name (e.g. obsydia)
+# DATABASE_URL=...  # Optional: PostgreSQL fallback
 JWT_SECRET=...     # JWT signing secret (optional, has default)
 PORT=3001          # Backend port (default)
 ```
 
 ## Tech Stack
 - **Frontend**: React 18 + Vite, Tailwind CSS, Framer Motion, React Router, Axios
-- **Backend**: Node.js + Express.js, pg (PostgreSQL), bcryptjs, jsonwebtoken
-- **Database**: PostgreSQL via Replit built-in (DATABASE_URL)
+- **Backend**: Node.js + Express.js, mongoose (MongoDB, primary), bcryptjs, jsonwebtoken
+- **Database**: MongoDB Atlas (MONGO_URL / MONGO_DB_NAME). PostgreSQL optional fallback via DATABASE_URL
 - **Security**: Helmet, express-rate-limit, express-mongo-sanitize, JWT
 
 ## API Routes
