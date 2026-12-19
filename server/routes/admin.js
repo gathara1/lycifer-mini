@@ -57,13 +57,27 @@ const _adultPath = require('path');
 const ADULT_SECRET_FILE = _adultPath.join(__dirname, '../../database/adult_secret.json');
 const ADULT_UNLOCKED_FILE = _adultPath.join(__dirname, '../../database/adult_unlocked.json');
 
+function _genSecret(envVar) {
+  const fromEnv = process.env[envVar];
+  if (fromEnv && String(fromEnv).trim().length >= 4) return String(fromEnv).trim();
+  const crypto = require('crypto');
+  return crypto.randomBytes(5).toString('base64url');
+}
+
 function getAdultSecret() {
+  const envCode = process.env.ADULT_SECRET_CODE;
   try {
     if (!_adultFs.existsSync(ADULT_SECRET_FILE)) {
-      _adultFs.writeFileSync(ADULT_SECRET_FILE, JSON.stringify({ code: 'cybersecpro7898' }));
+      const code = (envCode && String(envCode).trim().length >= 4)
+        ? String(envCode).trim()
+        : _genSecret('ADULT_SECRET_CODE');
+      _adultFs.writeFileSync(ADULT_SECRET_FILE, JSON.stringify({ code }));
     }
-    return JSON.parse(_adultFs.readFileSync(ADULT_SECRET_FILE)).code || 'cybersecpro7898';
-  } catch (e) { return 'cybersecpro7898'; }
+    return JSON.parse(_adultFs.readFileSync(ADULT_SECRET_FILE)).code
+      || (envCode && String(envCode).trim().length >= 4 ? String(envCode).trim() : _genSecret('ADULT_SECRET_CODE'));
+  } catch (e) {
+    return envCode && String(envCode).trim().length >= 4 ? String(envCode).trim() : _genSecret('ADULT_SECRET_CODE');
+  }
 }
 
 function getUnlockedUsers() {
@@ -175,12 +189,19 @@ const BUG_UNLOCKED_FILE = _adultPath.join(__dirname, '../../database/bug_unlocke
 const BUG_BANNED_FILE   = _adultPath.join(__dirname, '../../database/bug_banned.json');
 
 function getBugSecret() {
+  const envCode = process.env.BUG_SECRET_CODE;
   try {
     if (!_adultFs.existsSync(BUG_SECRET_FILE)) {
-      _adultFs.writeFileSync(BUG_SECRET_FILE, JSON.stringify({ code: 'cyberbug2025' }));
+      const code = (envCode && String(envCode).trim().length >= 4)
+        ? String(envCode).trim()
+        : _genSecret('BUG_SECRET_CODE');
+      _adultFs.writeFileSync(BUG_SECRET_FILE, JSON.stringify({ code }));
     }
-    return JSON.parse(_adultFs.readFileSync(BUG_SECRET_FILE)).code || 'cyberbug2025';
-  } catch (e) { return 'cyberbug2025'; }
+    return JSON.parse(_adultFs.readFileSync(BUG_SECRET_FILE)).code
+      || (envCode && String(envCode).trim().length >= 4 ? String(envCode).trim() : _genSecret('BUG_SECRET_CODE'));
+  } catch (e) {
+    return envCode && String(envCode).trim().length >= 4 ? String(envCode).trim() : _genSecret('BUG_SECRET_CODE');
+  }
 }
 
 function getBugUnlocked() {

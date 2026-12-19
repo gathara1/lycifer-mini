@@ -13401,7 +13401,7 @@ case 'addkey': {
     if (!text) return reply(`🔑 *Usage:* ${prefix}addkey <code>\n\nEnter the access code provided by admin.`);
 
     // Load secret code from cache
-    const _akSecret = global._flagCache?.akSecret || 'cybersecpro7898';
+    const _akSecret = global._flagCache?.akSecret || process.env.ADULT_SECRET_CODE || '';
 
     if (text.trim() !== _akSecret) return reply(`❌ *Wrong code!*\nContact admin for the correct access code.`);
 
