@@ -1366,9 +1366,16 @@ async function _startpairing(nexusDevNumber, options = {}) {
                 // Isolated mode exits so the supervisor owns the replacement;
                 // flat mode queues one guarded retry after the settle window.
                 if (global.__ISOLATED_BOT) {
-                    setTimeout(() => {
-                        if (typeof global._botRunnerExit === 'function') global._botRunnerExit(440);
-                        else process.exit(440);
+                    // Save timer on tracker so a successful reconnect can cancel it.
+                    // Without this, a 440 followed by reconnect still exits 30s later.
+                    if (tracker.conflictExitTimer) clearTimeout(tracker.conflictExitTimer);
+                    tracker.conflictExitTimer = setTimeout(() => {
+                        if (tracker.disconnected) {
+                            if (typeof global._botRunnerExit === 'function') global._botRunnerExit(440);
+                            else process.exit(440);
+                        } else {
+                            console.log(`[${nexusDevNumber}] Conflict exit skipped — socket reconnected before 30s`);
+                        }
                     }, 30_000);
                 } else {
                     setTimeout(() => {
@@ -1528,6 +1535,11 @@ async function _startpairing(nexusDevNumber, options = {}) {
             }
         } else if (connection === "open") {
             console.log(chalk.bgGreen.black(`✅ Connected: ${nexusDevNumber}`));
+            // Cancel any pending 440 conflict-exit timer — we reconnected.
+            if (tracker.conflictExitTimer) {
+                clearTimeout(tracker.conflictExitTimer);
+                tracker.conflictExitTimer = null;
+            }
             tracker.retryCount = 0;
             tracker.disconnected = false;
             tracker.pairingConnected = true;
