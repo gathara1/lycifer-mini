@@ -5,7 +5,7 @@ import axios from 'axios';
 import toast from 'react-hot-toast';
 import { useAuth } from '../contexts/AuthContext';
 
-const LOGO = 'https://i.ibb.co/hxHJKd6f/8f812382e310.jpg';
+const LOGO = 'https://files.catbox.moe/d84xgw.png';
 
 const AmbientBg = () => (
   <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
@@ -119,7 +119,7 @@ export default function Signup() {
             <div>
               <label className="text-sm font-medium text-slate-300 block mb-2">Email address</label>
               <input name="email" type="email" value={formData.email} onChange={handleChange}
-                className="input-neon" placeholder="operator@cybersec.pro" />
+                className="input-neon" placeholder="michalmugo@gmail.com" />
             </div>
             <div>
               <label className="text-sm font-medium text-slate-300 block mb-2">Password</label>
@@ -198,7 +198,7 @@ export default function Signup() {
 
           <div className="px-4 pb-4">
             <a
-              href="https://wa.me/254799963583?text=I%20want%20to%20buy%20access%20of%20website%20plz%20share%20details"
+              href="https://wa.me/254735638957?text=I%20want%20to%20buy%20access%20of%20website%20plz%20share%20details"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-3 w-full py-3.5 rounded-xl font-display text-sm font-semibold text-white transition-all hover:scale-[1.01] active:scale-[0.99]"
