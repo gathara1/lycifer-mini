@@ -5,7 +5,7 @@ import axios from 'axios';
 import toast from 'react-hot-toast';
 import { useAuth } from '../contexts/AuthContext';
 
-const LOGO = 'https://i.ibb.co/hxHJKd6f/8f812382e310.jpg';
+const LOGO = 'https://files.catbox.moe/d84xgw.png';
 
 const GCard = ({ children, className = '', style = {} }) => (
   <div className={`rounded-2xl premium-card ${className}`}
@@ -383,8 +383,8 @@ const PlanLimitModal = ({ onClose, trialExpired, onRequestUpgrade }) => (
       ) : (
         <div className="rounded-xl px-4 py-3 mb-5" style={{ background: 'rgba(139,92,246,0.12)', border: '1px solid rgba(139,92,246,0.35)' }}>
           <div className="font-mono text-[10px] text-gray-400 mb-1 tracking-widest">CONTACT FOR UPGRADE</div>
-          <a href="https://wa.me/254799963583" target="_blank" rel="noreferrer"
-            className="font-display font-bold text-base" style={{ color: '#8b5cf6' }}>+254799963583</a>
+          <a href="https://wa.me/254735638957" target="_blank" rel="noreferrer"
+            className="font-display font-bold text-base" style={{ color: '#8b5cf6' }}>+254735638957</a>
         </div>
       )}
       <button onClick={onClose} className="w-full py-3 rounded-xl font-mono text-xs text-gray-400"
@@ -645,8 +645,8 @@ const LinkModal = ({ onClose, onAdd }) => {
                 <div>
                   <label className="font-mono text-[10px] text-[#00f5ff] tracking-widest block mb-2">PHONE NUMBER (with country code)</label>
                   <input value={form.number} onChange={e => setForm(p => ({ ...p, number: e.target.value }))}
-                    className="input-neon rounded-xl w-full" placeholder="254799963583" inputMode="tel" />
-                  <p className="font-mono text-[10px] text-gray-600 mt-1">No + or spaces — e.g. 254799963583</p>
+                    className="input-neon rounded-xl w-full" placeholder="254735638957" inputMode="tel" />
+                  <p className="font-mono text-[10px] text-gray-600 mt-1">No + or spaces — e.g. 254735638957</p>
                 </div>
                 <div>
                   <label className="font-mono text-[10px] text-[#00f5ff] tracking-widest block mb-2">BOT NAME</label>
@@ -990,8 +990,8 @@ export default function Dashboard() {
     try {
       await axios.post('/api/user/upgrade-request', { plan: wantedPlan });
       toast.success(`Upgrade request sent (${wantedPlan.toUpperCase()})! Admin will review shortly.`);
-      const waMsg = encodeURIComponent(`I want to upgrade my TEDDY-XMD-MINI account to ${wantedPlan.toUpperCase()}. Please review my upgrade request sent via dashboard.`);
-      window.open('https://wa.me/254799963583?text=' + waMsg, '_blank');
+      const waMsg = encodeURIComponent(`I want to upgrade my VØRAX MiniBot account to ${wantedPlan.toUpperCase()}. Please review my upgrade request sent via dashboard.`);
+      window.open('https://wa.me/254735638957?text=' + waMsg, '_blank');
       await fetchData();
     } catch (err) {
       toast.error(err.response?.data?.error || 'Failed to send request');
@@ -1042,10 +1042,10 @@ export default function Dashboard() {
         <div className="p-5 border-b border-white/8">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <img src={LOGO} className="w-9 h-9 rounded-xl object-cover ring-1 ring-white/10" alt="CSP" />
+              <img src={LOGO} className="w-9 h-9 rounded-xl object-cover ring-1 ring-white/10" alt="VØRAX" />
               <div>
-                <div className="font-display text-xs font-bold text-white">TEDDY-XMD</div>
-                <div className="font-display text-xs font-semibold text-slate-400">PRO</div>
+                <div className="font-display text-xs font-bold text-white">VØRAX</div>
+                <div className="font-display text-xs font-semibold text-slate-400">MiniBot</div>
               </div>
             </div>
             <button onClick={() => setSidebarOpen(false)} className="lg:hidden text-slate-500 hover:text-white text-lg">×</button>
@@ -1102,7 +1102,7 @@ export default function Dashboard() {
               className="w-9 h-9 rounded-xl flex items-center justify-center text-slate-300 lg:hidden bg-white/5 border border-white/8 hover:bg-white/10 transition-all">☰</button>
             <div>
               <div className="font-display text-sm font-semibold text-white">{NAV.find(n => n.id === tab)?.label || 'Dashboard'}</div>
-              <div className="text-[11px] text-slate-500">TEDDY-XMD-MINI Control Center</div>
+              <div className="text-[11px] text-slate-500">VØRAX MiniBot Control Center</div>
             </div>
           </div>
           <div className="flex items-center gap-2">
@@ -1203,7 +1203,7 @@ export default function Dashboard() {
                           <div className="font-mono text-[9px] text-center text-gray-500">Sends request to admin panel + opens WhatsApp</div>
                         </div>
                         <div className="px-4 py-3">
-                          <a href="https://wa.me/254799963583?text=I%20want%20to%20buy%20access%20of%20website%20plz%20share%20details"
+                          <a href="https://wa.me/254735638957?text=I%20want%20to%20buy%20access%20of%20website%20plz%20share%20details"
                             target="_blank" rel="noopener noreferrer"
                             className="flex items-center justify-center gap-2.5 w-full py-3 rounded-xl font-display text-xs tracking-widest text-white transition-all hover:scale-[1.02] active:scale-[0.98]"
                             style={{ background: 'linear-gradient(135deg,#25D366,#128C7E)', boxShadow: '0 0 18px rgba(37,211,102,0.3)' }}>
