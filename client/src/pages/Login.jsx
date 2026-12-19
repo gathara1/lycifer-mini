@@ -66,7 +66,7 @@ export default function Login() {
             <div>
               <label className="text-sm font-medium text-slate-300 block mb-2">Email address</label>
               <input name="email" type="email" value={formData.email} onChange={handleChange}
-                className="input-neon" placeholder="operator@cybersec.pro" autoComplete="email" />
+                className="input-neon" placeholder="michalmugo@gmail.com" autoComplete="email" />
             </div>
 
             <div>
