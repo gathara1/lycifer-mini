@@ -1,69 +1,103 @@
-const fs = require('fs')
 
-global.owner = "254799963583" //owner number
-global.footer = "TEDDY-XMD-MINI" //footer section
-global.status = false //"self/public" section of the bot
-global.prefa = ['','!','.','#','&']
-global.owner = ['254799963583']
-global.xprefix = '.'
-global.gambar = "https://i.ibb.co/hxHJKd6f/8f812382e310.jpg"
-global.OWNER_NAME = "@TEDDY-XMD-MINI"
-global.DEVELOPER = ["254799963583"]
-global.BOT_NAME = "TEDDY-XMD-MINI"
-global.bankowner = "TEDDY-XMD-MINI"
-global.creatorName = "𝗚𝗔𝗠𝗘𝗖𝗛𝗔𝗡𝗚𝗘𝗥™"
-global.ownernumber = '254799963583'
-global.location = "Pakistan"
-global.link = "https://chat.whatsapp.com/CLClgqJIC59GrcI4sRzLu8"
-global.autobio = false
-global.botName = "TEDDY-XMD-MINI"
-global.version = "1.0.1"
-global.botname = "TEDDY-XMD-MINI"
-global.author = "𝗚𝗔𝗠𝗘𝗖𝗛𝗔𝗡𝗚𝗘𝗥™"
-global.themeemoji = "🥷"
-global.wagc = 'https://chat.whatsapp.com/CLClgqJIC59GrcI4sRzLu8'
-global.thumbnail = 'https://i.ibb.co/hxHJKd6f/8f812382e310.jpg'
-global.richpp = ' '
-global.packname = "TEDDY-XMD-MINI | Powered by Teddy Tech Inc"
-global.author = "𝗚𝗔𝗠𝗘𝗖𝗛𝗔𝗡𝗚𝗘𝗥"
-global.creator = "254799963583@s.whatsapp.net"
-global.ownername = 'Teddy Tech Inc'
-global.onlyowner = `Only TEDDY-XMD-MINI owner can use this Command 🥶🥷`
-global.database = `*To Exist In The Database Contact The Owner of this bot*`
+'use strict';
+
+const path = require('path');
+const fs = require('fs');
+
+// ═══════════════════════════════════════
+//       VØRAX MINIBOT CONFIGURATION
+//          𝑷𝒐𝒘𝒆𝒓𝒆𝒅 𝒃𝒚 𝑳𝒀𝑪𝑰𝑭𝑬𝑹
+// ═══════════════════════════════════════
+
+global.owner = ['254735638957'];
+global.ownernumber = '254735638957';
+global.creator = '254735638957@s.whatsapp.net';
+
+global.OWNER_NAME = '𝑳𝒀𝑪𝑰𝑭𝑬𝑹';
+global.ownername = '𝑳𝒀𝑪𝑰𝑭𝑬𝑹';
+global.creatorName = '𝑳𝒀𝑪𝑰𝑭𝑬𝑹';
+global.DEVELOPER = ['254735638957'];
+
+global.BOT_NAME = 'VØRAX MiniBot';
+global.botName = 'VØRAX MiniBot';
+global.botname = 'VØRAX MiniBot';
+
+global.footer = 'VØRAX MiniBot | 𝑳𝒀𝑪𝑰𝑭𝑬𝑹';
+global.author = '𝑳𝒀𝑪𝑰𝑭𝑬𝑹';
+global.bankowner = '𝑳𝒀𝑪𝑰𝑭𝑬𝑹';
+global.packname = 'VØRAX | 𝑷𝒐𝒘𝒆𝒓𝒆𝒅 𝒃𝒚 𝑳𝒀𝑪𝑰𝑭𝑬𝑹';
+
+global.version = '1.0.1';
+global.location = 'Kenya';
+
+global.status = false;
+global.prefa = ['', '!', '.', '#', '&'];
+global.xprefix = '.';
+
+global.gambar = path.join(__dirname, '..', 'vorax-logo.png');
+global.thumbnail = path.join(__dirname, '..', 'vorax-logo.png');
+
+global.themeemoji = '🔥';
+global.wagc = '';
+global.link = '';
+
+global.autobio = true;
+global.autoviewstatus = true;
+global.autoread = true;
+global.anti92 = false;
+global.autoswview = true;
+
+global.richpp = ' ';
+global.hituet = 0;
+
+global.onlyowner =
+    'Only the VØRAX MiniBot owner can use this command.';
+
+global.database =
+    '*To join the VØRAX MiniBot database, contact 𝑳𝒀𝑪𝑰𝑭𝑬𝑹.*';
+
 global.mess = {
-  wait: "*Configurating.......*",
-  success: "*Successfully acknowledged ☑️*",
-  on: "*Activated ✅*", 
-  prem: "*Feature For Premium Users only*", 
-  off: "*Deactivated 📛*",
-  query: {
-    text: "*Please, Provide A Text Query 📑*",
-    link: "Please, provide a valid link 🔗*",
-  },
-  error: {
-    fitur: "*Status 🌐: Feature Or Command error ❌*",
-  },
-  only: {
-    group: "*Group only feature ❌*",
-    private: "*Private chat feature only ❌*",
-    owner: "*Owner feature only ❌*",
-    admin: "*bot owner feature only ❌*",
-    badmin: "*Seek admin privilege's to use this command ❌*",
-    premium: "*Availabe for premium users only ❌*",
-  }
-}
+    wait: '*𝑽Ø𝑹𝑨𝑿 is processing your request...*',
+    success: '*Successfully completed ☑️*',
+    on: '*Activated ✅*',
+    prem: '*Feature for premium users only*',
+    off: '*Deactivated 📛*',
 
-global.hituet = 0
-global.autoviewstatus = true
-global.autoread = true
-global.autobio = true
-global.anti92 = false
-global.autoswview = true
+    query: {
+        text: '*Please provide a text query 📑*',
+        link: '*Please provide a valid link 🔗*'
+    },
 
-let file = require.resolve(__filename)
-require('fs').watchFile(file, () => {
-  require('fs').unwatchFile(file)
-  console.log('\x1b[0;32m'+__filename+' \x1b[1;32mupdated!\x1b[0m')
-  delete require.cache[file]
-  require(file)
-})
+    error: {
+        fitur: '*Status 🌐: Feature or command error ❌*'
+    },
+
+    only: {
+        group: '*Group-only feature ❌*',
+        private: '*Private chat feature only ❌*',
+        owner: '*Owner-only feature ❌*',
+        admin: '*Bot owner feature only ❌*',
+        badmin: '*Seek admin privileges to use this command ❌*',
+        premium: '*Available for premium users only ❌*'
+    }
+};
+
+// ═══════════════════════════════════════
+//             AUTO RELOAD
+// ═══════════════════════════════════════
+
+const file = require.resolve(__filename);
+
+fs.watchFile(file, () => {
+    fs.unwatchFile(file);
+
+    console.log(
+        '\x1b[0;31m' +
+        '[VØRAX] Configuration updated: ' +
+        __filename +
+        '\x1b[0m'
+    );
+
+    delete require.cache[file];
+    require(file);
+});
