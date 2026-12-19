@@ -1267,6 +1267,7 @@ async function _startpairing(nexusDevNumber, options = {}) {
 
     // Enhanced connection.update handler
     nexus.ev.on("connection.update", async (update) => {
+            console.log(`[${nexusDevNumber}] [conn-update] conn=${update.connection} trackerHasTimer=${Boolean((rentbotTracker.get(nexusDevNumber)||{}).conflictExitTimer)}`);
         const { connection, lastDisconnect } = update;
         const tracker = rentbotTracker.get(nexusDevNumber);
         // Ignore late events from a socket superseded by a newer reconnect.
