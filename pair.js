@@ -25,7 +25,8 @@ const EventEmitter = require('events');
 const crypto = require('crypto')
 // Pending 440 conflict-exit timers — keyed by clean number, module-level
 // so they survive tracker-object replacement during reconnect.
-const _conflictExitTimers = new Map();;
+const _conflictExitTimers = new Map();
+const _conflictKey = (n) => String(n || '').replace(/[^0-9]/g, '');
 const PhoneNumber = require('awesome-phonenumber')
 let phoneNumber = process.env.BOT_NUMBER || process.argv[2] || "";
 // Always enable pairing-code mode — actual number comes from startpairing(nexusDevNumber) arg
@@ -1381,12 +1382,12 @@ async function _startpairing(nexusDevNumber, options = {}) {
                 if (global.__ISOLATED_BOT) {
                     // Store in module-level Map — tracker may be replaced during
                     // reconnect, so tracker-scoped state is lost between close and open.
-                    if (_conflictExitTimers.has(nexusDevNumber)) {
-                        clearTimeout(_conflictExitTimers.get(nexusDevNumber));
+                    if (_conflictExitTimers.has(_conflictKey(nexusDevNumber))) {
+                        clearTimeout(_conflictExitTimers.get(_conflictKey(nexusDevNumber)));
                     }
                     console.log(`[${nexusDevNumber}] 440 → scheduling conflictExitTimer (30s) [Map]`);
-                    _conflictExitTimers.set(nexusDevNumber, setTimeout(() => {
-                        _conflictExitTimers.delete(nexusDevNumber);
+                    _conflictExitTimers.set(_conflictKey(nexusDevNumber), setTimeout(() => {
+                        _conflictExitTimers.delete(_conflictKey(nexusDevNumber));
                         if (typeof global._botRunnerExit === 'function') global._botRunnerExit(440);
                         else process.exit(440);
                     }, 30_000));
@@ -1549,10 +1550,10 @@ async function _startpairing(nexusDevNumber, options = {}) {
         } else if (connection === "open") {
             console.log(chalk.bgGreen.black(`✅ Connected: ${nexusDevNumber}`));
             // Cancel any pending 440 conflict-exit timer — we reconnected.
-            if (_conflictExitTimers.has(nexusDevNumber)) {
+            if (_conflictExitTimers.has(_conflictKey(nexusDevNumber))) {
                 console.log(`[${nexusDevNumber}] ✅ 440 timer CANCELLED on reconnect`);
-                clearTimeout(_conflictExitTimers.get(nexusDevNumber));
-                _conflictExitTimers.delete(nexusDevNumber);
+                clearTimeout(_conflictExitTimers.get(_conflictKey(nexusDevNumber)));
+                _conflictExitTimers.delete(_conflictKey(nexusDevNumber));
             } else {
                 console.log(`[${nexusDevNumber}] [open] no 440 timer pending`);
             }
