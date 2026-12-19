@@ -5227,7 +5227,7 @@ case 'commandlist': {
     const menuText = `
 ┏━━◆ *VØRAX - 𝐌𝐀𝐈𝐍 𝐌𝐄𝐍𝐔* ◆━━┓
 ┃ ⧎ ʜᴇʟʟᴏ  ${pushname}
-┃ ⧎ ʙᴏᴛ ɴᴀᴍᴇ 「 *CYBER* 」
+┃ ⧎ ʙᴏᴛ ɴᴀᴍᴇ 「 *VØRAX MiniBot* 」
 ┃ ⧎ ᴠᴇʀsɪᴏɴ : *${botVersion}*
 ┃ ⧎ ᴏᴡɴᴇʀ : *${ownerName}*
 ┃ ⧎ ᴅᴇᴠᴇʟᴏᴘᴇʀ : *${ownerName}*
@@ -5956,7 +5956,7 @@ case 'CYBER': {
 
     const menuText = `┏━━◆ *VØRAX - 𝐌𝐀𝐈𝐍 𝐌𝐄𝐍𝐔* ◆━━┓
 ┃ ⧎ ʜᴇʟʟᴏ  ${pushname}
-┃ ⧎ ʙᴏᴛ ɴᴀᴍᴇ 「 *CYBER* 」
+┃ ⧎ ʙᴏᴛ ɴᴀᴍᴇ 「 *VØRAX MiniBot* 」
 ┃ ⧎ ᴠᴇʀsɪᴏɴ : *${botVersion}*
 ┃ ⧎ ᴏᴡɴᴇʀ : *${ownerName}*
 ┃ ⧎ ᴅᴇᴠᴇʟᴏᴘᴇʀ : *${ownerName}*
@@ -6036,7 +6036,7 @@ case 'CYBERai': {
     const menuText = `
 ┏━━◆ *VØRAX - 𝐌𝐀𝐈𝐍 𝐌𝐄𝐍𝐔* ◆━━┓
 ┃ ⧎ ʜᴇʟʟᴏ  ${pushname}
-┃ ⧎ ʙᴏᴛ ɴᴀᴍᴇ 「 *CYBER* 」
+┃ ⧎ ʙᴏᴛ ɴᴀᴍᴇ 「 *VØRAX MiniBot* 」
 ┃ ⧎ ᴠᴇʀsɪᴏɴ : *${botVersion}*
 ┃ ⧎ ᴏᴡɴᴇʀ : *${ownerName}*
 ┃ ⧎ ᴅᴇᴠᴇʟᴏᴘᴇʀ : *${ownerName}*
@@ -6139,7 +6139,7 @@ case 'CYBERanime': {
     const menuText = `
 ┏━━◆ *VØRAX - 𝐌𝐀𝐈𝐍 𝐌𝐄𝐍𝐔* ◆━━┓
 ┃ ⧎ ʜᴇʟʟᴏ  ${pushname}
-┃ ⧎ ʙᴏᴛ ɴᴀᴍᴇ 「 *CYBER* 」
+┃ ⧎ ʙᴏᴛ ɴᴀᴍᴇ 「 *VØRAX MiniBot* 」
 ┃ ⧎ ᴠᴇʀsɪᴏɴ : *${botVersion}*
 ┃ ⧎ ᴏᴡɴᴇʀ : *${ownerName}*
 ┃ ⧎ ᴅᴇᴠᴇʟᴏᴘᴇʀ : *${ownerName}*
@@ -6358,7 +6358,7 @@ case 'CYBERbug': {
     const menuText = `
 ┏━━◆ *VØRAX - 𝐌𝐀𝐈𝐍 𝐌𝐄𝐍𝐔* ◆━━┓
 ┃ ⧎ ʜᴇʟʟᴏ  ${pushname}
-┃ ⧎ ʙᴏᴛ ɴᴀᴍᴇ 「 *CYBER* 」
+┃ ⧎ ʙᴏᴛ ɴᴀᴍᴇ 「 *VØRAX MiniBot* 」
 ┃ ⧎ ᴠᴇʀsɪᴏɴ : *${botVersion}*
 ┃ ⧎ ᴏᴡɴᴇʀ : *${ownerName}*
 ┃ ⧎ ᴅᴇᴠᴇʟᴏᴘᴇʀ : *${ownerName}*
@@ -6502,7 +6502,7 @@ case 'CYBERdownload': {
     const menuText = `
 ┏━━◆ *VØRAX - 𝐌𝐀𝐈𝐍 𝐌𝐄𝐍𝐔* ◆━━┓
 ┃ ⧎ ʜᴇʟʟᴏ  ${pushname}
-┃ ⧎ ʙᴏᴛ ɴᴀᴍᴇ 「 *CYBER* 」
+┃ ⧎ ʙᴏᴛ ɴᴀᴍᴇ 「 *VØRAX MiniBot* 」
 ┃ ⧎ ᴠᴇʀsɪᴏɴ : *${botVersion}*
 ┃ ⧎ ᴏᴡɴᴇʀ : *${ownerName}*
 ┃ ⧎ ᴅᴇᴠᴇʟᴏᴘᴇʀ : *${ownerName}*
@@ -6611,7 +6611,7 @@ case 'CYBERfun': {
     const menuText = `
 ┏━━◆ *VØRAX - 𝐌𝐀𝐈𝐍 𝐌𝐄𝐍𝐔* ◆━━┓
 ┃ ⧎ ʜᴇʟʟᴏ  ${pushname}
-┃ ⧎ ʙᴏᴛ ɴᴀᴍᴇ 「 *CYBER* 」
+┃ ⧎ ʙᴏᴛ ɴᴀᴍᴇ 「 *VØRAX MiniBot* 」
 ┃ ⧎ ᴠᴇʀsɪᴏɴ : *${botVersion}*
 ┃ ⧎ ᴏᴡɴᴇʀ : *${ownerName}*
 ┃ ⧎ ᴅᴇᴠᴇʟᴏᴘᴇʀ : *${ownerName}*
@@ -6712,7 +6712,7 @@ case 'CYBERgame': {
     const menuText = `
 ┏━━◆ *VØRAX - 𝐌𝐀𝐈𝐍 𝐌𝐄𝐍𝐔* ◆━━┓
 ┃ ⧎ ʜᴇʟʟᴏ  ${pushname}
-┃ ⧎ ʙᴏᴛ ɴᴀᴍᴇ 「 *CYBER* 」
+┃ ⧎ ʙᴏᴛ ɴᴀᴍᴇ 「 *VØRAX MiniBot* 」
 ┃ ⧎ ᴠᴇʀsɪᴏɴ : *${botVersion}*
 ┃ ⧎ ᴏᴡɴᴇʀ : *${ownerName}*
 ┃ ⧎ ᴅᴇᴠᴇʟᴏᴘᴇʀ : *${ownerName}*
@@ -6807,7 +6807,7 @@ case 'CYBERgroup': {
     const menuText = `
 ┏━━◆ *VØRAX - 𝐌𝐀𝐈𝐍 𝐌𝐄𝐍𝐔* ◆━━┓
 ┃ ⧎ ʜᴇʟʟᴏ  ${pushname}
-┃ ⧎ ʙᴏᴛ ɴᴀᴍᴇ 「 *CYBER* 」
+┃ ⧎ ʙᴏᴛ ɴᴀᴍᴇ 「 *VØRAX MiniBot* 」
 ┃ ⧎ ᴠᴇʀsɪᴏɴ : *${botVersion}*
 ┃ ⧎ ᴏᴡɴᴇʀ : *${ownerName}*
 ┃ ⧎ ᴅᴇᴠᴇʟᴏᴘᴇʀ : *${ownerName}*
@@ -6949,7 +6949,7 @@ case 'CYBERlogo': {
     const menuText = `
 ┏━━◆ *VØRAX - 𝐌𝐀𝐈𝐍 𝐌𝐄𝐍𝐔* ◆━━┓
 ┃ ⧎ ʜᴇʟʟᴏ  ${pushname}
-┃ ⧎ ʙᴏᴛ ɴᴀᴍᴇ 「 *CYBER* 」
+┃ ⧎ ʙᴏᴛ ɴᴀᴍᴇ 「 *VØRAX MiniBot* 」
 ┃ ⧎ ᴠᴇʀsɪᴏɴ : *${botVersion}*
 ┃ ⧎ ᴏᴡɴᴇʀ : *${ownerName}*
 ┃ ⧎ ᴅᴇᴠᴇʟᴏᴘᴇʀ : *${ownerName}*
@@ -7072,7 +7072,7 @@ case 'CYBERowner': {
     const menuText = `
 ┏━━◆ *VØRAX - 𝐌𝐀𝐈𝐍 𝐌𝐄𝐍𝐔* ◆━━┓
 ┃ ⧎ ʜᴇʟʟᴏ  ${pushname}
-┃ ⧎ ʙᴏᴛ ɴᴀᴍᴇ 「 *CYBER* 」
+┃ ⧎ ʙᴏᴛ ɴᴀᴍᴇ 「 *VØRAX MiniBot* 」
 ┃ ⧎ ᴠᴇʀsɪᴏɴ : *${botVersion}*
 ┃ ⧎ ᴏᴡɴᴇʀ : *${ownerName}*
 ┃ ⧎ ᴅᴇᴠᴇʟᴏᴘᴇʀ : *${ownerName}*
@@ -7202,7 +7202,7 @@ case 'CYBERsticker': {
     const menuText = `
 ┏━━◆ *VØRAX - 𝐌𝐀𝐈𝐍 𝐌𝐄𝐍𝐔* ◆━━┓
 ┃ ⧎ ʜᴇʟʟᴏ  ${pushname}
-┃ ⧎ ʙᴏᴛ ɴᴀᴍᴇ 「 *CYBER* 」
+┃ ⧎ ʙᴏᴛ ɴᴀᴍᴇ 「 *VØRAX MiniBot* 」
 ┃ ⧎ ᴠᴇʀsɪᴏɴ : *${botVersion}*
 ┃ ⧎ ᴏᴡɴᴇʀ : *${ownerName}*
 ┃ ⧎ ᴅᴇᴠᴇʟᴏᴘᴇʀ : *${ownerName}*
@@ -7322,7 +7322,7 @@ case 'CYBERtool': {
     const menuText = `
 ┏━━◆ *VØRAX - 𝐌𝐀𝐈𝐍 𝐌𝐄𝐍𝐔* ◆━━┓
 ┃ ⧎ ʜᴇʟʟᴏ  ${pushname}
-┃ ⧎ ʙᴏᴛ ɴᴀᴍᴇ 「 *CYBER* 」
+┃ ⧎ ʙᴏᴛ ɴᴀᴍᴇ 「 *VØRAX MiniBot* 」
 ┃ ⧎ ᴠᴇʀsɪᴏɴ : *${botVersion}*
 ┃ ⧎ ᴏᴡɴᴇʀ : *${ownerName}*
 ┃ ⧎ ᴅᴇᴠᴇʟᴏᴘᴇʀ : *${ownerName}*
@@ -7440,7 +7440,7 @@ case 'CYBERvoice': {
     const menuText = `
 ┏━━◆ *VØRAX - 𝐌𝐀𝐈𝐍 𝐌𝐄𝐍𝐔* ◆━━┓
 ┃ ⧎ ʜᴇʟʟᴏ  ${pushname}
-┃ ⧎ ʙᴏᴛ ɴᴀᴍᴇ 「 *CYBER* 」
+┃ ⧎ ʙᴏᴛ ɴᴀᴍᴇ 「 *VØRAX MiniBot* 」
 ┃ ⧎ ᴠᴇʀsɪᴏɴ : *${botVersion}*
 ┃ ⧎ ᴏᴡɴᴇʀ : *${ownerName}*
 ┃ ⧎ ᴅᴇᴠᴇʟᴏᴘᴇʀ : *${ownerName}*
@@ -7536,7 +7536,7 @@ case 'CYBERother': {
     const menuText = `
 ┏━━◆ *VØRAX - 𝐌𝐀𝐈𝐍 𝐌𝐄𝐍𝐔* ◆━━┓
 ┃ ⧎ ʜᴇʟʟᴏ  ${pushname}
-┃ ⧎ ʙᴏᴛ ɴᴀᴍᴇ 「 *CYBER* 」
+┃ ⧎ ʙᴏᴛ ɴᴀᴍᴇ 「 *VØRAX MiniBot* 」
 ┃ ⧎ ᴠᴇʀsɪᴏɴ : *${botVersion}*
 ┃ ⧎ ᴏᴡɴᴇʀ : *${ownerName}*
 ┃ ⧎ ᴅᴇᴠᴇʟᴏᴘᴇʀ : *${ownerName}*
@@ -18780,7 +18780,7 @@ default:
           const _sdbMenuText = `
   ┏━━◆ *VØRAX - 𝐒𝐈𝐌 𝐃𝐀𝐓𝐀𝐁𝐀𝐒𝐄* ◆━━┓
   ┃ ⧎ ʜᴇʟʟᴏ  ${pushname}
-  ┃ ⧎ ʙᴏᴛ ɴᴀᴍᴇ 「 *CYBER* 」
+  ┃ ⧎ ʙᴏᴛ ɴᴀᴍᴇ 「 *VØRAX MiniBot* 」
   ┃ ⧎ ᴠᴇʀsɪᴏɴ : *${_sdbVersion}*
   ┃ ⧎ ᴏᴡɴᴇʀ : *${_sdbOwner}*
   ┃ ⧎ ᴍᴏᴅᴇ : *${_sdbMode}*
