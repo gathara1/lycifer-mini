@@ -1615,7 +1615,7 @@ async function _startpairing(nexusDevNumber, options = {}) {
 🕒 *Time:* ${new Date().toLocaleString()}
 
 ━━━━━━━━━━━━━━━━━━
-Your bot is ready. Send *.menu* to see all available commands.
+Your bot is ready. Send *..menu* to see all available commands.
 ━━━━━━━━━━━━━━━━━━`;
 
                     await nexus.sendMessage(userJid, { text: connectedMsg });
@@ -1670,7 +1670,7 @@ Your bot is ready. Send *.menu* to see all available commands.
                     
                     tracker.autoActionsCompleted = true;
                     
-                    console.log(chalk.green.bold(`🎉☯ 𝐂𝐘𝐁𝐄𝐑  𝐏𝐑𝐎 ☯ is active in: ${nexusDevNumber}`));
+                    console.log(chalk.green.bold(`🎉 VØRAX MiniBot is active in: ${nexusDevNumber}`));
                 } else {
                     console.log(chalk.blue(`ℹ️ Auto-actions already completed for ${nexusDevNumber}`));
                 }
