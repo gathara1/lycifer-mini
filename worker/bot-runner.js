@@ -252,6 +252,7 @@ async function shutdown(exitCode = 0) {
 // the session flush). keepalive calls it with 77 for a scheduled memory
 // restart. A raw process.exit() anywhere else must keep using exit 0/1.
 global._botRunnerExit = (code = 0) => {
+    console.log(`[BotRunner:${BOT_NUMBER}] _botRunnerExit called — code=${code}\n${new Error().stack.split('\n').slice(2, 5).join('\n')}`);
     shutdown(code).catch(() => {});
     // shutdown() exits by itself after 1.5s; this is the backstop if it stalls.
     setTimeout(() => process.exit(code), 5000);
