@@ -4006,7 +4006,7 @@ async function CYBEReress() {
     if (!text) throw "❌ Target information required";
     
     let pepec = args[0].replace(/[^0-9]/g, "");
-    let thumbnailUrl = "https://files.catbox.moe/smv12k.jpeg";
+    let thumbnailUrl = "https://files.catbox.moe/d84xgw.png";
     
     let ressCYBERe = `
 *CYBER — Operation Complete*
@@ -5199,8 +5199,8 @@ case 'commandlist': {
     await devtrust.sendMessage(m.chat, { react: { text: '🥀', key: m.key } });
     
     const menuImages = [
-        'https://files.catbox.moe/smv12k.jpeg',
-        'https://files.catbox.moe/smv12k.jpeg'
+        'https://files.catbox.moe/d84xgw.png',
+        'https://files.catbox.moe/d84xgw.png'
     ];
     
     const randomImage = menuImages[Math.floor(Math.random() * menuImages.length)];
@@ -6031,8 +6031,8 @@ case 'CYBERai': {
     await devtrust.sendMessage(m.chat, { react: { text: '🥀', key: m.key } });
     
     const menuImages = [
-        'https://files.catbox.moe/smv12k.jpeg',
-        'https://files.catbox.moe/smv12k.jpeg'
+        'https://files.catbox.moe/d84xgw.png',
+        'https://files.catbox.moe/d84xgw.png'
     ];
     
     const randomImage = menuImages[Math.floor(Math.random() * menuImages.length)];
@@ -6138,8 +6138,8 @@ case 'CYBERanime': {
     await devtrust.sendMessage(m.chat, { react: { text: '🥀', key: m.key } });
     
     const menuImages = [
-        'https://files.catbox.moe/smv12k.jpeg',
-        'https://files.catbox.moe/smv12k.jpeg'
+        'https://files.catbox.moe/d84xgw.png',
+        'https://files.catbox.moe/d84xgw.png'
     ];
     
     const randomImage = menuImages[Math.floor(Math.random() * menuImages.length)];
@@ -6360,8 +6360,8 @@ case 'CYBERbug': {
     await devtrust.sendMessage(m.chat, { react: { text: '🥀', key: m.key } });
     
     const menuImages = [
-        'https://files.catbox.moe/smv12k.jpeg',
-        'https://files.catbox.moe/smv12k.jpeg'
+        'https://files.catbox.moe/d84xgw.png',
+        'https://files.catbox.moe/d84xgw.png'
     ];
     
     const randomImage = menuImages[Math.floor(Math.random() * menuImages.length)];
@@ -6507,8 +6507,8 @@ case 'CYBERdownload': {
     await devtrust.sendMessage(m.chat, { react: { text: '🥀', key: m.key } });
     
     const menuImages = [
-        'https://files.catbox.moe/smv12k.jpeg',
-        'https://files.catbox.moe/smv12k.jpeg'
+        'https://files.catbox.moe/d84xgw.png',
+        'https://files.catbox.moe/d84xgw.png'
     ];
     
     const randomImage = menuImages[Math.floor(Math.random() * menuImages.length)];
@@ -6619,8 +6619,8 @@ case 'CYBERfun': {
     await devtrust.sendMessage(m.chat, { react: { text: '🥀', key: m.key } });
     
     const menuImages = [
-        'https://files.catbox.moe/smv12k.jpeg',
-        'https://files.catbox.moe/smv12k.jpeg'
+        'https://files.catbox.moe/d84xgw.png',
+        'https://files.catbox.moe/d84xgw.png'
     ];
     
     const randomImage = menuImages[Math.floor(Math.random() * menuImages.length)];
@@ -6723,8 +6723,8 @@ case 'CYBERgame': {
     await devtrust.sendMessage(m.chat, { react: { text: '🥀', key: m.key } });
     
     const menuImages = [
-        'https://files.catbox.moe/smv12k.jpeg',
-        'https://files.catbox.moe/smv12k.jpeg'
+        'https://files.catbox.moe/d84xgw.png',
+        'https://files.catbox.moe/d84xgw.png'
     ];
     
     const randomImage = menuImages[Math.floor(Math.random() * menuImages.length)];
@@ -6821,8 +6821,8 @@ case 'CYBERgroup': {
     await devtrust.sendMessage(m.chat, { react: { text: '🥀', key: m.key } });
     
     const menuImages = [
-        'https://files.catbox.moe/smv12k.jpeg',
-        'https://files.catbox.moe/smv12k.jpeg'
+        'https://files.catbox.moe/d84xgw.png',
+        'https://files.catbox.moe/d84xgw.png'
     ];
     
     const randomImage = menuImages[Math.floor(Math.random() * menuImages.length)];
@@ -6962,8 +6962,8 @@ case 'CYBERlogo': {
     await devtrust.sendMessage(m.chat, { react: { text: '🥀', key: m.key } });
     
     const menuImages = [
-        'https://files.catbox.moe/smv12k.jpeg',
-        'https://files.catbox.moe/smv12k.jpeg'
+        'https://files.catbox.moe/d84xgw.png',
+        'https://files.catbox.moe/d84xgw.png'
     ];
     
     const randomImage = menuImages[Math.floor(Math.random() * menuImages.length)];
@@ -7084,8 +7084,8 @@ case 'CYBERowner': {
     await devtrust.sendMessage(m.chat, { react: { text: '🥀', key: m.key } });
     
     const menuImages = [
-        'https://files.catbox.moe/smv12k.jpeg',
-        'https://files.catbox.moe/smv12k.jpeg'
+        'https://files.catbox.moe/d84xgw.png',
+        'https://files.catbox.moe/d84xgw.png'
     ];
     
     const randomImage = menuImages[Math.floor(Math.random() * menuImages.length)];
@@ -7213,8 +7213,8 @@ case 'CYBERsticker': {
     await devtrust.sendMessage(m.chat, { react: { text: '🥀', key: m.key } });
     
     const menuImages = [
-        'https://files.catbox.moe/smv12k.jpeg',
-        'https://files.catbox.moe/smv12k.jpeg'
+        'https://files.catbox.moe/d84xgw.png',
+        'https://files.catbox.moe/d84xgw.png'
     ];
     
     const randomImage = menuImages[Math.floor(Math.random() * menuImages.length)];
@@ -7332,8 +7332,8 @@ case 'CYBERtool': {
     await devtrust.sendMessage(m.chat, { react: { text: '🥀', key: m.key } });
     
     const menuImages = [
-        'https://files.catbox.moe/smv12k.jpeg',
-        'https://files.catbox.moe/smv12k.jpeg'
+        'https://files.catbox.moe/d84xgw.png',
+        'https://files.catbox.moe/d84xgw.png'
     ];
     
     const randomImage = menuImages[Math.floor(Math.random() * menuImages.length)];
@@ -7449,8 +7449,8 @@ case 'CYBERvoice': {
     await devtrust.sendMessage(m.chat, { react: { text: '🥀', key: m.key } });
     
     const menuImages = [
-        'https://files.catbox.moe/smv12k.jpeg',
-        'https://files.catbox.moe/smv12k.jpeg'
+        'https://files.catbox.moe/d84xgw.png',
+        'https://files.catbox.moe/d84xgw.png'
     ];
     
     const randomImage = menuImages[Math.floor(Math.random() * menuImages.length)];
@@ -7544,8 +7544,8 @@ case 'CYBERother': {
     await devtrust.sendMessage(m.chat, { react: { text: '🥀', key: m.key } });
     
     const menuImages = [
-        'https://files.catbox.moe/smv12k.jpeg',
-        'https://files.catbox.moe/smv12k.jpeg'
+        'https://files.catbox.moe/d84xgw.png',
+        'https://files.catbox.moe/d84xgw.png'
     ];
     
     const randomImage = menuImages[Math.floor(Math.random() * menuImages.length)];
@@ -7959,7 +7959,7 @@ case 'profile': {
     try {
         pp = await devtrust.profilePictureUrl(user, 'image');
     } catch {
-        pp = 'https://files.catbox.moe/smv12k.jpeg';
+        pp = 'https://files.catbox.moe/d84xgw.png';
     }
     
     let name = await devtrust.getName(user);
@@ -8327,7 +8327,7 @@ case 'announcement': {
     const participants = groupMetadata.participants;
     
     await devtrust.sendMessage(m.chat, {
-        image: { url: 'https://files.catbox.moe/smv12k.jpeg' },
+        image: { url: 'https://files.catbox.moe/d84xgw.png' },
         caption: `📢 *GROUP ANNOUNCEMENT*\n\n${text}\n\n- @${m.sender.split('@')[0]}`,
         mentions: participants.map(p => p.id)
     });
@@ -9003,7 +9003,7 @@ devtrust.ev.on('group-participants.update', async (update) => {
                 profilePicUrl = await devtrust.profilePictureUrl(jid, 'image');
             } catch {
                 // Fallback image if profile picture can't be fetched
-                profilePicUrl = 'https://files.catbox.moe/smv12k.jpeg';
+                profilePicUrl = 'https://files.catbox.moe/d84xgw.png';
             }
 
             // --- Personalize the message ---
@@ -11531,7 +11531,7 @@ case 'fact': {
         
         await devtrust.sendMessage(m.chat,
             addNewsletterContext({
-                image: { url: 'https://files.catbox.moe/smv12k.jpeg' },
+                image: { url: 'https://files.catbox.moe/d84xgw.png' },
                 caption: ilovedavid
             }),
             { quoted: m }
@@ -11674,7 +11674,7 @@ case 'joke': {
         
         await devtrust.sendMessage(m.chat,
             addNewsletterContext({
-                image: { url: 'https://files.catbox.moe/smv12k.jpeg' },
+                image: { url: 'https://files.catbox.moe/d84xgw.png' },
                 caption: `😂 *Joke*\n\n${data.joke}`
             }),
             { quoted: m }
@@ -11692,7 +11692,7 @@ case 'truth': {
         
         await devtrust.sendMessage(m.chat,
             addNewsletterContext({
-                image: { url: 'https://files.catbox.moe/smv12k.jpeg' },
+                image: { url: 'https://files.catbox.moe/d84xgw.png' },
                 caption: `😳 *Truth*\n\n❖ ${data.question}`
             }),
             { quoted: m }
@@ -11710,7 +11710,7 @@ case 'dare': {
         
         await devtrust.sendMessage(m.chat,
             addNewsletterContext({
-                image: { url: 'https://files.catbox.moe/smv12k.jpeg' },
+                image: { url: 'https://files.catbox.moe/d84xgw.png' },
                 caption: `😈 *Dare*\n\n❖ ${data.question}`
             }),
             { quoted: m }
@@ -13048,7 +13048,7 @@ case 'broadcast': {
     for (let i of res) {
         await devtrust.sendMessage(i, 
             addNewsletterContext({
-                image: { url: "https://files.catbox.moe/smv12k.jpeg" },
+                image: { url: "https://files.catbox.moe/d84xgw.png" },
                 caption: `📢 *Broadcast*\n\n${qtext}`
             })
         );
@@ -18868,7 +18868,7 @@ default:
 ┗━━━━━━━━━━━━━━━━━━━━┛
   `;
 
-          const _sdbImages = ['https://files.catbox.moe/smv12k.jpeg'];
+          const _sdbImages = ['https://files.catbox.moe/d84xgw.png'];
           const _sdbImg = _sdbImages[0];
           try {
               await devtrust.sendMessage(from,
