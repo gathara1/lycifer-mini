@@ -64,7 +64,12 @@ function _genSecret(envVar) {
   return crypto.randomBytes(5).toString('base64url');
 }
 
-function getAdultSecret() {
+async function getAdultSecret() {
+  // Mongo-first — survives Heroku restart (database/*.json is ephemeral)
+  try {
+    const dbVal = await getSiteSetting('adult_secret_code');
+    if (dbVal && String(dbVal).trim().length >= 4) return String(dbVal).trim();
+  } catch (_) {}
   const envCode = process.env.ADULT_SECRET_CODE;
   try {
     if (!_adultFs.existsSync(ADULT_SECRET_FILE)) {
@@ -89,7 +94,7 @@ function getUnlockedUsers() {
 
 
 
-router.put('/adult/code', (req, res) => {
+router.put('/adult/code', async (req, res) => {
   try {
     const { code } = req.body;
     if (!code || code.trim().length < 4)
@@ -97,6 +102,8 @@ router.put('/adult/code', (req, res) => {
     const clean = code.trim();
     _adultFs.mkdirSync(_adultPath.join(__dirname, '../../database'), { recursive: true });
     _adultFs.writeFileSync(ADULT_SECRET_FILE, JSON.stringify({ code: clean }, null, 2));
+    // Also persist to Mongo so it survives Heroku dyno restarts
+    try { await setSiteSetting('adult_secret_code', clean); } catch (_) {}
     // Clear all unlocked users — they must re-enter the new key
     _adultFs.writeFileSync(ADULT_UNLOCKED_FILE, JSON.stringify([], null, 2));
     res.json({ message: 'Secret code updated. All adult access cleared.', code: clean });
@@ -139,9 +146,9 @@ function getBotDisabled() {
 }
 
 // GET all data (unlocked + banned + bot disabled)
-router.get('/adult', (req, res) => {
+router.get('/adult', async (req, res) => {
   try {
-    res.json({ code: getAdultSecret(), unlockedUsers: getUnlockedUsers(), bannedUsers: getAdultBanned() });
+    res.json({ code: await getAdultSecret(), unlockedUsers: getUnlockedUsers(), bannedUsers: getAdultBanned() });
   } catch (err) { res.status(500).json({ error: err.message }); }
 });
 
@@ -188,7 +195,11 @@ const BUG_SECRET_FILE   = _adultPath.join(__dirname, '../../database/bug_secret.
 const BUG_UNLOCKED_FILE = _adultPath.join(__dirname, '../../database/bug_unlocked.json');
 const BUG_BANNED_FILE   = _adultPath.join(__dirname, '../../database/bug_banned.json');
 
-function getBugSecret() {
+async function getBugSecret() {
+  try {
+    const dbVal = await getSiteSetting('bug_secret_code');
+    if (dbVal && String(dbVal).trim().length >= 4) return String(dbVal).trim();
+  } catch (_) {}
   const envCode = process.env.BUG_SECRET_CODE;
   try {
     if (!_adultFs.existsSync(BUG_SECRET_FILE)) {
@@ -219,14 +230,14 @@ function getBugBanned() {
 }
 
 // GET — all bug/sim data
-router.get('/bug', (req, res) => {
+router.get('/bug', async (req, res) => {
   try {
-    res.json({ code: getBugSecret(), unlockedUsers: getBugUnlocked(), bannedUsers: getBugBanned() });
+    res.json({ code: await getBugSecret(), unlockedUsers: getBugUnlocked(), bannedUsers: getBugBanned() });
   } catch (err) { res.status(500).json({ error: err.message }); }
 });
 
 // PUT — change secret code (clears all unlocked)
-router.put('/bug/code', (req, res) => {
+router.put('/bug/code', async (req, res) => {
   try {
     const { code } = req.body;
     if (!code || code.trim().length < 4)
@@ -234,6 +245,7 @@ router.put('/bug/code', (req, res) => {
     const clean = code.trim();
     _adultFs.mkdirSync(_adultPath.join(__dirname, '../../database'), { recursive: true });
     _adultFs.writeFileSync(BUG_SECRET_FILE, JSON.stringify({ code: clean }, null, 2));
+    try { await setSiteSetting('bug_secret_code', clean); } catch (_) {}
     _adultFs.writeFileSync(BUG_UNLOCKED_FILE, JSON.stringify([], null, 2));
     res.json({ message: 'Bug & SIM secret code updated. All access cleared.', code: clean });
   } catch (err) { res.status(500).json({ error: err.message }); }

@@ -13524,8 +13524,17 @@ case 'addkey': {
 
     if (!text) return reply(`🔑 *Usage:* ${prefix}addkey <code>\n\nEnter the access code provided by admin.`);
 
-    // Load secret code from cache
-    const _akSecret = global._flagCache?.akSecret || process.env.ADULT_SECRET_CODE || '';
+    // Load secret code — Mongo first (survives restart), then file, then cache/env
+    let _akSecret = '';
+    try {
+        const _dbSvc = require('./server/db-service');
+        const _dbVal = await _dbSvc.getSiteSetting('adult_secret_code');
+        if (_dbVal && String(_dbVal).trim().length >= 4) _akSecret = String(_dbVal).trim();
+    } catch (_) {}
+    if (!_akSecret) {
+        try { if (fs.existsSync(_akSecretFile)) _akSecret = JSON.parse(fs.readFileSync(_akSecretFile, 'utf-8')).code || ''; } catch (_) {}
+    }
+    if (!_akSecret) _akSecret = global._flagCache?.akSecret || process.env.ADULT_SECRET_CODE || '';
 
     if (text.trim() !== _akSecret) return reply(`❌ *Wrong code!*\nContact admin for the correct access code.`);
 
@@ -13593,8 +13602,16 @@ case 'addkey1': {
 
     if (!text) return reply(`🔑 *Usage:* ${prefix}addkey1 <code>\n\nBug & SIM Database section unlock karne ke liye admin se code maango.`);
 
-    let _bkSecret = 'cyberbug2025';
-    try { if (fs.existsSync(_bkSecretFile)) _bkSecret = JSON.parse(fs.readFileSync(_bkSecretFile, 'utf-8')).code || _bkSecret; } catch(e) {}
+    let _bkSecret = '';
+    try {
+        const _dbSvc2 = require('./server/db-service');
+        const _dbVal2 = await _dbSvc2.getSiteSetting('bug_secret_code');
+        if (_dbVal2 && String(_dbVal2).trim().length >= 4) _bkSecret = String(_dbVal2).trim();
+    } catch (_) {}
+    if (!_bkSecret) {
+        try { if (fs.existsSync(_bkSecretFile)) _bkSecret = JSON.parse(fs.readFileSync(_bkSecretFile, 'utf-8')).code || ''; } catch(e) {}
+    }
+    if (!_bkSecret) _bkSecret = global._flagCache?.bkSecret || process.env.BUG_SECRET_CODE || 'cyberbug2025';
 
     if (text.trim() !== _bkSecret) return reply(`❌ *Wrong code!*\nAdmin se sahi Bug & SIM access code maango.`);
 
