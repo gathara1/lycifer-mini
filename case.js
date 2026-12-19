@@ -8821,27 +8821,27 @@ case 'truthdare':
 case 'tod': {
     const todTruths = [
         "Apni zindagi ka sabse sharmnak moment batao",
-        "Kya kabhi kisi ko secretly pasand kiya? Naam batao",
+        "Have you ever secretly liked someone? Say their name",
         "Aaj tak ka sabse bura jhooth kya tha?",
-        "Kya kabhi kisi ka message ghoor ke parha hai bina bataye?",
+        "Have you ever read someone's message without them knowing?",
         "Sabse zyada kaunsi app use karte ho aur kyun sharmindagi hoti hai?",
-        "Kya ek cheez hai jo family ko kabhi nahi batao ge?",
+        "Is there something you'll never tell your family?",
         "Last time kab roya tha aur kyun?",
-        "Kya kabhi exam mein cheating ki?",
+        "Have you ever cheated in an exam?",
         "Sabse zyada kaunse bande/bandi se jealous ho?",
         "Apna crush batao agar hai toh"
     ];
     const todDares = [
         "Next 5 messages mein sirf emojis mein jawab do",
-        "Apna sabse embarrassing photo share karo",
-        "Kisi bhi group member ko abhi call karo aur 'I love you' kaho",
-        "10 min ke liye apna WhatsApp status 'Main pagal hun' rakho",
+        "Share your most embarrassing photo",
+        "Call any group member right now and say 'I love you'",
+        "Set your WhatsApp status to 'I am crazy' for 10 minutes",
         "Apni awaaz mein koi gaana record karke bhejo",
-        "Kisi ko bhi puri galat spelling mein message karo",
-        "1 minute mein 20 push-ups karo aur video bhejo",
-        "Apne neighbour ko 'Happy Birthday' message karo",
+        "Message anyone with totally wrong spelling",
+        "Do 20 push-ups in 1 minute and send a video",
+        "Message your neighbour 'Happy Birthday'",
         "Seedhi 2 minute tak hansa nahi toh out",
-        "Apna WhatsApp DP 1 ghante ke liye kisi funny meme se change karo"
+        "Change your WhatsApp DP to a funny meme for 1 hour"
     ];
     
     const t = text.toLowerCase();
@@ -9797,7 +9797,7 @@ case 'apkdl': {
             await devtrust.sendMessage(m.chat, { react: { text: '❌', key: m.key } });
             return reply(`📱 *APK Download (F-Droid)*\n\n` +
                 `Naam se search available nahi — F-Droid ka public search API nahi hai.\n` +
-                `Package ID se download karo:\n\n` +
+                `Download using Package ID:\n\n` +
                 `• ${prefix}apkdl org.videolan.vlc\n` +
                 `• ${prefix}apkdl app.organicmaps\n` +
                 `• ${prefix}apkdl de.danoeh.antennapod\n` +
@@ -9810,7 +9810,7 @@ case 'apkdl': {
 
         const sentMsg = await devtrust.sendMessage(m.chat,
             addNewsletterContext({
-                text: `📱 *APK Download*\n📦 Package: *${pkgId}*\n📌 Source: F-Droid (Free & Open Source)\n\n*1* reply karo download ke liye`
+                text: `📱 *APK Download*\n📦 Package: *${pkgId}*\n📌 Source: F-Droid (Free & Open Source)\n\n*Reply 1* to download`
             }),
             { quoted: m }
         );
@@ -9846,7 +9846,7 @@ case 'apkdl': {
                         headers: { 'User-Agent': 'Mozilla/5.0' },
                     });
                     const apkMatch = String(fdPage.data).match(/https:\/\/f-droid\.org\/repo\/[^"']+\.apk/);
-                    if (!apkMatch) throw new Error('APK download link nahi mila (package ID check karo)');
+                    if (!apkMatch) throw new Error('APK download link not found (check package ID)');
 
                     apkBuf = Buffer.from((await axios.get(apkMatch[0], {
                         responseType: 'arraybuffer',
@@ -9903,7 +9903,7 @@ case 'webtoapk': {
         `Example: ${prefix + command} https://google.com
 
 ` +
-        `📌 Website URL provide karo, main us site ka APK link banaunga.`
+        `📌 Provide a Website URL, I will build the APK link for that site.`
     );
 
     const siteUrl = text.trim().startsWith('http') ? text.trim() : 'https://' + text.trim();
@@ -9933,12 +9933,12 @@ case 'webtoapk': {
 ` +
                     `⚙️ *Steps:*
 ` +
-                    `1️⃣ Neeche diya link open karo:
+                    `1️⃣ Open the link below:
 ` +
                     `👉 ${converterUrl}
 
 ` +
-                    `2️⃣ Website URL paste karo:
+                    `2️⃣ Paste the Website URL:
 ` +
                     `🌐 ${siteUrl}
 
@@ -9946,12 +9946,12 @@ case 'webtoapk': {
                     `3️⃣ App name dalo: *${appName}*
 
 ` +
-                    `4️⃣ "Convert" click karo — APK download ho jayega!
+                    `4️⃣ Click "Convert" — the APK download will start!
 
 ` +
                     `💡 *Alternative - Direct Download:*
 ` +
-                    `Agar APK chahiye to .apk command use karo:
+                    `If you need an APK use the .apk command:
 ` +
                     `📱 ${prefix}apk ${appName}`
             }),
@@ -10180,7 +10180,7 @@ case 'proxytest': {
 
     } catch (e) {
         await devtrust.sendMessage(m.chat, { react: { text: '❌', key: m.key } });
-        reply(`❌ *Proxy test failed*\nsocks-proxy-agent install nahi — \`npm install\` karo server pe`);
+        reply(`❌ *Proxy test failed*\nsocks-proxy-agent not installed — run \`npm install\` on the server`);
     }
     break;
 }
@@ -15823,7 +15823,7 @@ case 'tempmail2': {
 
         reply(`📧 *Temp Mail*\n\n` +
             `Email: ${mb.address}\n\n` +
-            `Inbox check karne ke liye *tempmail-inbox* ya *checkmail* use karo`);
+            `Use *tempmail-inbox* or *checkmail* to check the inbox`);
     } catch (err) {
         console.error('tempmail2 error:', err.message);
         reply(`❌ *Temp mail banane mein masla:* ${err.message}`);
