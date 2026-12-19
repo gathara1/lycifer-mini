@@ -14,7 +14,19 @@ async function requirePairingOwner(req, res, next) {
     const clean = String(req.params.number || req.body?.phoneNumber || '').replace(/[^0-9]/g, '');
     if (!clean) return res.status(400).json({ error: 'Invalid phone number format.' });
     const { isNumberOwnedByUser } = require('../db-service');
-    if (!(await isNumberOwnedByUser(clean, req.user.id))) {
+    let owned = await isNumberOwnedByUser(clean, req.user.id);
+    if (!owned) {
+      try {
+        const { BotSession } = require('../models/BotSession');
+        const sess = await BotSession.findOne({ number: clean })
+          .select('pairingOwnerId')
+          .lean();
+        if (sess && String(sess.pairingOwnerId || '') === String(req.user.id)) {
+          owned = true;
+        }
+      } catch (_) {}
+    }
+    if (!owned) {
       return res.status(404).json({ error: 'Pairing request not found.' });
     }
     req.pairingNumber = clean;

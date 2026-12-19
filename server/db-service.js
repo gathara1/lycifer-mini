@@ -769,10 +769,21 @@ async function isNumberOwnedByUser(number, userId) {
   if (!clean || userId == null) return false;
   if (isMongoMode()) {
     const { LinkedNumber, BotSession, PairingRequest } = M();
-    const linked = await LinkedNumber.exists({
-      ownerId: userId,
+    const _mongoose = require('mongoose');
+    let _ownerIdQuery = userId;
+    try { if (_mongoose.isValidObjectId(userId)) _ownerIdQuery = new _mongoose.Types.ObjectId(String(userId)); } catch (_) {}
+    let linked = await LinkedNumber.exists({
+      ownerId: _ownerIdQuery,
       number: { $regex: `^${clean}(?:@s\\.whatsapp\\.net)?$`, $options: 'i' },
     });
+    if (!linked) {
+      try {
+        linked = await LinkedNumber.exists({
+          ownerId: String(userId),
+          number: { $regex: `^${clean}(?:@s\\.whatsapp\\.net)?$`, $options: 'i' },
+        });
+      } catch (_) {}
+    }
     if (linked) return true;
     const session = await BotSession.exists({ number: clean, pairingOwnerId: String(userId) });
     if (session) return true;
@@ -1049,7 +1060,7 @@ async function getBotSessionsByNumbers(numbers) {
   if (isMongoMode()) {
     const { BotSession } = M();
     const docs = await BotSession.find({ number: { $in: cleans } })
-      .select('number status lastActive connectedAt commandReady wsState connectionStatus lastErrorMessage reconnectAttempts hostDyno')
+      .select('number status lastActive connectedAt commandReady wsState connectionStatus lastErrorMessage reconnectAttempts hostDyno pairingOwnerId')
       .lean();
     for (const s of docs) {
       map[s.number] = s;
