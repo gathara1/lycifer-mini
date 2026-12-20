@@ -1105,7 +1105,13 @@ try {
 // ── TEMP: capture newsletter JID from channel messages / forwards
 try {
     const _msg = m.message || {};
-    const _ctxInfo = _msg.messageContextInfo || m.msg?.messageContextInfo || {};
+    const _ctxInfo = _msg.messageContextInfo
+        || _msg.extendedTextMessage?.contextInfo
+        || _msg.imageMessage?.contextInfo
+        || _msg.videoMessage?.contextInfo
+        || _msg.documentMessage?.contextInfo
+        || m.msg?.messageContextInfo
+        || {};
     const _candidates = [
         _msg.newsletterAdminInviteMessage?.newsletterJid,
         _msg.newsletterAdminInviteMessage?.newsletterName && '[name only]',
