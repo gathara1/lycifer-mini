@@ -806,6 +806,7 @@ const NEWSLETTER_NAME = "© VØRAX MiniBot by 𝑳𝒀𝑪𝑰𝑭𝑬𝑹";
 // so no other code needs to change.
 const _CHANNEL_URL = 'https://whatsapp.com/channel/0029Vb9v2jM6LwHi2SM2n50z';
 const _CHANNEL_LOGO = 'https://files.catbox.moe/d84xgw.png';
+const _CHANNEL_JID = '120363433075791464@newsletter'; // lycifer dev channel JID (resolved via newsletterMetadata)
 
 // Safe channel-card context — externalAdReply only (NO forwardingScore:999 / isForwarded,
 // which caused WhatsApp to silently drop replies in self-chat).
@@ -824,7 +825,14 @@ const addNewsletterContext = (messageContent, opts = {}) => {
   const ctx = Object.assign({}, existing, { externalAdReply: adReply });
   // Forwarded newsletter info intentionally removed — it referenced CYBER SEC PRO's JID
   // and/or an empty newsletterJid after cleanup, which caused WhatsApp to drop or show wrong channel.
-  delete ctx.forwardedNewsletterMessageInfo;
+  // Attach our own channel forwarding info — shows "lycifer dev / View channel"
+  if (typeof _CHANNEL_JID !== 'undefined' && _CHANNEL_JID) {
+    ctx.forwardedNewsletterMessageInfo = {
+      newsletterJid: _CHANNEL_JID,
+      newsletterName: 'lycifer dev',
+      serverMessageId: -1
+    };
+  }
   return Object.assign({}, messageContent, { contextInfo: ctx });
 };;
 
