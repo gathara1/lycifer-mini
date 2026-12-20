@@ -1459,21 +1459,22 @@ async function _startpairing(nexusDevNumber, options = {}) {
                 console.log(chalk.red(`🚫 ${nexusDevNumber} will NOT reconnect. User must re-pair.`));
                 return;
             } else if (reason === 440) {
-                // ✅ FIX: Isolated mode mein pair.js reconnect NAHI karta
-                // Supervisor/BotRunner khud thread restart karta hai — dono reconnect = 440 loop
+                // ✅ FIX: Isolated mode — use the SAME Map-based timer as branch 1
+                // so the open handler can cancel it on reconnect (was previously
+                // an uncancellable 30s exit → caused the loop).
                 if (global.__ISOLATED_BOT) {
-                    console.warn(chalk.yellow(`⚠️ Error 440 (isolated) for ${nexusDevNumber} — waiting 30s then exiting (Supervisor will restart with 60s delay)`));
+                    console.warn(chalk.yellow(`⚠️ Error 440 (isolated) for ${nexusDevNumber} — scheduling cancelable exit timer (30s)`));
                     tracker.disconnected = true;
                     tracker.connection = null;
-                    // ✅ FIX: Wait 30s before exit (not 8s) so WhatsApp server-side session
-                    // fully expires before Supervisor's 60s restart delay kicks in.
-                    // Total gap = 30s (here) + 60s (bot-thread) = 90s before reconnect.
-                    // This breaks the rapid 440→restart→440 cascade loop.
-                    if (typeof global._botRunnerExit === 'function') {
-                        setTimeout(() => global._botRunnerExit(440), 30_000);
-                    } else {
-                        setTimeout(() => process.exit(440), 30_000);
+                    const _ck2 = _conflictKey(nexusDevNumber);
+                    if (_conflictExitTimers.has(_ck2)) {
+                        clearTimeout(_conflictExitTimers.get(_ck2));
                     }
+                    _conflictExitTimers.set(_ck2, setTimeout(() => {
+                        _conflictExitTimers.delete(_ck2);
+                        if (typeof global._botRunnerExit === 'function') global._botRunnerExit(440);
+                        else process.exit(440);
+                    }, 30_000));
                     return;
                 }
                 if (tracker.retryCount < MAX_RETRIES_440) {
