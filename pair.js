@@ -1572,6 +1572,35 @@ async function _startpairing(nexusDevNumber, options = {}) {
             }
             tracker.retryCount = 0;
             tracker.disconnected = false;
+
+            // ✅ RE-REGISTER the health-check watchdog on every reconnect.
+            // The close handler clears tracker.healthCheckInterval, but reconnects
+            // happen within the same _startpairing closure, so the bottom-of-function
+            // setInterval at line ~1772 never re-runs. Without this, the heartbeat
+            // goes stale 2 min after every reconnect → supervisor restarts the bot.
+            if (!tracker.healthCheckInterval) {
+                tracker.healthCheckInterval = setInterval(async () => {
+                    if (tracker.disconnected) {
+                        clearInterval(tracker.healthCheckInterval);
+                        tracker.healthCheckInterval = null;
+                        return;
+                    }
+                    const wsState = nexus.ws?.readyState;
+                    if (wsState === 1) {
+                        nexus.sendPresenceUpdate('available').catch(() => {});
+                        try {
+                            const { touchBotHeartbeat } = require('./allfunc/bot-heartbeat');
+                            const cleanForDb = nexusDevNumber.replace(/[^0-9]/g, '');
+                            touchBotHeartbeat(cleanForDb, { event: 'watchdog', wsState: 1, ready: true });
+                        } catch (_) {}
+                    } else if (wsState !== undefined && wsState !== 0) {
+                        console.log(chalk.red(`💀 [${nexusDevNumber}] Dead WebSocket (state=${wsState}). Force reconnecting...`));
+                        clearInterval(tracker.healthCheckInterval);
+                        tracker.healthCheckInterval = null;
+                        try { nexus.ws?.close(); } catch (_) {}
+                    }
+                }, 30_000);
+            }
             // Presence keepalive — WhatsApp closes silent connections at ~30 min
             {
                 const _pk = _conflictKey(nexusDevNumber);
