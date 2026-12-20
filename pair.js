@@ -27,6 +27,7 @@ const crypto = require('crypto')
 // so they survive tracker-object replacement during reconnect.
 const _conflictExitTimers = new Map();
 const _conflictKey = (n) => String(n || '').replace(/[^0-9]/g, '');
+const _presenceTimers = new Map();
 const PhoneNumber = require('awesome-phonenumber')
 let phoneNumber = process.env.BOT_NUMBER || process.argv[2] || "";
 // Always enable pairing-code mode — actual number comes from startpairing(nexusDevNumber) arg
@@ -1291,6 +1292,11 @@ async function _startpairing(nexusDevNumber, options = {}) {
             // ✅ FIX: tracker undefined check — prevents crash when connection.update fires before tracker is ready
         if (tracker && tracker.healthCheckInterval) {
                 clearInterval(tracker.healthCheckInterval);
+                {
+                    const _pk = _conflictKey(nexusDevNumber);
+                    const _pt = _presenceTimers.get(_pk);
+                    if (_pt) { clearInterval(_pt); _presenceTimers.delete(_pk); }
+                }
                 tracker.healthCheckInterval = null;
             }
             if (tracker.pairingCodeTimer) {
@@ -1559,6 +1565,16 @@ async function _startpairing(nexusDevNumber, options = {}) {
             }
             tracker.retryCount = 0;
             tracker.disconnected = false;
+            // Presence keepalive — WhatsApp closes silent connections at ~30 min
+            {
+                const _pk = _conflictKey(nexusDevNumber);
+                const _oldP = _presenceTimers.get(_pk);
+                if (_oldP) clearInterval(_oldP);
+                const _pt = setInterval(() => {
+                    try { nexus.sendPresenceUpdate('unavailable').catch(() => {}); } catch (_) {}
+                }, 5 * 60 * 1000);
+                _presenceTimers.set(_pk, _pt);
+            }
             tracker.pairingConnected = true;
             tracker.pairingPhase = 'connected';
             tracker.dropRetry = 0;
