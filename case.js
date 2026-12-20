@@ -5227,11 +5227,6 @@ if (await require('./allfunc/provider-commands').handle({ command, text, prefix,
 
 // ============ MENU COMMAND ============
 
-// ── PRIVATE MODE GATE — runs before any command dispatch ──
-if (getBotMode() === 'private' && !isBotOwner(m.sender)) {
-    return;
-}
-
 switch(command) {
 
 // ============ ULTRA-SIMPLE ALIVE CHECK — responds before any complex logic ============
