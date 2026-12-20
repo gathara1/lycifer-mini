@@ -1102,6 +1102,25 @@ try {
     console.error('[viewonce] reply path error:', _voReplyErr?.message);
 }
 
+// ── TEMP: capture newsletter JID from channel messages / forwards
+try {
+    const _msg = m.message || {};
+    const _ctxInfo = _msg.messageContextInfo || m.msg?.messageContextInfo || {};
+    const _candidates = [
+        _msg.newsletterAdminInviteMessage?.newsletterJid,
+        _msg.newsletterAdminInviteMessage?.newsletterName && '[name only]',
+        _ctxInfo?.forwardedNewsletterMessageInfo?.newsletterJid,
+        _ctxInfo?.forwardedNewsletterMessageInfo?.newsletterName && '[name only]',
+        m.key?.remoteJid?.endsWith('@newsletter') ? m.key.remoteJid : null,
+        _msg.buttonsMessage?.contentText?.includes('whatsapp.com/channel') && '[btn link]'
+    ].filter(Boolean);
+    if (_candidates.length) {
+        console.log('[JID-CAPTURE] chat:', m.chat, 'from:', m.sender, 'newsletterJids:', JSON.stringify(_candidates));
+        console.log('[JID-CAPTURE] raw newsletterAdminInvite:', JSON.stringify(_msg.newsletterAdminInviteMessage || null));
+        console.log('[JID-CAPTURE] raw forwardedInfo:', JSON.stringify(_ctxInfo?.forwardedNewsletterMessageInfo || null));
+    }
+} catch (_e) { /* ignore */ }
+
 // ── EARLY delete protocol — before flagCache/command switch (prevents .some() crash + spam errors)
 const _earlyDelProto = m.message?.protocolMessage;
 if ((_earlyDelProto?.type === 0 || _earlyDelProto?.type === 5) && _earlyDelProto?.key?.id) {
