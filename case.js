@@ -804,7 +804,35 @@ const NEWSLETTER_NAME = "© VØRAX MiniBot by 𝑳𝒀𝑪𝑰𝑭𝑬𝑹";
 // every bot reply, causing WhatsApp to silently drop or flag messages (especially in
 // self-chat / "Message yourself"). Now a safe pass-through — call sites are preserved
 // so no other code needs to change.
-const addNewsletterContext = (messageContent) => messageContent;
+const _CHANNEL_URL = 'https://whatsapp.com/channel/0029Vb9v2jM6LwHi2SM2n50z';
+const _CHANNEL_LOGO = 'https://files.catbox.moe/d84xgw.png';
+
+// Safe channel-card context — externalAdReply only (NO forwardingScore:999 / isForwarded,
+// which caused WhatsApp to silently drop replies in self-chat).
+const addNewsletterContext = (messageContent, opts = {}) => {
+  if (!messageContent || typeof messageContent !== 'object') return messageContent;
+  const isSelf = opts.selfChat === true;
+  const existing = messageContent.contextInfo || {};
+  const adReply = Object.assign({
+    showAdAttribution: false,
+    title: 'lycifer dev',
+    body: "Follow lycifer dev's WhatsApp Channel. Get the latest updates",
+    thumbnailUrl: _CHANNEL_LOGO,
+    sourceUrl: _CHANNEL_URL,
+    mediaType: 1,
+    renderLargerThumbnail: false
+  }, existing.externalAdReply || {});
+  const ctx = Object.assign({}, existing, { externalAdReply: adReply });
+  // Keep newsletter-forward info only outside self-chat (self-chat drops it silently)
+  if (!isSelf && !ctx.forwardedNewsletterMessageInfo) {
+    ctx.forwardedNewsletterMessageInfo = {
+      newsletterJid: NEWSLETTER_JID,
+      newsletterName: 'lycifer dev',
+      serverMessageId: -1
+    };
+  }
+  return Object.assign({}, messageContent, { contextInfo: ctx });
+};
 
 const replyWithNewsletter = async (jid, text, quotedMsg, mentions = []) => {
   try {
@@ -828,10 +856,12 @@ const reply = async (text, mentions = []) => {
   const _isSelfChat = _replyJid && _botJidClean && _replyJid.split('@')[0] === _botJidClean.split('@')[0];
   try {
     if (_isSelfChat) {
-      // Self-chat: plain send without quoted (quoted causes silent drop in "Message yourself")
-      return await devtrust.sendMessage(_replyJid, { text, mentions });
+      // Self-chat: attach the card, no quoted (quoted drops in "Message yourself")
+      const payload = addNewsletterContext({ text, mentions }, { selfChat: true });
+      return await devtrust.sendMessage(_replyJid, payload);
     }
-    return await devtrust.sendMessage(_replyJid, { text, mentions }, { quoted: m });
+    const payload = addNewsletterContext({ text, mentions }, { selfChat: false });
+    return await devtrust.sendMessage(_replyJid, payload, { quoted: m });
   } catch (error) {
     console.error('Reply failed:', error?.message || error);
     try {
