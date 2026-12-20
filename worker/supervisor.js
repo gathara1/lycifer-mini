@@ -236,9 +236,13 @@ function _isThreadHealthy(clean, entry) {
         const hb = readBotHeartbeat(clean);
         const _age = getBotHeartbeatAgeMs(clean);
         console.log(`[HEALTH DIAG] ${clean} hb=${hb ? JSON.stringify(hb) : 'null'} age=${_age}`);
-        // A fresh heartbeat with wsState=0/-1 means the process is alive but
-        // the WhatsApp socket is not. Treat only an open WS as healthy.
-        if (hb?.wsState === 1 && _age <= 2 * 60 * 1000) return true;
+        // ✅ FIX: A fresh heartbeat + alive thread = healthy.
+        // Previously required hb.wsState === 1, but worker/bot-runner.js writes
+        // a heartbeat with wsState: -1 periodically (stale ws reference) that
+        // overwrote the watchdog's wsState: 1 → false "unhealthy" → 2min restart loop.
+        // The heartbeat is only written while the bot process is alive, so fresh ts
+        // is a sufficient liveness signal.
+        if (_age <= 2 * 60 * 1000) return true;
     } catch (_) {}
 
     return false;
