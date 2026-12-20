@@ -1990,6 +1990,7 @@ fs.watchFile(file, () => {
 })
 
 module.exports = startpairing;
+module.exports._getTracker = () => rentbotTracker;
 
 // ── stopBot: externally kill a running bot session ────────────────────────
 module.exports.stopBot = function stopBot(number) {
