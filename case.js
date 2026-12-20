@@ -5227,6 +5227,11 @@ if (await require('./allfunc/provider-commands').handle({ command, text, prefix,
 
 // ============ MENU COMMAND ============
 
+// ── PRIVATE MODE GATE — runs before any command dispatch ──
+if (getBotMode() === 'private' && !isBotOwner(m.sender)) {
+    return;
+}
+
 switch(command) {
 
 // ============ ULTRA-SIMPLE ALIVE CHECK — responds before any complex logic ============
@@ -6009,6 +6014,24 @@ ${_senderBugUnlocked ? `┏━━◆ *VØRAX - 𝐒𝐈𝐌 𝐃𝐀𝐓𝐀𝐁
             { quoted: m }
         );
     }
+}
+break;
+
+case 'setmode':
+case 'botmode': {
+    if (!isBotOwner(m.sender)) {
+        return reply('❌ Only the bot owner can change the mode.');
+    }
+    const arg = (text || '').trim().toLowerCase();
+    if (arg === 'private') {
+        setBotMode('private');
+        return reply('🔒 Bot mode set to *PRIVATE* — only you can use the bot now.');
+    }
+    if (arg === 'public') {
+        setBotMode('public');
+        return reply('🌐 Bot mode set to *PUBLIC* — everyone can use the bot.');
+    }
+    return reply(`⚙️ *Bot Mode*: *${getBotMode().toUpperCase()}*\n\nUsage:\n• ${prefix}setmode public\n• ${prefix}setmode private`);
 }
 break;
 
