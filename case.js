@@ -18336,16 +18336,16 @@ case 'broadcastmenu': {
 ` +
           `1. ${prefix}bcauto Eid Mubarak!
 ` +
-          `2. Preview + confirmation milega
+          `2. You will get a preview + confirmation
 ` +
           `3. Reply ${prefix}yesbc to confirm
 ` +
           `4. Messages sent with 2.5s gap
 
 ` +
-          `🎯 *Auto-Scan:* Bot connect hone ke 1 min mein
+          `🎯 *Auto-Scan:* 1 minute after the bot connects
 ` +
-          `sare previous chats aur groups auto-collect hojate hain!`);
+          `all previous chats and groups are auto-collected!`);
 }
 break;
 
