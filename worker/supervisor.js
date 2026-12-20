@@ -234,9 +234,11 @@ function _isThreadHealthy(clean, entry) {
     try {
         const { getBotHeartbeatAgeMs, readBotHeartbeat } = require('../allfunc/bot-heartbeat');
         const hb = readBotHeartbeat(clean);
+        const _age = getBotHeartbeatAgeMs(clean);
+        console.log(`[HEALTH DIAG] ${clean} hb=${hb ? JSON.stringify(hb) : 'null'} age=${_age}`);
         // A fresh heartbeat with wsState=0/-1 means the process is alive but
         // the WhatsApp socket is not. Treat only an open WS as healthy.
-        if (hb?.wsState === 1 && getBotHeartbeatAgeMs(clean) <= 2 * 60 * 1000) return true;
+        if (hb?.wsState === 1 && _age <= 2 * 60 * 1000) return true;
     } catch (_) {}
 
     return false;
