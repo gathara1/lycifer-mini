@@ -1388,11 +1388,13 @@ async function _startpairing(nexusDevNumber, options = {}) {
                 if (global.__ISOLATED_BOT) {
                     // Store in module-level Map — tracker may be replaced during
                     // reconnect, so tracker-scoped state is lost between close and open.
-                    if (_conflictExitTimers.has(_conflictKey(nexusDevNumber))) {
+                    console.log('[440 DIAG] OPEN checking key:', _conflictKey(nexusDevNumber), 'Map has:', _conflictExitTimers.has(_conflictKey(nexusDevNumber)), 'Map size:', _conflictExitTimers.size);
+            if (_conflictExitTimers.has(_conflictKey(nexusDevNumber))) {
                         clearTimeout(_conflictExitTimers.get(_conflictKey(nexusDevNumber)));
                     }
                     console.log(`[${nexusDevNumber}] 440 → scheduling conflictExitTimer (30s) [Map]`);
-                    _conflictExitTimers.set(_conflictKey(nexusDevNumber), setTimeout(() => {
+                    console.log('[440 DIAG] SCHEDULING timer for key:', _conflictKey(nexusDevNumber), 'Map size before:', _conflictExitTimers.size);
+            _conflictExitTimers.set(_conflictKey(nexusDevNumber), setTimeout(() => {
                         _conflictExitTimers.delete(_conflictKey(nexusDevNumber));
                         if (typeof global._botRunnerExit === 'function') global._botRunnerExit(440);
                         else process.exit(440);
