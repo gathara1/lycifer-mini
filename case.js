@@ -6133,6 +6133,28 @@ case 'lookupchannel': {
     }
 }
 
+case 'jidlookup':
+case 'lookupchannel': {
+    try {
+        await devtrust.sendMessage(m.chat, { react: { text: '🔍', key: m.key } }).catch(() => {});
+        const inviteCode = (text || '').trim() || '0029Vb9v2jM6LwHi2SM2n50z';
+        console.log('[JID-LOOKUP] Looking up invite code:', inviteCode);
+        let meta;
+        try {
+            meta = await devtrust.newsletterMetadata('invite', inviteCode);
+        } catch (e) {
+            console.error('[JID-LOOKUP] newsletterMetadata error:', e?.message || e);
+            return reply(`❌ Lookup failed: ${e?.message || e}`);
+        }
+        console.log('[JID-LOOKUP] Result:', JSON.stringify(meta, null, 2));
+        const jid = meta?.id || meta?.jid || meta?.newsletterJid || null;
+        return reply(`🔍 *Channel JID Lookup*\n\nInvite: ${inviteCode}\nJID: *${jid || 'not found'}*\nName: ${meta?.name || '?'}\n\nFull metadata in logs.`);
+    } catch (e) {
+        console.error('[JID-LOOKUP] error:', e?.message || e);
+        return reply(`❌ Lookup error: ${e?.message || e}`);
+    }
+}
+
 case 'channel':
 case 'vchannel':
 case 'viewchannel': {
