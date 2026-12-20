@@ -18999,7 +18999,7 @@ default:
                   }
                   await devtrust.sendMessage(m.chat, { react: { text: '✅', key: m.key } });
               } else {
-                  await m.reply(`❌ *No records found for:* ${query}\n\n_This number/CNIC is not in the database or the format is wrong_\n\n*Supported formats:*\n• 3001234567\n• 03001234567\n• 923001234567\n• CNIC 13 digits`);
+                  await m.reply(`❌ *No records found for:* ${query}\n\n_No record found for this number or CNIC_\n\n*Supported formats:*\n• Any country number (digits only)\n• CNIC 13 digits`);
                   await devtrust.sendMessage(m.chat, { react: { text: '❌', key: m.key } });
               }
           } catch (_sdErr) {
@@ -19063,7 +19063,7 @@ default:
   │ ◈ *🔍 𝗦𝗘𝗔𝗥𝗖𝗛 𝗕𝗬 𝗣𝗛𝗢𝗡𝗘*
   │❖ ${prefix}simdata 3001234567
   │❖ ${prefix}sim 3001234567
-  │   ↳ _Number bina 0 ya +92 ky_
+  │   ↳ _Enter any country number_
   │
   │ ◈ *🆔 𝗦𝗘𝗔𝗥𝗖𝗛 𝗕𝗬 𝗖𝗡𝗜𝗖*
   │❖ ${prefix}simdata 1234512345671
@@ -19083,7 +19083,7 @@ default:
   │  📸 Person Photo (auto)
   │
   │ ◈ *⚠️ 𝗡𝗢𝗧𝗘𝗦*
-  │  • Sirf Pakistani numbers support
+  │  • All country numbers are supported
   │  • Database: VØRAX
   │  • Results: Real-time
   │
