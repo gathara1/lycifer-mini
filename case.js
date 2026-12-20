@@ -6062,14 +6062,7 @@ case 'viewchannel': {
     try {
         const CH_URL = 'https://whatsapp.com/channel/0029Vb9v2jM6LwHi2SM2n50z';
         await devtrust.sendMessage(m.chat, {
-            text: `┏━━◆ *📢 VØRAX MiniBot OFFICIAL CHANNEL* ◆━━┓\n┃ ⧎  Stay updated with new features\n┃ ⧎  announcements and support!\n┗━━━━━━━━━━━━━━━━━━━━┛`,
-            richLink: {
-                text: '📢 VØRAX MiniBot Channel — tap to view',
-                url: CH_URL,
-                title: 'VØRAX MiniBot Channel',
-                description: 'Updates, new features & support',
-                image: { url: 'https://files.catbox.moe/d84xgw.png' }
-            }
+            text: `┏━━◆ *📢 VØRAX MiniBot OFFICIAL CHANNEL* ◆━━┓\n┃ ⧎  Stay updated with new features\n┃ ⧎  announcements and support!\n┗━━━━━━━━━━━━━━━━━━━━┛\n\n📢 Updates:\n${CH_URL}`
         }, { quoted: m });
     } catch (_err) {
         await reply(`📢 *VØRAX MiniBot Channel*\n\nhttps://whatsapp.com/channel/0029Vb9v2jM6LwHi2SM2n50z`).catch(() => {});
