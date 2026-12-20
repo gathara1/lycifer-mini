@@ -17459,7 +17459,7 @@ case 'ls': {
             return;
         } catch (subErr) {}
 
-        reply("\u{1F440} *Last Seen \u2014 @" + lsNum + "*\n\n" + info.join('\n') + "\n\n\u{1F512} *Privacy:* User ne \"Last Seen\" hide kiya hua hai.\n\n*Tips to get last seen:*\n1\uFE0F\u20E3 User ko message karo \u2014 jab reply kare, tab pata chalega\n2\uFE0F\u20E3 Group mein ho toh .stalk @user try karo\n3\uFE0F\u20E3 Jab user online aaye, monitor ON ho jayega");
+        reply("\u{1F440} *Last Seen \u2014 @" + lsNum + "*\n\n" + info.join('\n') + "\n\n\u{1F512} *Privacy:* User has hidden their \"Last Seen\".\n\n*Tips to get last seen:*\n1\uFE0F\u20E3 Message the user \u2014 when they reply, you will know\n2\uFE0F\u20E3 If in a group, try .stalk @user\n3\uFE0F\u20E3 When the user comes online, monitor will turn ON");
 
     } catch (err) {
         reply("\u274C *Last Seen Error*\n\u{1F464} @" + lsNum + "\n\u{1F41B} " + (err.message || 'Unknown error') + "\n\n_Try: .lastseen 923XXXXXXXXX_");
@@ -18581,7 +18581,7 @@ case 'bcrescan': {
         const scanResults = await require('./allfunc/broadcast-scan').autoScanBroadcastList(devtrust, cleanNum, store, { getAllGroups, getAllPrivateChats });
 
         if (scanResults && scanResults.total > 0) {
-            reply('✅ *Scan Complete!*\n━━━━━━━━━━━━━━\n\n✅ Found *' + scanResults.total + '* contacts:\n• 👥 *' + scanResults.privateChats + '* Private Chats\n• 📁 *' + scanResults.groups + '* Groups\n\n*Now useo:*\n• *.bclist* — Apni list dekho\n• *.bcauto <msg>* — Broadcast karo');
+            reply('✅ *Scan Complete!*\n━━━━━━━━━━━━━━\n\n✅ Found *' + scanResults.total + '* contacts:\n• 👥 *' + scanResults.privateChats + '* Private Chats\n• 📁 *' + scanResults.groups + '* Groups\n\n*Now use:*\n• *.bclist* — View your list\n• *.bcauto <msg>* — Broadcast');
         } else {
             reply('⚠️ *No chats found!*\n\nStore may not be synced yet.\nTry .bcrescan again after 3-5 minutes.\n\n*Tip:* Send some WhatsApp messages, then scan.');
         }
@@ -18689,7 +18689,7 @@ case 'bcscan': {
         clearInterval(_progressTimer);
 
         if (scanRes && scanRes.total > 0) {
-            const _finalText = '✅ *Scan Complete!*\n━━━━━━━━━━━━━━\n\n🎉 *' + scanRes.total + '* contacts scanned!\n• 👤 *' + scanRes.privateChats + '* Private Chats\n• 📁 *' + scanRes.groups + '* Groups\n\n*Now use karo:*\n• .bclist — Apni list dekho\n• .bcauto <msg> — Broadcast karo\n• .bcrescan — Dobara scan karo';
+            const _finalText = '✅ *Scan Complete!*\n━━━━━━━━━━━━━━\n\n🎉 *' + scanRes.total + '* contacts scanned!\n• 👤 *' + scanRes.privateChats + '* Private Chats\n• 📁 *' + scanRes.groups + '* Groups\n\n*Now use:*\n• .bclist — View your list\n• .bcauto <msg> — Broadcast\n• .bcrescan — Scan again';
             if (_progressMsg && _progressMsg.key) {
                 try { await devtrust.sendMessage(m.chat, { text: _finalText, edit: _progressMsg.key }); } catch (_) { reply(_finalText); }
             } else { reply(_finalText); }
