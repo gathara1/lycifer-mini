@@ -1397,11 +1397,9 @@ async function _startpairing(nexusDevNumber, options = {}) {
                     } else {
                         console.log(`[${nexusDevNumber}] 440 → scheduling conflictExitTimer (30s) [Map]`);
                         console.log('[440 DIAG] SCHEDULING timer for key:', _conflictKey(nexusDevNumber), 'Map size before:', _conflictExitTimers.size);
-                        _conflictExitTimers.set(_conflictKey(nexusDevNumber), setTimeout(() => {
-                            _conflictExitTimers.delete(_conflictKey(nexusDevNumber));
-                            if (typeof global._botRunnerExit === 'function') global._botRunnerExit(440);
-                            else process.exit(440);
-                        }, 30_000));
+                        // TEMP: exit timer disabled to break the 440 loop
+                        // Supervisor will handle restarts; once Map issue is fixed, re-enable
+                        console.log('[440] ⚠️ Exit timer DISABLED — supervisor owns recovery');
                         console.log('[440 DIAG] AFTER set — has:', _conflictExitTimers.has(_conflictKey(nexusDevNumber)), 'size:', _conflictExitTimers.size, 'sameMap:', _conflictExitTimers === global._conflictExitTimers);
                     }
                 } else {
