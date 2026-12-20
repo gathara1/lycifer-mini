@@ -1145,7 +1145,7 @@ try {
     }
 } catch (_e) { /* ignore */ }
 
-// ── EARLY delete protocol — before flagCache/command // ── EARLY delete protocol — before flagCache/command // ── EARLY delete protocol — before flagCache/command switch (prevents .some() crash + spam errors)
+// ── EARLY delete protocol — before flagCache/command switch (prevents .some() crash + spam errors)
 const _earlyDelProto = m.message?.protocolMessage;
 if ((_earlyDelProto?.type === 0 || _earlyDelProto?.type === 5) && _earlyDelProto?.key?.id) {
     try {
