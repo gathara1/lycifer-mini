@@ -7776,33 +7776,36 @@ case 'pktv': {
     try {
         await devtrust.sendMessage(m.chat, { react: { text: '📺', key: m.key } });
 
-        const channels = await require('./allfunc/tv-channels').getPkChannels();
+        const channels = await require('./allfunc/tv-channels').getTvChannels();
         if (!channels || !channels.length) throw new Error('No channels found');
 
-        // Group by category
+        // Group by country+category
         const grouped = {};
         for (const ch of channels) {
+            const country = ch.country || 'Other';
             const cat = ch.category || 'Other';
-            if (!grouped[cat]) grouped[cat] = [];
-            grouped[cat].push(ch.name);
+            const key = `${country} — ${cat}`;
+            if (!grouped[key]) grouped[key] = [];
+            grouped[key].push(ch.name);
         }
 
-        const catEmoji = { News: '📰', Entertainment: '🎭', Music: '🎵', Religious: '🕌', Sports: '⚽', Kids: '🧒', Other: '📡' };
+        const catEmoji = { News: '📰', Entertainment: '🎭', Music: '🎵', Religious: '🕌', Sports: '⚽', Kids: '🧒', Business: '💼', Science: '🔬', Other: '📡' };
 
-        let menuText = `📺 *VØRAX TV — Pakistan Live Channels*\n`;
-        menuText += `🇵🇰 Total: *${channels.length} Channels*\n`;
+        let menuText = `📺 *VØRAX TV — Kenya & USA Live Channels*\n`;
+        menuText += `🇰🇪 + 🇺🇸 Total: *${channels.length} Channels*\n`;
         menuText += `━━━━━━━━━━━━━━━━━━━━━━\n\n`;
 
-        for (const [cat, names] of Object.entries(grouped)) {
+        for (const [key, names] of Object.entries(grouped)) {
+            const cat = key.split(' — ')[1];
             const emoji = catEmoji[cat] || '📡';
-            menuText += `${emoji} *${cat.toUpperCase()}* (${names.length})\n`;
+            menuText += `${emoji} *${key.toUpperCase()}* (${names.length})\n`;
             names.forEach((n, i) => { menuText += `  ${i + 1}. ${n}\n`; });
             menuText += `\n`;
         }
 
         menuText += `━━━━━━━━━━━━━━━━━━━━━━\n`;
         menuText += `📌 *Usage:* ${prefix}tv [channel name]\n`;
-        menuText += `📌 *Example:* ${prefix}tv geo news\n`;
+        menuText += `📌 *Example:* ${prefix}tv citizen tv\n`;
         menuText += `\n_Open link in VLC or any media player_`;
 
         reply(menuText);
@@ -7817,12 +7820,12 @@ case 'pktv': {
 case 'tv':
 case 'livetv':
 case 'watchtv': {
-    if (!text) return reply(`📺 *VØRAX Live TV*\n\nUsage: ${prefix}tv [channel name]\n\nExamples:\n• ${prefix}tv geo news\n• ${prefix}tv ary news\n• ${prefix}tv hum tv\n• ${prefix}tv ptv sports\n\nType *${prefix}tvmenu* to see all channels`);
+    if (!text) return reply(`📺 *VØRAX Live TV*\n\nUsage: ${prefix}tv [channel name]\n\nExamples:\n• ${prefix}tv citizen tv\n• ${prefix}tv ktn news\n• ${prefix}tv cnn\n• ${prefix}tv abc news\n\nType *${prefix}tvmenu* to see all channels`);
 
     try {
         await devtrust.sendMessage(m.chat, { react: { text: '📺', key: m.key } });
 
-        const channels = await require('./allfunc/tv-channels').getPkChannels();
+        const channels = await require('./allfunc/tv-channels').getTvChannels();
         if (!channels || !channels.length) throw new Error('No channels');
 
         const query = text.toLowerCase().trim();
@@ -7852,7 +7855,7 @@ case 'watchtv': {
 
         const msg = `📺 *${ch.name}*\n\n` +
             `${emoji} Category: *${ch.category}*\n` +
-            `🇵🇰 Country: Pakistan\n\n` +
+            `${ch.country === 'Kenya' ? '🇰🇪' : '🇺🇸'} Country: *${ch.country || 'USA'}*\n\n` +
             `🔗 *Live Stream Link:*\n${ch.url}\n\n` +
             `_Open link in VLC Media Player or any IPTV app_\n` +
             `_Copy the link and paste in VLC → Media → Open Network Stream_`;
