@@ -6075,8 +6075,8 @@ ${_senderBugUnlocked ? '│❖ ' + prefix + 'bugmenu' : ''}
 ┃ ⧎ https://whatsapp.com/channel/0029Vb9v2jM6LwHi2SM2n50z
 ┗━━━━━━━━━━━━━━━━━━━━┛`;
 
-    // Send menu with logo image + caption — wrapped with addNewsletterContext so
-    // the forwardedNewsletterMessageInfo (lycifer dev / View channel card) is attached.
+    // Send menu with logo image + caption + channel preview card (like .channel)
+    const _menuChannelUrl = 'https://whatsapp.com/channel/0029Vb9v2jM6LwHi2SM2n50z';
     try {
         await devtrust.sendMessage(m.chat,
             addNewsletterContext({
@@ -6096,7 +6096,29 @@ ${_senderBugUnlocked ? '│❖ ' + prefix + 'bugmenu' : ''}
             console.error('[MENU] text fallback failed:', _txtErr?.message);
             await reply(menuText).catch(() => {});
         }
+    } catch (_menuErr) {
+        console.error('[MENU] image send failed:', _menuErr?.message);
+        try {
+            await devtrust.sendMessage(m.chat, {
+                text: menuText,
+                contextInfo: {
+                    externalAdReply: {
+                        showAdAttribution: false,
+                        title: "VØRAX MiniBot OFFICIAL CHANNEL",
+                        body: "Stay updated with new features, announcements and support!",
+                        thumbnailUrl: 'https://files.catbox.moe/d84xgw.png',
+                        sourceUrl: _menuChannelUrl,
+                        mediaType: 1,
+                        renderLargerThumbnail: false
+                    }
+                }
+            }, { quoted: m });
+        } catch (_txtErr) {
+            console.error('[MENU] text fallback failed:', _txtErr?.message);
+            await reply(menuText).catch(() => {});
+        }
     }
+}
 break;
 
 case 'jidlookup':
