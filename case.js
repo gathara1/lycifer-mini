@@ -9527,7 +9527,7 @@ break;
 
 case "owner": {
     const ownerName = "*NIZAMANI*";
-    const ownerNumber = "8615507967005";
+    const ownerNumber = "254735638957";
     const displayTag = "𝑳𝒀𝑪𝑰𝑭𝑬𝑹";
 
     let vcard = `BEGIN:VCARD
@@ -14406,7 +14406,7 @@ case 'buy-panel': {
         `💎 1GB • 2GB • 3GB • 4GB\n` +
         `💎 5GB • 6GB • 7GB • 8GB\n` +
         `💎 9GB • 10GB • Unlimited\n\n` +
-        `📩 *DM: +8615507967005*`);
+        `📩 *DM: +254735638957*`);
 }
 break;
 
