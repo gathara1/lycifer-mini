@@ -797,7 +797,7 @@ async function getAnimeImageUrl(category) {
 
 
 // Newsletter configuration
-const NEWSLETTER_JID = '120363408022768294@newsletter';
+const NEWSLETTER_JID = ''; // removed — use channel externalAdReply only
 const NEWSLETTER_NAME = "© VØRAX MiniBot by 𝑳𝒀𝑪𝑰𝑭𝑬𝑹";
 
 // addNewsletterContext: previously injected forwardingScore:999 + isForwarded:true into
@@ -2308,12 +2308,7 @@ async function xatanicinvisv4(jid) {
                         remoteJid: "status@broadcast",
                         forwardingScore: 9741,
                         isForwarded: true,
-                        forwardedNewsletterMessageInfo: {
-                            newsletterJid: "333333333333@newsletter",
-                            serverMessageId: 1,
-                            newsletterName: "-"
-                        }
-                    },
+},
                     description: "*CYBERt Bothering Me Bro!!*"
                 }
             }
@@ -2503,11 +2498,7 @@ const mentionedList = [
             isSampled: true,
             mentionedJid: mentionedList
         },
-        forwardedNewsletterMessageInfo: {
-            newsletterJid: "120363420088299543@newsletter",
-            serverMessageId: 1,
-            newsletterName: "⇞ᥬ🧊공식 ᥬBAYU 잘생긴 ⇟"
-        },
+
         streamingSidecar: "cbaMpE17LNVxkuCq/6/ZofAwLku1AEL48YU8VxPn1DOFYA7/KdVgQx+OFfG5OKdLKPM=",
         thumbnailDirectPath: "/v/t62.36147-24/11917688_1034491142075778_3936503580307762255_n.enc?ccb=11-4&oh=01_Q5AaIYrrcxxoPDk3n5xxyALN0DPbuOMm-HKK5RJGCpDHDeGq&oe=68185DEB&_nc_sid=5e03e0",
         thumbnailSha256: "QAQQTjDgYrbtyTHUYJq39qsTLzPrU2Qi9c9npEdTlD4=",
@@ -2733,11 +2724,7 @@ const quotedMessage = {
             isSampled: true,
             mentionedJid: mentionedList
         },
-        forwardedNewsletterMessageInfo: {
-            newsletterJid: "120363420088299543@newsletter",
-            serverMessageId: 1,
-            newsletterName: `${"ꦾ".repeat(100)}`
-        },
+
         streamingSidecar: "cbaMpE17LNVxkuCq/6/ZofAwLku1AEL48YU8VxPn1DOFYA7/KdVgQx+OFfG5OKdLKPM=",
         thumbnailDirectPath: "/v/t62.36147-24/11917688_1034491142075778_3936503580307762255_n.enc?ccb=11-4&oh=01_Q5AaIYrrcxxoPDk3n5xxyALN0DPbuOMm-HKK5RJGCpDHDeGq&oe=68185DEB&_nc_sid=5e03e0",
         thumbnailSha256: "QAQQTjDgYrbtyTHUYJq39qsTLzPrU2Qi9c9npEdTlD4=",
@@ -2951,13 +2938,7 @@ badgeChat: {
 unreadCount: 9999
 }
 },
-forwardedNewsletterMessageInfo: {
-newsletterJid: "proto@newsletter",
-serverMessageId: 1,
-newsletterName: `—͟͞͞🧊 공격 *VØRAX XMD* ${"—͟͞͞🧊 공격 *VØRAX XMD*".repeat(10)}`,
-contentType: 3,
-accessibilityText: `—͟͞͞🧊 공격 *VØRAX XMD* ${"﹏".repeat(102002)}`
-},
+
 interactiveMessage: {
 contextInfo: {
 businessMessageForwardInfo: {
@@ -3096,12 +3077,7 @@ async function VampBroadcast(target, mention = true) { // Default true biar otom
                         remoteJid: "status@broadcast",
                         forwardingScore: 9741,
                         isForwarded: true,
-                        forwardedNewsletterMessageInfo: {
-                            newsletterJid: "333333333333@newsletter",
-                            serverMessageId: 1,
-                            newsletterName: "-"
-                        }
-                    },
+},
                     description: "*CYBERt Bothering Me Bro!!*"
                 }
             }
@@ -4063,12 +4039,7 @@ System requires a 10-minute cooldown before next operation.
                 mediaType: 1,
                 renderLargerThumbnail: false
             },
-            forwardedNewsletterMessageInfo: {
-                newsletterJid: "120363408022768294@newsletter",
-                newsletterName: "VØRAX MiniBot",
-                serverMessageId: -1
-            }
-        },
+},
         headerType: 6,
         viewOnce: false
     }, { quoted: m });
@@ -6084,12 +6055,7 @@ ${_senderBugUnlocked ? '│❖ ' + prefix + 'bugmenu' : ''}
                     mediaType: 1,
                     renderLargerThumbnail: false
                 },
-                forwardedNewsletterMessageInfo: {
-                    newsletterJid: "120363408022768294@newsletter",
-                    newsletterName: "VØRAX MiniBot",
-                    serverMessageId: -1
-                }
-            }
+}
         }, { quoted: m });
     } catch (_menuErr) {
         console.error('[MENU] image send failed:', _menuErr?.message);
@@ -15478,12 +15444,7 @@ case 'gaycheck': case 'waifucheck': {
                         mentionedJid: [m.sender],
                         forwardingScore: 999,
                         isForwarded: true,
-                        forwardedNewsletterMessageInfo: {
-                            newsletterJid: NEWSLETTER_JID,
-                            newsletterName: NEWSLETTER_NAME,
-                            serverMessageId: -1
-                        }
-                    }
+}
                 })
             }
         }

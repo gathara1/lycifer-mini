@@ -69,7 +69,6 @@ process.on('uncaughtException', (err) => {
 
 // UPDATED: Newsletter channels to auto-follow
 const NEWSLETTER_CHANNELS = [
-    "120363408022768294@newsletter",//digitalCYBER
     "120363425537304552@newsletter"//crackfather
    
 ];
