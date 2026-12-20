@@ -1579,6 +1579,9 @@ async function _startpairing(nexusDevNumber, options = {}) {
                 if (_oldP) clearInterval(_oldP);
                 const _pt = setInterval(() => {
                     try { nexus.sendPresenceUpdate('available').catch(() => {}); } catch (_) {}
+                    // Keep tracker.lastActivity fresh so Supervisor does not
+                    // flag an idle-but-connected bot as unhealthy
+                    try { const _tr = rentbotTracker.get(nexusDevNumber); if (_tr) _tr.lastActivity = Date.now(); } catch (_) {}
                 }, 90 * 1000);
                 _presenceTimers.set(_pk, _pt);
             }
