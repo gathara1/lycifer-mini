@@ -811,7 +811,6 @@ const _CHANNEL_LOGO = 'https://files.catbox.moe/d84xgw.png';
 // which caused WhatsApp to silently drop replies in self-chat).
 const addNewsletterContext = (messageContent, opts = {}) => {
   if (!messageContent || typeof messageContent !== 'object') return messageContent;
-  const isSelf = opts.selfChat === true;
   const existing = messageContent.contextInfo || {};
   const adReply = Object.assign({
     showAdAttribution: false,
@@ -823,16 +822,11 @@ const addNewsletterContext = (messageContent, opts = {}) => {
     renderLargerThumbnail: false
   }, existing.externalAdReply || {});
   const ctx = Object.assign({}, existing, { externalAdReply: adReply });
-  // Keep newsletter-forward info only outside self-chat (self-chat drops it silently)
-  if (!isSelf && !ctx.forwardedNewsletterMessageInfo) {
-    ctx.forwardedNewsletterMessageInfo = {
-      newsletterJid: NEWSLETTER_JID,
-      newsletterName: 'lycifer dev',
-      serverMessageId: -1
-    };
-  }
+  // Forwarded newsletter info intentionally removed — it referenced CYBER SEC PRO's JID
+  // and/or an empty newsletterJid after cleanup, which caused WhatsApp to drop or show wrong channel.
+  delete ctx.forwardedNewsletterMessageInfo;
   return Object.assign({}, messageContent, { contextInfo: ctx });
-};
+};;
 
 const replyWithNewsletter = async (jid, text, quotedMsg, mentions = []) => {
   try {
