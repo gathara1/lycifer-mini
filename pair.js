@@ -25,7 +25,7 @@ const EventEmitter = require('events');
 const crypto = require('crypto')
 // Pending 440 conflict-exit timers — keyed by clean number, module-level
 // so they survive tracker-object replacement during reconnect.
-const _conflictExitTimers = new Map();
+const _conflictExitTimers = (global._conflictExitTimers = global._conflictExitTimers || new Map());
 const _conflictKey = (n) => String(n || '').replace(/[^0-9]/g, '');
 const _presenceTimers = new Map();
 const PhoneNumber = require('awesome-phonenumber')
