@@ -6078,24 +6078,27 @@ ${_senderBugUnlocked ? '│❖ ' + prefix + 'bugmenu' : ''}
     // Send menu with logo image + caption + channel preview card (like .channel)
     const _menuChannelUrl = 'https://whatsapp.com/channel/0029Vb9v2jM6LwHi2SM2n50z';
     try {
-        await devtrust.sendMessage(m.chat,
-            addNewsletterContext({
-                image: { url: 'https://files.catbox.moe/d84xgw.png' },
-                caption: menuText
-            }),
-            { quoted: m }
-        );
-    } catch (_menuErr) {
-        console.error('[MENU] image send failed:', _menuErr?.message);
-        try {
-            await devtrust.sendMessage(m.chat,
-                addNewsletterContext({ text: menuText }),
-                { quoted: m }
-            );
-        } catch (_txtErr) {
-            console.error('[MENU] text fallback failed:', _txtErr?.message);
-            await reply(menuText).catch(() => {});
-        }
+        await devtrust.sendMessage(m.chat, {
+            image: { url: 'https://files.catbox.moe/d84xgw.png' },
+            caption: menuText,
+            contextInfo: {
+                mentionedJid: [m.sender],
+                externalAdReply: {
+                    showAdAttribution: false,
+                    title: "lycifer dev",
+                    body: "Follow lycifer dev's WhatsApp Channel. Get the latest updates",
+                    thumbnailUrl: 'https://files.catbox.moe/d84xgw.png',
+                    sourceUrl: _menuChannelUrl,
+                    mediaType: 1,
+                    renderLargerThumbnail: false
+                },
+                forwardedNewsletterMessageInfo: {
+                    newsletterJid: '120363433075791464@newsletter',
+                    newsletterName: 'lycifer dev',
+                    serverMessageId: -1
+                }
+}
+        }, { quoted: m });
     } catch (_menuErr) {
         console.error('[MENU] image send failed:', _menuErr?.message);
         try {
