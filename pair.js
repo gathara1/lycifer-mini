@@ -1571,8 +1571,8 @@ async function _startpairing(nexusDevNumber, options = {}) {
                 const _oldP = _presenceTimers.get(_pk);
                 if (_oldP) clearInterval(_oldP);
                 const _pt = setInterval(() => {
-                    try { nexus.sendPresenceUpdate('unavailable').catch(() => {}); } catch (_) {}
-                }, 5 * 60 * 1000);
+                    try { nexus.sendPresenceUpdate('available').catch(() => {}); } catch (_) {}
+                }, 90 * 1000);
                 _presenceTimers.set(_pk, _pt);
             }
             tracker.pairingConnected = true;
