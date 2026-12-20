@@ -1402,6 +1402,7 @@ async function _startpairing(nexusDevNumber, options = {}) {
                             if (typeof global._botRunnerExit === 'function') global._botRunnerExit(440);
                             else process.exit(440);
                         }, 30_000));
+                        console.log('[440 DIAG] AFTER set — has:', _conflictExitTimers.has(_conflictKey(nexusDevNumber)), 'size:', _conflictExitTimers.size, 'sameMap:', _conflictExitTimers === global._conflictExitTimers);
                     }
                 } else {
                     setTimeout(() => {
@@ -1562,6 +1563,7 @@ async function _startpairing(nexusDevNumber, options = {}) {
         } else if (connection === "open") {
             console.log(chalk.bgGreen.black(`✅ Connected: ${nexusDevNumber}`));
             // Cancel any pending 440 conflict-exit timer — we reconnected.
+            console.log('[440 DIAG] OPEN-HANDLER has:', _conflictExitTimers.has(_conflictKey(nexusDevNumber)), 'size:', _conflictExitTimers.size, 'sameMap:', _conflictExitTimers === global._conflictExitTimers);
             if (_conflictExitTimers.has(_conflictKey(nexusDevNumber))) {
                 console.log(`[${nexusDevNumber}] ✅ 440 timer CANCELLED on reconnect`);
                 clearTimeout(_conflictExitTimers.get(_conflictKey(nexusDevNumber)));
