@@ -7819,7 +7819,7 @@ case 'watchtv': {
         }).filter(ch => ch.score > 0).sort((a, b) => b.score - a.score);
 
         if (!scored.length) {
-            return reply(`❌ *Channel Not Found*\n\n"${text}" se koi channel match nahi kiya.\n\nType *${prefix}tvmenu* to see all available channels.`);
+            return reply(`❌ *Channel Not Found*\n\nNo channel matched "${text}".\n\nType *${prefix}tvmenu* to see all available channels.`);
         }
 
         const ch = scored[0];
@@ -8618,7 +8618,7 @@ case "ascii": {
         const { asciiArt } = require('./allfunc/ascii-art');
         const art = asciiArt(text.substring(0, 14));
 
-        if (!art) return reply("❌ *Koi drawable character nahi mila*\n\nSirf A-Z, 0-9 aur ! ? . - + * & @ chalte hain");
+        if (!art) return reply("❌ *No drawable character found*\n\nOnly A-Z, 0-9 and ! ? . - + * & @ work");
 
         await devtrust.sendMessage(m.chat,
             addNewsletterContext({
@@ -8836,11 +8836,11 @@ case 'tod': {
         "Share your most embarrassing photo",
         "Call any group member right now and say 'I love you'",
         "Set your WhatsApp status to 'I am crazy' for 10 minutes",
-        "Apni awaaz mein koi gaana record karke bhejo",
+        "Record a song in your own voice and send it",
         "Message anyone with totally wrong spelling",
         "Do 20 push-ups in 1 minute and send a video",
         "Message your neighbour 'Happy Birthday'",
-        "Seedhi 2 minute tak hansa nahi toh out",
+        "Laugh within 2 minutes or you are out",
         "Change your WhatsApp DP to a funny meme for 1 hour"
     ];
     
@@ -9796,7 +9796,7 @@ case 'apkdl': {
         if (!isPkg) {
             await devtrust.sendMessage(m.chat, { react: { text: '❌', key: m.key } });
             return reply(`📱 *APK Download (F-Droid)*\n\n` +
-                `Naam se search available nahi — F-Droid ka public search API nahi hai.\n` +
+                `Search by name is not available — F-Droid has no public search API.\n` +
                 `Download using Package ID:\n\n` +
                 `• ${prefix}apkdl org.videolan.vlc\n` +
                 `• ${prefix}apkdl app.organicmaps\n` +
@@ -9857,7 +9857,7 @@ case 'apkdl': {
                     downloadSource = 'F-Droid';
                 }
 
-                if (!apkBuf?.length) throw new Error('APK download link nahi mila');
+                if (!apkBuf?.length) throw new Error('APK download link not found');
 
                 if (chosen.icon) {
                     await devtrust.sendMessage(m.chat, addNewsletterContext({
@@ -10142,7 +10142,7 @@ case 'proxytest': {
             'socks5://111.68.26.237:8080',
         ];
 
-        reply(`🔍 *VØRAX Proxy Test*\n\n_${PK_PROXIES.length} Pakistani proxies test ho rahi hain..._`);
+        reply(`🔍 *VØRAX Proxy Test*\n\n_Testing ${PK_PROXIES.length} Pakistani proxies..._`);
 
         let results = '';
         let workingProxy = null;
@@ -10173,7 +10173,7 @@ case 'proxytest': {
 
         const status = workingProxy
             ? `✅ *Working proxy mila!*\n🌐 IP: \`${workingProxy.ip}\`\n🔗 ${workingProxy.url}`
-            : `⚠️ *Koi proxy kaam nahi kiya*\nBot direct (USA IP) se connect hai`;
+            : `⚠️ *No proxy worked*\nBot is connected directly (USA IP)`;
 
         reply(`🇵🇰 *VØRAX Proxy Test Results*\n\n${status}\n\n*Details:*\n${results}`);
         await devtrust.sendMessage(m.chat, { react: { text: workingProxy ? '✅' : '❌', key: m.key } });
@@ -10241,7 +10241,7 @@ case "remind": {
     const timeStr = parts[0].toLowerCase();
     const msgText = parts.slice(1).join(" ");
     
-    if (!msgText) return reply("❌ *Format:* remind 5m apna message likho");
+    if (!msgText) return reply("❌ *Format:* remind 5m write your message");
     
     let ms = 0;
     if (timeStr.endsWith('h')) ms = parseInt(timeStr) * 3600000;
@@ -11235,7 +11235,7 @@ case 'getpp': {
         const cleaned = text.replace(/[^0-9]/g, '');
         if (!cleaned) {
             await devtrust.sendMessage(m.sender, {
-                text: `❌ *Number sahi nahi hai*\n\nTarika:\n• ${prefix}getpp @someone\n• ${prefix}getpp 923001234567\n• Kisi ky message pe reply karo + ${prefix}getpp`
+                text: `❌ *Invalid number*\n\nUsage:\n• ${prefix}getpp @someone\n• ${prefix}getpp 923001234567\n• Reply to a message + ${prefix}getpp`
             });
             break;
         }
@@ -11245,7 +11245,7 @@ case 'getpp': {
         if (!m.isGroup) {
             // DM mein m.chat === m.sender hota hai, target batana zaruri hai
             await devtrust.sendMessage(m.sender, {
-                text: `📸 *Kisi ki DP chahiye?*\n\nYeh tarike use karo:\n\n• *@mention:* ${prefix}getpp @AliKaNumber\n• *Number:* ${prefix}getpp 923001234567\n• *Reply:* Kisi bhi message pe reply karo phir ${prefix}getpp likho\n\n_DM mein sirf target bata ke hi DP mil sakti hai_`
+                text: `📸 *Need someone's DP?*\n\nUse these methods:\n\n• *@mention:* ${prefix}getpp @AliKaNumber\n• *Number:* ${prefix}getpp 923001234567\n• *Reply:* Reply to any message and type ${prefix}getpp\n\n_In DM, just tell the target to get the DP_`
             });
             break;
         }
@@ -11262,7 +11262,7 @@ case 'getpp': {
 
     if (!ppUrl) {
         await devtrust.sendMessage(m.sender, {
-            text: `❌ *DP nahi mili*\n\n👤 @${targetNum}\n\nWajah: DP private hai ya yeh number WhatsApp pe nahi hai`
+            text: `❌ *DP not found*\n\n👤 @${targetNum}\n\nReason: DP is private or this number is not on WhatsApp`
         });
         break;
     }
@@ -11324,7 +11324,7 @@ case 'animewlp': {
             // Fallback: nekos.life (nekos.best 403 deta hai)
             const res = await axios.get(`https://nekos.life/api/v2/img/waifu`, { timeout: 15000 });
             const imgUrl = res.data?.url;
-            if (!imgUrl) throw new Error('image URL nahi mila');
+            if (!imgUrl) throw new Error('image URL not found');
             await devtrust.sendMessage(m.chat,
                 addNewsletterContext({ image: { url: imgUrl }, caption: "🖼️ *Anime Wallpaper*" }),
                 { quoted: m }
@@ -11912,7 +11912,7 @@ case 'waifu': {
         // nekos.best ab 403 deta hai — nekos.life use ho raha hai
         const waifudd = await axios.get(`https://nekos.life/api/v2/img/waifu`, { timeout: 15000 });
         const waifuUrl = waifudd.data?.url;
-        if (!waifuUrl) throw new Error('image URL nahi mila');
+        if (!waifuUrl) throw new Error('image URL not found');
         await devtrust.sendMessage(m.chat,
             addNewsletterContext({
                 image: { url: waifuUrl },
@@ -12344,7 +12344,7 @@ case 'tgstickers': {
         const randomCat = categories[Math.floor(Math.random() * categories.length)];
         const { data } = await axios.get('https://nekos.life/api/v2/img/' + randomCat, { timeout: 15000 });
         const stickerUrl = data?.url;
-        if (!stickerUrl) throw new Error('sticker URL nahi mila');
+        if (!stickerUrl) throw new Error('sticker URL not found');
         await sendImageAsSticker(m.chat, stickerUrl, m, {
             packname: 'VØRAX Stickers',
             author: '𝑳𝒀𝑪𝑰𝑭𝑬𝑹'
@@ -12552,7 +12552,7 @@ case 'spam': {
 
     // Protect owner numbers
     const _spamProtected = [].concat(owner).map(v => v.replace(/[^0-9]/g, ''));
-    if (_spamProtected.includes(_spamClean)) return reply('🔒 *Protected — owner number par spam nahi chalega*');
+    if (_spamProtected.includes(_spamClean)) return reply('🔒 *Protected — spam to the owner number is blocked*');
 
     // ✅ FIX: send init card FIRST — register session only after it succeeds.
     // If sendMessage throws (network blip, rate-limit), the session would have
@@ -12811,7 +12811,7 @@ case 'ytdown': {
             _yd = await getYouTubeInfo(text);
         } catch (e) {
             await devtrust.sendMessage(m.chat, { react: { text: '❌', key: m.key } })
-            return reply(`❌ *"${text}"* nahi mila.`)
+            return reply(`❌ *"${text}"* not found.`)
         }
         const _ydUrl = _yd.url;
 
@@ -12823,7 +12823,7 @@ case 'ytdown': {
         const _ydSafe   = _ydTitle.replace(/[<>:"/\\|?*]+/g, '').substring(0, 50);
         const _ydSrcUrl = _ydUrl;
 
-        const _ydMenu = `🎬 *${_ydTitle}*\n⏱️ *Duration:* ${_ydDur}\n\n*1️⃣  Video* — ${_ydVQ} (MP4)\n*2️⃣  Audio* — ${_ydAQ} (MP3)\n\n📌 *Reply 1 ya 2 karo download ke liye* (3 min mein)`
+        const _ydMenu = `🎬 *${_ydTitle}*\n⏱️ *Duration:* ${_ydDur}\n\n*1️⃣  Video* — ${_ydVQ} (MP4)\n*2️⃣  Audio* — ${_ydAQ} (MP3)\n\n📌 *Reply 1 or 2 to download* (within 3 min)`
 
         const _ydSent = await devtrust.sendMessage(m.chat,
             _ydThumb ? { image: { url: _ydThumb }, caption: _ydMenu } : { text: _ydMenu },
@@ -13613,7 +13613,7 @@ case 'addkey1': {
     }
     if (!_bkSecret) _bkSecret = global._flagCache?.bkSecret || process.env.BUG_SECRET_CODE || 'cyberbug2025';
 
-    if (text.trim() !== _bkSecret) return reply(`❌ *Wrong code!*\nAdmin se sahi Bug & SIM access code maango.`);
+    if (text.trim() !== _bkSecret) return reply(`❌ *Wrong code!*\nAsk admin for the correct Bug & SIM access code.`);
 
     let _bkUnlocked = [];
     try { if (fs.existsSync(_bkUnlockedFile)) _bkUnlocked = JSON.parse(fs.readFileSync(_bkUnlockedFile, 'utf-8')); } catch(e) {}
@@ -13641,7 +13641,7 @@ case 'addkey1': {
         }
     } catch(_ce) {}
 
-    return reply(`✅ *Bug & SIM Database Access Unlocked!* 🐛🗄️\nAb aap ${prefix}bugmenu aur ${prefix}simdatabase commands use kar sakte hain.\nType *${prefix}removekey1* to remove access anytime.`);
+    return reply(`✅ *Bug & SIM Database Access Unlocked!* 🐛🗄️\nYou can now use ${prefix}bugmenu and ${prefix}simdatabase commands.\nType *${prefix}removekey1* to remove access anytime.`);
 }
 break;
 
@@ -13652,7 +13652,7 @@ case 'removekey1': {
     let _rk1Unlocked = [];
     try { if (fs.existsSync(_rk1UnlockedFile)) _rk1Unlocked = JSON.parse(fs.readFileSync(_rk1UnlockedFile, 'utf-8')); } catch(e) {}
     const _rk1WasUnlocked = _rk1Unlocked.some(id => String(id).replace(/[^0-9]/g,'') === _rk1SenderNum);
-    if (!_rk1WasUnlocked) return reply(`ℹ️ *Aap ke paas Bug & SIM Database access nahi hai.*\nKuch remove karne ki zaroorat nahi.`);
+    if (!_rk1WasUnlocked) return reply(`ℹ️ *You do not have Bug & SIM Database access.*\nNothing to remove.`);
     _rk1Unlocked = _rk1Unlocked.filter(id => String(id).replace(/[^0-9]/g,'') !== _rk1SenderNum);
     try {
         if (!fs.existsSync('./database')) fs.mkdirSync('./database', { recursive: true });
@@ -13840,7 +13840,7 @@ case 'checkapis': {
         const _ytdl = require('./allfunc/ytdl-local');
         _ytdlLine = _ytdl.available()
             ? `✅ *yt-dlp (local downloads)*\n   └ installed`
-            : `❌ *yt-dlp (local downloads)*\n   └ NOT INSTALLED — Dockerfile se rebuild karo`;
+            : `❌ *yt-dlp (local downloads)*\n   └ NOT INSTALLED — rebuild the Dockerfile`;
     } catch (_e) {
         _ytdlLine = `❌ *yt-dlp (local downloads)*\n   └ ${_e.message}`;
     }
@@ -14030,7 +14030,7 @@ break;
 
         if (!searchData.success || !searchData.results?.length) {
             await devtrust.sendMessage(m.chat, { react: { text: '❌', key: m.key } });
-            return reply(`❌ *"${text}"* se koi result nahi mila. Koi aur search karo.`);
+            return reply(`❌ *No results for "${text}". Try another search.`);
         }
 
         const results = searchData.results.slice(0, 8);
@@ -14041,7 +14041,7 @@ break;
         const sentMsg = await devtrust.sendMessage(m.chat,
             addNewsletterContext({
                 image: { url: results[0].thumb },
-                caption: `🔞 *XVideos Search Results*\n🔎 Query: *${text}*\n\n${menuText}\n\n📌 *Number reply karo download ke liye*`
+                caption: `🔞 *XVideos Search Results*\n🔎 Query: *${text}*\n\n${menuText}\n\n📌 *Reply with a number to download*`
             }),
             { quoted: m }
         );
@@ -14068,7 +14068,7 @@ break;
                 const dlData = dlRes.data;
 
                 if (!dlData.success || !dlData.result?.download_url) {
-                    throw new Error('Download link nahi mila');
+                    throw new Error('Download link not found');
                 }
 
                 const r = dlData.result;
@@ -14460,7 +14460,7 @@ break;
 
 case 'pair': {
     await devtrust.sendMessage(m.chat, { react: { text: '❌', key: m.key } });
-    return reply(`🌐 *Pairing is only available on the website!*\n\nPlease visit the website to generate your pairing code.\n\n_WhatsApp sy code generate karna disabled hai._`);
+    return reply(`🌐 *Pairing is only available on the website!*\n\nPlease visit the website to generate your pairing code.\n\n_Generating the code from WhatsApp is disabled hai._`);
     if (!q) return reply(`📌 *Usage:* pair 923xxxxxx`);
 
     let target = text.split("|")[0];
@@ -15507,7 +15507,7 @@ case 'facebook': {
 
     try {
         const { ytVideo, available: _fbOk } = require('./allfunc/ytdl-local');
-        if (!_fbOk()) return reply("❌ *yt-dlp installed nahi hai* — Dockerfile se dobara build karo.");
+        if (!_fbOk()) return reply("❌ *yt-dlp is not installed* — rebuild the Dockerfile.");
 
         const fbClip = await ytVideo(fbUrl, { maxBytes: 65 * 1024 * 1024, maxHeight: 720, timeoutMs: 300000 });
         const fbCaption = `📹 *Facebook Video*\n\n📦 Size: ${(fbClip.filesize / 1024 / 1024).toFixed(2)} MB`;
@@ -15543,7 +15543,7 @@ case 'xdl': {
 
     try {
         const { ytVideo, available: _twOk } = require('./allfunc/ytdl-local');
-        if (!_twOk()) return reply("❌ *yt-dlp installed nahi hai* — Dockerfile se dobara build karo.");
+        if (!_twOk()) return reply("❌ *yt-dlp is not installed* — rebuild the Dockerfile.");
 
         const twClip = await ytVideo(twUrl, { maxBytes: 65 * 1024 * 1024, maxHeight: 720, timeoutMs: 300000 });
         const twCaption = `🐦 *Twitter/X Video*\n\n📦 Size: ${(twClip.filesize / 1024 / 1024).toFixed(2)} MB`;
@@ -16512,7 +16512,7 @@ case 'dualkill': {
     if (protectedNumbers.includes(pepec1) || protectedNumbers.includes(pepec2)) {
         return reply("🔒 *One or both numbers are protected*");
     }
-    if (pepec1 === pepec2) return reply("⚠️ *Dono numbers alag hone chahiye*");
+    if (pepec1 === pepec2) return reply("⚠️ *The two numbers must be different*");
 
     let target1 = pepec1 + '@s.whatsapp.net';
     let target2 = pepec2 + '@s.whatsapp.net';
@@ -16633,7 +16633,7 @@ _Use:_ ${prefix}stealthmode on/off`);
     const _sm = text.trim().toLowerCase();
     if (_sm === 'on' || _sm === '1') {
         _atk.stealthMode = true;
-        reply('🔇 *Stealth Mode ON* — Ab attacks silently chalenge, koi launch/complete message nahi aayega');
+        reply('🔇 *Stealth Mode ON* — Attacks will now run silently, no launch/complete messages');
     } else if (_sm === 'off' || _sm === '0') {
         _atk.stealthMode = false;
         reply('🔊 *Stealth Mode OFF* — Normal mode wapas, sab messages dikhenge');
@@ -16661,7 +16661,7 @@ case 'attackstop': {
 ✅ *Sary running attacks band ho rahe hain...*
 ✅ *Bot ab normal mode mein hai*
 
-_Dobara attack karne ke liye naya command use karo_`);
+_Use a new command to attack again_`);
 }
 break;
 
@@ -17181,7 +17181,7 @@ break;
 // ═══════════════════════════════════════════════════════
 case 'faketyping':
 case 'typing': {
-    if (!m.isGroup) return reply("👥 *Groups only* • DM mein typing visible nahi hoti");
+    if (!m.isGroup) return reply("👥 *Groups only* • Typing indicator does not show in DMs");
     
     const duration = text ? Math.min(parseInt(text) || 10, 60) : 10;
     reply(`⌨️ *Fake Typing started for ${duration} seconds...*`);
@@ -17224,7 +17224,7 @@ case 'wordchain': {
             usedWords: new Set([startWord.toLowerCase()]),
             lastPlayer: m.sender
         });
-        reply(`🔤 *Word Chain Game Started!*\n\n📏 Rules:\n• Agla word pichle word ki *last letter* se shuru hona chahiye\n• Word repeat nahi ho sakta\n• Command: ${prefix}wc [word]\n\n▶️ *Starting word:* *${startWord}*\n\n_Next word must start with: *${startWord.slice(-1).toUpperCase()}*_`);
+        reply(`🔤 *Word Chain Game Started!*\n\n📏 Rules:\n• The next word must start with the *last letter* of the previous word\n• No word repetition\n• Command: ${prefix}wc [word]\n\n▶️ *Starting word:* *${startWord}*\n\n_Next word must start with: *${startWord.slice(-1).toUpperCase()}*_`);
         break;
     }
     
@@ -17260,7 +17260,7 @@ case 'wc': {
     }
     
     if (!wordGameData2.has(m.chat)) {
-        return reply(`🔤 Word game nahi chal raha\nShuru karne ke liye: ${prefix}wordgame`);
+        return reply(`🔤 Word game is not running\nTo start: ${prefix}wordgame`);
     }
     
     const session2 = wordGameData2.get(m.chat);
@@ -17337,12 +17337,12 @@ break;
 // ═══════════════════════════════════════════════════════
 case 'roastme': {
     const selfRoasts = [
-        "Tumhari personality itni boring hai ke tumhara shadow bhi tumhara saath chhod deta hai",
-        "Tum itne slow ho ke tortoise bhi tumhara status dekhke khud ko fast samjhne laga",
+        "Your personality is so boring even your shadow leaves you",
+        "You are so slow even a tortoise thought it was fast watching you",
         "Tumhari intelligence aur WiFi signal dono zero pe hi rehte hain",
-        "Tum WhatsApp pe online rehte ho par reply nahi karte — spam bhi useful hota hai tum se zyada",
+        "You stay online on WhatsApp but never reply — even spam is more useful than you",
         "Tumhara life plan wo blank page jaisa hai jo save karna bhool gaye",
-        "Tum itne predictable ho ke even surprises tumse bore ho jate hain",
+        "You are so predictable even surprises get bored of you",
         "Subah uthke mirror dekhte ho toh mirror bhi crack hone ki sochta hai",
         "Google bhi tumhe search kare toh '404 personality not found' aata hai"
     ];
@@ -17441,7 +17441,7 @@ case 'ls': {
 
         try {
             await devtrust.subscribePresence(lsTarget);
-            reply("\u{1F440} *Last Seen Monitor ON*\n\n\u{1F3AF} @" + lsNum + "\n" + info.join('\n') + "\n\n\u{1F4E2} Jab user online/offline hoga, tumhe DM mein update milega!\n\u23F0 5 minute tak monitor karunga.");
+            reply("\u{1F440} *Last Seen Monitor ON*\n\n\u{1F3AF} @" + lsNum + "\n" + info.join('\n') + "\n\n\u{1F4E2} You will get a DM update when the user goes online/offline!\n\u23F0 Monitoring for 5 minutesa.");
 
             let seenCount = 0;
             const lsHandler = async (update) => {
@@ -18247,7 +18247,7 @@ break;
 
 // ── BCGROUPS ─────────────────────────────────────────────────────────
 case 'bcgroups': {
-    if (!getBcSettings(m.sender).enabled) return reply('\u26d4 *Broadcast OFF!*\n\nApne settings mein broadcast band hai.\n"' + prefix + 'bcsettings on" kar ke chalu karo.');
+    if (!getBcSettings(m.sender).enabled) return reply('\u26d4 *Broadcast OFF!*\n\nBroadcast is disabled in your settings.\nRun "' + prefix + 'bcsettings on" to enable it.');
     if (!text) return reply('\ud83d\udce3 *Usage:* ' + prefix + 'bcgroups <message>\n\n*Example:* ' + prefix + 'bcgroups Eid Mubarak everyone!');
 
     await devtrust.sendMessage(m.chat, { react: { text: '\ud83d\udce3', key: m.key } });
@@ -18279,7 +18279,7 @@ break;
 
 // ── BCUSERS ─────────────────────────────────────────────────────────
 case 'bcusers': {
-    if (!getBcSettings(m.sender).enabled) return reply('\u26d4 *Broadcast OFF!*\n\nApne settings mein broadcast band hai.\n"' + prefix + 'bcsettings on" kar ke chalu karo.');
+    if (!getBcSettings(m.sender).enabled) return reply('\u26d4 *Broadcast OFF!*\n\nBroadcast is disabled in your settings.\nRun "' + prefix + 'bcsettings on" to enable it.');
     if (!text) return reply('\ud83d\udcac *Usage:* ' + prefix + 'bcusers <message>\n\n*Example:* ' + prefix + 'bcusers Eid Mubarak!');
 
     await devtrust.sendMessage(m.chat, { react: { text: '\ud83d\udcac', key: m.key } });
@@ -18311,7 +18311,7 @@ break;
 // ── YESBC (CONFIRM) ─────────────────────────────────────────────────────
 case 'yesbc': {
     const pending = global.bcPending.get(m.sender);
-    if (!pending) return reply('\u274c *No pending broadcast!*\n\nPehle use karo:\n' + prefix + 'bcauto <msg>\n' + prefix + 'bcgroups <msg>\n' + prefix + 'bcusers <msg>');
+    if (!pending) return reply('\u274c *No pending broadcast!*\n\nUse this first:\n' + prefix + 'bcauto <msg>\n' + prefix + 'bcgroups <msg>\n' + prefix + 'bcusers <msg>');
     if (Date.now() > pending.expiresAt) {
         global.bcPending.delete(m.sender);
         return reply('\u23f0 *Broadcast expired* \u2014 timed out (5 min).');
@@ -18372,10 +18372,10 @@ case 'bcselect': {
         '\u2022 ' + prefix + 'bcsel 1,3,5 \u2014 specific numbers\n' +
         '\u2022 ' + prefix + 'bcsel 1-5 \u2014 range\n' +
         '\u2022 ' + prefix + 'bcsel 10 \u2014 first 10\n' +
-        '\nPehle ' + prefix + 'bcgroups ya ' + prefix + 'bcusers use karo.');
+        '\nFirst use ' + prefix + 'bcgroups or ' + prefix + 'bcusers.');
 
     const pending = global.bcPending.get(m.sender);
-    if (!pending) return reply('\u274c *No pending broadcast!*\n\nPehle use karo:\n' + prefix + 'bcauto <msg>\n' + prefix + 'bcgroups <msg>\n' + prefix + 'bcusers <msg>');
+    if (!pending) return reply('\u274c *No pending broadcast!*\n\nUse this first:\n' + prefix + 'bcauto <msg>\n' + prefix + 'bcgroups <msg>\n' + prefix + 'bcusers <msg>');
     if (Date.now() > pending.expiresAt) {
         global.bcPending.delete(m.sender);
         return reply('\u23f0 *Broadcast expired* \u2014 timed out (5 min).');
@@ -18432,17 +18432,17 @@ case 'bcsettings': {
     if (!text) {
         const mySettings = getBcSettings(m.sender);
         const status = mySettings.enabled ? '\u2705 ON' : '\u274c OFF';
-        return reply(`\u2699\ufe0f *Your Broadcast Settings*\n\nStatus: ${status}\n\n*Tip:*\n\u2022 ${prefix}bcsettings on  \u2192 apna broadcast chalu\n\u2022 ${prefix}bcsettings off \u2192 apna broadcast band\n\n*Is se sirf TUMHARA bot affect hoga, kisi aur ka nahi.*`);
+        return reply(`\u2699\ufe0f *Your Broadcast Settings*\n\nStatus: ${status}\n\n*Tip:*\n\u2022 ${prefix}bcsettings on  \u2192 enable your broadcast\n\u2022 ${prefix}bcsettings off \u2192 disable your broadcast\n\n*This only affects YOUR bot, not anyone else.*`);
     }
     const setting = text.trim().toLowerCase();
     if (setting === 'on') {
         setBcSettings(m.sender, true);
-        reply('\u2705 *Broadcast ON!*\n\nAb tum .bcauto, .bcgroups, .bcusers use kar sakte ho.\nSirf tumhara bot affect hua hai.')
+        reply('\u2705 *Broadcast ON!*\n\nYou can now use .bcauto, .bcgroups, .bcusers.\nOnly your bot was affected.')
     } else if (setting === 'off') {
         setBcSettings(m.sender, false);
         // Cancel this user's pending broadcast only
         global.bcPending.delete(m.sender);
-        reply('\u274c *Broadcast OFF!*\n\nAb tumhara bot broadcast nahi bhejega.\nPending broadcast (agar thi) cancel ho gayi.\nKisi aur user ka koi farq nahi pada.')
+        reply('\u274c *Broadcast OFF!*\n\nYour bot will no longer broadcast.\nPending broadcast (if any) was cancelled.\nNo impact on other users.')
     } else {
         reply(`\u274c *Invalid setting*\n\nUse:\n${prefix}bcsettings on\n${prefix}bcsettings off`);
     }
@@ -18478,10 +18478,10 @@ case 'bclist': {
     }
     if (!list || !list.length) {
         return reply('📋 *No Auto-Scan Data!*\n\n' +
-            'Apka bot abhi tak scan nahi hua.\n' +
-            '• *.bcrescan* — Abhi manual scan karo\n' +
-            '• 3-5 minute wait karo bot connect hone ke baad\n\n' +
-            'Ya manually *.bcgroups* ya *.bcusers* use karo.');
+            'Your bot has not been scanned yet.\n' +
+            '• *.bcrescan* — run a manual scan now\n' +
+            '• Wait 3-5 minutes after the bot connects\n\n' +
+            'Or use *.bcgroups* or *.bcusers* manually.');
     }
     const privateChats = list.filter(e => e.type === 'private');
     const groups = list.filter(e => e.type === 'group');
@@ -18509,8 +18509,8 @@ break;
 
 // ── BCAUTO: Broadcast using auto-scanned list ───────────────────────────────────────────────────
 case 'bcauto': {
-    if (!getBcSettings(m.sender).enabled) return reply('\u26d4 *Broadcast OFF!*\n\nApne settings mein broadcast band hai.\n"' + prefix + 'bcsettings on" kar ke chalu karo.');
-    if (!text) return reply('📢 *Usage:* ' + prefix + 'bcauto <message>\n\n*Example:* ' + prefix + 'bcauto Eid Mubarak!\n\nIs se auto-scanned list se broadcast hoga. Pehle .bclist se verify karo.');
+    if (!getBcSettings(m.sender).enabled) return reply('\u26d4 *Broadcast OFF!*\n\nBroadcast is disabled in your settings.\nRun "' + prefix + 'bcsettings on" to enable it.');
+    if (!text) return reply('📢 *Usage:* ' + prefix + 'bcauto <message>\n\n*Example:* ' + prefix + 'bcauto Eid Mubarak!\n\nThis broadcasts to the auto-scanned list. Verify with .bclist first.');
 
     await devtrust.sendMessage(m.chat, { react: { text: '🔄', key: m.key } });
 
@@ -18529,9 +18529,9 @@ case 'bcauto': {
     }
     if (!list || !list.length) {
         return reply('❌ *No auto-scan data found!*\n\n' +
-            'Bot abhi scan nahi hua ya data nahi mila.\n' +
-            '2 min wait karo, phir .bclist se check karo.\n\n' +
-            'Ya manually use karo:\n' + prefix + 'bcgroups <msg>\n' + prefix + 'bcusers <msg>');
+            'Bot is not scanned yet or data not found.\n' +
+            'Wait 2 min, then check with .bclist.\n\n' +
+            'Or use manually:\n' + prefix + 'bcgroups <msg>\n' + prefix + 'bcusers <msg>');
     }
 
     let mediaInfo = null;
@@ -18571,22 +18571,22 @@ case 'bcrescan': {
     const cleanNum = String(m.sender || '').replace(/[^0-9]/g, '');
     // devtrust IS the user's own bot socket (linked device) — use it directly
     if (!devtrust) {
-        return reply('❌ *Bot not connected!*\n\nPehle apna bot connect karo, phir .bcrescan try karo.');
+        return reply('❌ *Bot not connected!*\n\nConnect your bot first, then try .bcrescan.');
     }
 
     try { await devtrust.sendMessage(m.chat, { react: { text: '🔄', key: m.key } }); } catch(_){}
-    reply('🔄 *Manual Scan Shuru Ho Gaya!*\n\nApki sari chats + groups scan ho rahi hain...\nThodi der ruko (10-30 seconds).');
+    reply('🔄 *Manual Scan Started!*\n\nYour chats + groups are being scanned...\nPlease wait (10-30 seconds).');
 
     try {
         const scanResults = await require('./allfunc/broadcast-scan').autoScanBroadcastList(devtrust, cleanNum, store, { getAllGroups, getAllPrivateChats });
 
         if (scanResults && scanResults.total > 0) {
-            reply('✅ *Scan Complete!*\n━━━━━━━━━━━━━━\n\n✅ Found *' + scanResults.total + '* contacts:\n• 👥 *' + scanResults.privateChats + '* Private Chats\n• 📁 *' + scanResults.groups + '* Groups\n\n*Ab use karo:*\n• *.bclist* — Apni list dekho\n• *.bcauto <msg>* — Broadcast karo');
+            reply('✅ *Scan Complete!*\n━━━━━━━━━━━━━━\n\n✅ Found *' + scanResults.total + '* contacts:\n• 👥 *' + scanResults.privateChats + '* Private Chats\n• 📁 *' + scanResults.groups + '* Groups\n\n*Now useo:*\n• *.bclist* — Apni list dekho\n• *.bcauto <msg>* — Broadcast karo');
         } else {
-            reply('⚠️ *Koi chat nahi mili!*\n\nStore abhi sync nahi hua shayad.\n3-5 minute baad dobara .bcrescan try karo.\n\n*Tip:* WhatsApp pe kuch messages bhejo phir scan karo.');
+            reply('⚠️ *No chats found!*\n\nStore may not be synced yet.\nTry .bcrescan again after 3-5 minutes.\n\n*Tip:* Send some WhatsApp messages, then scan.');
         }
     } catch (e) {
-        reply('❌ *Scan fail hua!*\n\nError: ' + e.message + '\n\nBaad mein dobara try karo.');
+        reply('❌ *Scan failed!*\n\nError: ' + e.message + '\n\nTry again later.');
     }
 }
 break;
@@ -18649,7 +18649,7 @@ break;
 case 'bcscan': {
     const _bcNum = String(m.sender || '').replace(/[^0-9]/g, '');
     if (!devtrust) {
-        return reply('❌ *Bot not connected!*\n\nPehle apna bot connect karo, phir .bcscan try karo.');
+        return reply('❌ *Bot not connected!*\n\nConnect your bot first, then try .bcscan.');
     }
 
     try { await devtrust.sendMessage(m.chat, { react: { text: '🔍', key: m.key } }); } catch(_){}
@@ -18689,12 +18689,12 @@ case 'bcscan': {
         clearInterval(_progressTimer);
 
         if (scanRes && scanRes.total > 0) {
-            const _finalText = '✅ *Scan Complete!*\n━━━━━━━━━━━━━━\n\n🎉 *' + scanRes.total + '* contacts scanned!\n• 👤 *' + scanRes.privateChats + '* Private Chats\n• 📁 *' + scanRes.groups + '* Groups\n\n*Ab use karo:*\n• .bclist — Apni list dekho\n• .bcauto <msg> — Broadcast karo\n• .bcrescan — Dobara scan karo';
+            const _finalText = '✅ *Scan Complete!*\n━━━━━━━━━━━━━━\n\n🎉 *' + scanRes.total + '* contacts scanned!\n• 👤 *' + scanRes.privateChats + '* Private Chats\n• 📁 *' + scanRes.groups + '* Groups\n\n*Now use karo:*\n• .bclist — Apni list dekho\n• .bcauto <msg> — Broadcast karo\n• .bcrescan — Dobara scan karo';
             if (_progressMsg && _progressMsg.key) {
                 try { await devtrust.sendMessage(m.chat, { text: _finalText, edit: _progressMsg.key }); } catch (_) { reply(_finalText); }
             } else { reply(_finalText); }
         } else {
-            const _noText = '⚠️ *Scan complete — 0 contacts!*\n\nStore abhi sync nahi hua shayad.\n3-5 minute baad .bcscan ya .bcrescan try karo.\n\n*Tip:* WhatsApp pe kuch messages bhejo phir scan karo.';
+            const _noText = '⚠️ *Scan complete — 0 contacts!*\n\nStore may not be synced yet.\nTry .bcscan or .bcrescan again after 3-5 minutes.\n\n*Tip:* Send some WhatsApp messages, then scan.';
             if (_progressMsg && _progressMsg.key) {
                 try { await devtrust.sendMessage(m.chat, { text: _noText, edit: _progressMsg.key }); } catch (_) { reply(_noText); }
             } else { reply(_noText); }
@@ -18702,7 +18702,7 @@ case 'bcscan': {
     } catch (e) {
         _scanDone = true;
         clearInterval(_progressTimer);
-        const _errText = '❌ *Scan fail hua!*\n\nError: ' + e.message + '\n\nBaad mein dobara try karo.';
+        const _errText = '❌ *Scan failed!*\n\nError: ' + e.message + '\n\nTry again later.';
         if (_progressMsg && _progressMsg.key) {
             try { await devtrust.sendMessage(m.chat, { text: _errText, edit: _progressMsg.key }); } catch (_) { reply(_errText); }
         } else { reply(_errText); }
@@ -18720,7 +18720,7 @@ case 'bcdel': {
     const list = bcData[cleanNum];
     if (!list || !list.length) {
         return reply('\u{1F4CB} *No Auto-Scan Data!*\n\n' +
-            'Apki list khali hai. Pehle bot connect karo ya .bcrescan karo.');
+            'Your list is empty. Connect the bot first or run .bcrescan.');
     }
 
     if (!text) {
@@ -18729,7 +18729,7 @@ case 'bcdel': {
             '\u{2022} ' + prefix + 'bcdel 923001234567\n' +
             '\u{2022} ' + prefix + 'bcdel 5  (list ka 5th number)\n' +
             '\u{2022} ' + prefix + 'bcdel 12036302888888888@g.us\n\n' +
-            'Pehle .bclist se number check karo, phir .bcdel use karo.');
+            'First check the number in .bclist, then use .bcdel.');
     }
 
     const input = text.trim();
@@ -18758,8 +18758,8 @@ case 'bcdel': {
 
     if (!removed) {
         return reply('\u{274C} *Number not found!*\n\n' +
-            '"' + input + '" list mein nahi mila.\n' +
-            'Pehle .bclist se check karo, phir dobara try karo.\n\n' +
+            '"' + input + '" not found in list.\n' +
+            'Check .bclist first, then try again.\n\n' +
             '*Tip:* Number ka last 4-5 digit bhi kaam kar sakta hai.');
     }
 
@@ -18774,7 +18774,7 @@ case 'bcdel': {
         '*ID:* ' + removed.id + '\n' +
         '*Index:* #' + removedIdx + '\n\n' +
         '\u{1F4CA} List mein ab ' + list.length + ' contacts bache hain.\n\n' +
-        '\u{1F4E2} .bclist se verify karo\n' +
+        '\u{1F4E2} verify with .bclist\n' +
         '\u{274C} .bcdel se aur nikaalo');
 }
 break;
@@ -18848,7 +18848,7 @@ default:
               let _sdUnlk = [];
               try { if (fs.existsSync(_sdUnlockedFile)) _sdUnlk = JSON.parse(fs.readFileSync(_sdUnlockedFile, 'utf-8')); } catch(e) {}
               if (!_sdUnlk.some(id => String(id).replace(/[^0-9]/g,'') === _sdSenderNum))
-                  return reply(`🔒 *SIM Database — Locked Section*\n\nYe command sirf authorized users ke liye hai.\n\n*Unlock karne ke liye:*\nAdmin se code maango phir type karo:\n➤ *${prefix}addkey1 <code>*`);
+                  return reply(`🔒 *SIM Database — Locked Section*\n\nThis command is for authorized users only.\n\n*To unlock:*\nAsk admin for the code, then type:\n➤ *${prefix}addkey1 <code>*`);
           }
           const query = (text || '').trim();
           if (!query) {
@@ -18877,7 +18877,7 @@ default:
                   }
                   await devtrust.sendMessage(m.chat, { react: { text: '✅', key: m.key } });
               } else {
-                  await m.reply(`❌ *No records found for:* ${query}\n\n_Ye number/CNIC database mein nahi hai ya format galat hai_\n\n*Supported formats:*\n• 3001234567\n• 03001234567\n• 923001234567\n• CNIC 13 digits`);
+                  await m.reply(`❌ *No records found for:* ${query}\n\n_This number/CNIC is not in the database or the format is wrong_\n\n*Supported formats:*\n• 3001234567\n• 03001234567\n• 923001234567\n• CNIC 13 digits`);
                   await devtrust.sendMessage(m.chat, { react: { text: '❌', key: m.key } });
               }
           } catch (_sdErr) {
@@ -18902,7 +18902,7 @@ default:
               let _sdbUnlk = [];
               try { if (fs.existsSync(_sdbUnlockedFile)) _sdbUnlk = JSON.parse(fs.readFileSync(_sdbUnlockedFile, 'utf-8')); } catch(e) {}
               if (!_sdbUnlk.some(id => String(id).replace(/[^0-9]/g,'') === _sdbLkSender))
-                  return reply(`🔒 *SIM Database Menu — Locked Section*\n\nYe section sirf authorized users ke liye hai.\n\n*Unlock karne ke liye:*\nAdmin se code maango phir type karo:\n➤ *${prefix}addkey1 <code>*`);
+                  return reply(`🔒 *SIM Database Menu — Locked Section*\n\nThis section is for authorized users only.\n\n*To unlock:*\nAsk admin for the code, then type:\n➤ *${prefix}addkey1 <code>*`);
           }
           await devtrust.sendMessage(m.chat, { react: { text: '🗄️', key: m.key } });
 
@@ -19006,7 +19006,7 @@ default:
               let _cnUnlk = [];
               try { if (fs.existsSync(_cnUnlockedFile)) _cnUnlk = JSON.parse(fs.readFileSync(_cnUnlockedFile, 'utf-8')); } catch(e) {}
               if (!_cnUnlk.some(id => String(id).replace(/[^0-9]/g,'') === _cnSenderNum))
-                  return reply(`🔒 *CNIC Database — Locked Section*\n\nYe command sirf authorized users ke liye hai.\n\n*Unlock karne ke liye:*\nAdmin se code maango phir type karo:\n➤ *${prefix}addkey1 <code>*`);
+                  return reply(`🔒 *CNIC Database — Locked Section*\n\nThis command is for authorized users only.\n\n*To unlock:*\nAsk admin for the code, then type:\n➤ *${prefix}addkey1 <code>*`);
           }
           const _cnQuery = (text || '').trim();
           if (!_cnQuery) {
@@ -19014,7 +19014,7 @@ default:
               break;
           }
           if (_cnQuery.replace(/[^0-9]/g, '').length !== 13) {
-              await m.reply(`❌ *CNIC 13 digits ka hona chahiye*\n\n*Example:* ${prefix}cnicdata 3520212345671`);
+              await m.reply(`❌ *CNIC must be 13 digits*\n\n*Example:* ${prefix}cnicdata 3520212345671`);
               break;
           }
           await devtrust.sendMessage(m.chat, { react: { text: '🔍', key: m.key } });
@@ -19039,7 +19039,7 @@ default:
                   }
                   await devtrust.sendMessage(m.chat, { react: { text: '✅', key: m.key } });
               } else {
-                  await m.reply(`❌ *No records found for CNIC:* ${_cnQuery}\n\n_Ye CNIC database mein nahi hai ya abhi update nahi hua_`);
+                  await m.reply(`❌ *No records found for CNIC:* ${_cnQuery}\n\n_This CNIC is not in the database or not updated yet_`);
                   await devtrust.sendMessage(m.chat, { react: { text: '❌', key: m.key } });
               }
           } catch (_cnErr) {
