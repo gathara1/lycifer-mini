@@ -1391,13 +1391,18 @@ async function _startpairing(nexusDevNumber, options = {}) {
             if (_conflictExitTimers.has(_conflictKey(nexusDevNumber))) {
                         clearTimeout(_conflictExitTimers.get(_conflictKey(nexusDevNumber)));
                     }
-                    console.log(`[${nexusDevNumber}] 440 → scheduling conflictExitTimer (30s) [Map]`);
-                    console.log('[440 DIAG] SCHEDULING timer for key:', _conflictKey(nexusDevNumber), 'Map size before:', _conflictExitTimers.size);
-            _conflictExitTimers.set(_conflictKey(nexusDevNumber), setTimeout(() => {
-                        _conflictExitTimers.delete(_conflictKey(nexusDevNumber));
-                        if (typeof global._botRunnerExit === 'function') global._botRunnerExit(440);
-                        else process.exit(440);
-                    }, 30_000));
+                    const _msSinceOpen = tracker.lastOpenAt ? (Date.now() - tracker.lastOpenAt) : Infinity;
+                    if (_msSinceOpen < 5000) {
+                        console.log(`[${nexusDevNumber}] 440 → SKIPPING timer — open was ${_msSinceOpen}ms ago (race with reconnect)`);
+                    } else {
+                        console.log(`[${nexusDevNumber}] 440 → scheduling conflictExitTimer (30s) [Map]`);
+                        console.log('[440 DIAG] SCHEDULING timer for key:', _conflictKey(nexusDevNumber), 'Map size before:', _conflictExitTimers.size);
+                        _conflictExitTimers.set(_conflictKey(nexusDevNumber), setTimeout(() => {
+                            _conflictExitTimers.delete(_conflictKey(nexusDevNumber));
+                            if (typeof global._botRunnerExit === 'function') global._botRunnerExit(440);
+                            else process.exit(440);
+                        }, 30_000));
+                    }
                 } else {
                     setTimeout(() => {
                         const current = rentbotTracker.get(nexusDevNumber);
@@ -1576,6 +1581,7 @@ async function _startpairing(nexusDevNumber, options = {}) {
                 }, 90 * 1000);
                 _presenceTimers.set(_pk, _pt);
             }
+            tracker.lastOpenAt = Date.now();
             tracker.pairingConnected = true;
             tracker.pairingPhase = 'connected';
             tracker.dropRetry = 0;
