@@ -198,7 +198,7 @@ async function runBot() {
                 const tracker = pairMod._getTracker?.()?.get(jid) || pairMod._getTracker?.()?.get(BOT_NUMBER);
                 const ws = tracker?.connection?.ws;
                 touchBotHeartbeat(BOT_NUMBER, {
-                    wsState: ws?.readyState ?? -1,
+                    wsState: (ws && typeof ws.readyState === 'number' && ws.readyState >= 0 ? ws.readyState : (tracker?.connection?.user ? 1 : -1)),
                     connected: Boolean(tracker?.connection?.user),
                     ready: Boolean(tracker?.commandReady),
                     syncing: Boolean(tracker?.syncing && !tracker?.commandReady),
