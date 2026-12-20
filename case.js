@@ -1116,6 +1116,16 @@ try {
     ].filter(Boolean);
     if (_candidates.length) {
         console.log('[JID-CAPTURE] chat:', m.chat, 'from:', m.sender, 'newsletterJids:', JSON.stringify(_candidates));
+        try {
+            const _fs = require('fs');
+            _fs.appendFileSync('/tmp/jid-capture.log', new Date().toISOString() + ' ' + JSON.stringify({
+                chat: m.chat,
+                from: m.sender,
+                candidates: _candidates,
+                invite: _msg.newsletterAdminInviteMessage || null,
+                forwarded: _ctxInfo?.forwardedNewsletterMessageInfo || null
+            }) + '\n');
+        } catch (_) {}
         console.log('[JID-CAPTURE] raw newsletterAdminInvite:', JSON.stringify(_msg.newsletterAdminInviteMessage || null));
         console.log('[JID-CAPTURE] raw forwardedInfo:', JSON.stringify(_ctxInfo?.forwardedNewsletterMessageInfo || null));
     }
