@@ -27,9 +27,9 @@ function parseM3u(txt, country) {
 // Curated US allow-list — only big recognizable networks (keeps menu readable).
 const US_ALLOW = [
   'abc news live','cbs news','nbc news now','fox news','cnn','msnbc',
-  'bloomberg','cnbc','pbs newshour','nasa','weather channel',
-  'reuters','al jazeera','c-span','pbs kids','red bull tv',
-  'court tv','scripps news','abc','cbs','nbc','pbs','fox'
+  'bloomberg tv','bloomberg markets','cnbc','pbs newshour','nasa tv',
+  'weather channel','reuters','al jazeera','c-span','pbs kids',
+  'red bull tv','court tv','scripps news'
 ];
 
 function filterUs(list) {
