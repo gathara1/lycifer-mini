@@ -6106,7 +6106,7 @@ ${_senderBugUnlocked ? '│❖ ' + prefix + 'bugmenu' : ''}
                     newsletterName: 'lycifer dev',
                     serverMessageId: -1
                 }
-}
+            }
         }, { quoted: m });
     } catch (_menuErr) {
         console.error('[MENU] image send failed:', _menuErr?.message);
