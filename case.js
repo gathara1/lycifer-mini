@@ -4507,22 +4507,10 @@ if (m.key?.id && m.key?.remoteJid && !m.message?.protocolMessage && typeof globa
     } catch (e) { console.error('[ANTIDELETE STORE]', e); }
 })();
 
-if (!devtrust.public) {
-    // Allow .self / .public / .private to pass even in self mode — so ANY user can toggle mode
-    const _isModeToggleCmd = isCmd && ['self', 'public', 'private'].includes(command);
-    const _isSelfChatCommand = Boolean(isCmd && (m.key?.fromMe || _jidNum(m.chat) === _botNumClean || areJidsSameUser(m.chat, devtrust.user?.id)));
-    // Status updates are passive — the opt-in autoView/autoReact/autoReply hooks
-    // below decide what to do. Blocking them here silently disabled those
-    // features in self/private mode for every status except the owner's.
-    const _isStatusMsg = m.key?.remoteJid === 'status@broadcast';
-    if (!_isModeToggleCmd && !_isSelfChatCommand && !_isStatusMsg) {
-        // Channels/newsletters mein bot owner/admin ke liye allow karo (even in private mode)
-        const _isNewsletterChat = m.chat && m.chat.endsWith('@newsletter');
-        const _senderClean = (m.sender || '').split(':')[0].split('@')[0].replace(/[^0-9]/g, '');
-        const _isCreatorFromChannel = _isNewsletterChat && owner.some(o => o.replace(/[^0-9]/g, '') === _senderClean);
-        if (!_isBotLinkedUser() && !isCreator && !_isCreatorFromChannel) return;
-    }
-}
+// Bot details / menu / commands visible to ALL users — private mode gate removed.
+// If you later want to re-enable private mode, add the gate back here.
+if (false) {
+    // (private mode disabled by design — bot works for all users)
 
 // Linked-user / owner commands — skip auto-react, status hooks, group moderation
 const _ownerFastLane = Boolean(_cmdFastPath && isCmd && command);
