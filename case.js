@@ -1033,7 +1033,10 @@ if (isCmd && command) {
             const _turboCreator = [devtrust._cachedBotNumber, ...(Array.isArray(owner) ? owner : [])].some((v) => _turboJidNum(v) === _turboSender) || Boolean(m.key?.fromMe);
             // Do not drop hot commands from self-chat when WA reports another device/LID.
             const _turboSelfChat = Boolean(m.key?.fromMe || _turboJidNum(m.chat) === _turboBot || areJidsSameUser(m.chat, devtrust.user?.id));
-            if (!devtrust.public && !_turboSelfChat && !_turboLinked && !_turboCreator && !m.key?.fromMe) return;
+            if (!devtrust.public && !_turboSelfChat && !_turboLinked && !_turboCreator && !m.key?.fromMe) {
+    console.log('[PUBLIC-GATE] BLOCKED. devtrust.public=', devtrust.public, 'sender=', m.sender, 'selfChat=', _turboSelfChat, 'linked=', _turboLinked, 'creator=', _turboCreator, 'fromMe=', m.key?.fromMe);
+    return;
+}
             ensureFlagCache();
             if (Date.now() - (global._flagCache.ts || 0) > 30 * 60 * 1000) {
                 try {
