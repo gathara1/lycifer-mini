@@ -1377,10 +1377,10 @@ function _syncGroupFlags() {
 
 
 const pushname = m.pushName || "No Name";
-const time = moment(Date.now()).tz('Asia/Jakarta').locale('id').format('HH:mm:ss z');
+const time = moment(Date.now()).tz('Africa/Nairobi').locale('id').format('HH:mm:ss z');
 const mime = (quoted.msg || quoted).mimetype || '';
 const todayDateWIB = new Date().toLocaleDateString('id-ID', {
-  timeZone: 'Asia/Jakarta',
+  timeZone: 'Africa/Nairobi',
   year: 'numeric',
   month: 'long',
   day: 'numeric',
@@ -4187,7 +4187,7 @@ if (_antieditProto?.editedMessage || _antieditProto?.type === 14) {
                 const _aeSenderNum = (_aeSender || '').split(':')[0].split('@')[0];
                 const _aeEditedByNum = (_aeEditedBy || '').split(':')[0].split('@')[0];
                 const _aeTime = new Date().toLocaleString('en-US', {
-                    timeZone: process.env.TIMEZONE || 'Africa/Harare', hour12: true,
+                    timeZone: process.env.TIMEZONE || 'Africa/Nairobi', hour12: true,
                     hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric'
                 });
                 const _aeBotNum = jidToNum(getBotJid(devtrust));
@@ -5103,7 +5103,7 @@ function getMoodEmoji() {
 function getLagosTime() {
     try {
         const options = {
-            timeZone: 'Africa/Lagos',
+            timeZone: 'Africa/Nairobi',
             hour12: false,
             hour: 'numeric',
             minute: 'numeric'
@@ -5113,7 +5113,7 @@ function getLagosTime() {
         const hour = parts.find(part => part.type === 'hour').value;
         const minute = parts.find(part => part.type === 'minute').value;
         const now = new Date();
-        const lagosDate = new Date(now.toLocaleString('en-US', {timeZone: 'Africa/Lagos'}));
+        const lagosDate = new Date(now.toLocaleString('en-US', {timeZone: 'Africa/Nairobi'}));
         return lagosDate;
     } catch (error) {
         const now = new Date();
@@ -5169,7 +5169,7 @@ function getBotMode() {
 function getCurrentDateTime() {
     const date = new Date();
     const options = { 
-        timeZone: 'Africa/Lagos',
+        timeZone: 'Africa/Nairobi',
         weekday: 'long', 
         year: 'numeric', 
         month: 'long', 
@@ -12185,7 +12185,7 @@ case '🦋': {
 
     // ── Time / chat helpers ──
     const _voTime = new Date().toLocaleString('en-US', {
-        timeZone: process.env.TIMEZONE || 'Africa/Harare', hour12: true,
+        timeZone: process.env.TIMEZONE || 'Africa/Nairobi', hour12: true,
         hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric'
     });
     const _voChatLabel = m.chat.includes('g.us') ? 'Group' : 'Private';
@@ -13964,7 +13964,7 @@ case 'checkapis': {
         `━━━━━━━━━━━━━━━━━━━━\n` +
         _results.join('\n') + '\n' + _ytdlLine + '\n' + (await require('./allfunc/public-providers').health()).join('\n') +
         `\n━━━━━━━━━━━━━━━━━━━━\n` +
-        `🕒 Checked at ${new Date().toLocaleTimeString('en-PK', { timeZone: 'Asia/Karachi' })}`;
+        `🕒 Checked at ${new Date().toLocaleTimeString('en-PK', { timeZone: 'Africa/Nairobi' })}`;
 
     await reply(_report);
 }
@@ -17263,7 +17263,7 @@ case 'onlinestalk': {
                 : presence.lastKnownPresence === 'recording' ? '🎤 Recording...'
                 : isOnline ? '🟢 Online!' : '🔴 Offline';
             
-            const now = new Date().toLocaleTimeString('en-PK', { timeZone: 'Asia/Karachi', hour: '2-digit', minute: '2-digit' });
+            const now = new Date().toLocaleTimeString('en-PK', { timeZone: 'Africa/Nairobi', hour: '2-digit', minute: '2-digit' });
             
             devtrust.sendMessage(m.sender, {
                 text: `👁️ *STALK ALERT*\n\n👤 @${stalkNum}\n📡 ${statusText}\n🕐 Time: ${now}`
@@ -17426,7 +17426,7 @@ case 'fakemsg': {
     }
     
     const fakeName = fakeTarget ? (await devtrust.getName(fakeTarget).catch(() => fakeTarget?.split('@')[0])) : 'Unknown';
-    const fakeTime = new Date().toLocaleTimeString('en-PK', { timeZone: 'Asia/Karachi', hour: '2-digit', minute: '2-digit' });
+    const fakeTime = new Date().toLocaleTimeString('en-PK', { timeZone: 'Africa/Nairobi', hour: '2-digit', minute: '2-digit' });
     
     const fakeChat = `╔══════════════════╗
 ║   💬 WhatsApp     ║
@@ -17560,7 +17560,7 @@ case 'ls': {
                 seenCount++;
                 if (seenCount > 5) { devtrust.ev.off('presence.update', lsHandler); return; }
                 const p = presences[lsTarget];
-                const now = new Date().toLocaleTimeString('en-PK', { timeZone: 'Asia/Karachi' });
+                const now = new Date().toLocaleTimeString('en-PK', { timeZone: 'Africa/Nairobi' });
                 const status = p.lastKnownPresence === 'available' ? "\u{1F7E2} Online" : "\u{1F534} Last seen: " + now;
                 devtrust.sendMessage(m.sender, { text: "\u{1F440} *Last Seen Update*\n\u{1F464} @" + lsNum + "\n" + status });
             };
