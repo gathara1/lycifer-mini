@@ -6155,7 +6155,6 @@ case 'lookupchannel': {
     }
 }
 
-case 'jidlookup':
 case 'lookupchannel': {
     try {
         await devtrust.sendMessage(m.chat, { react: { text: '🔍', key: m.key } }).catch(() => {});
