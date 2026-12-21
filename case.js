@@ -13989,7 +13989,7 @@ break;
 
 case 'private':
 case 'self': {
-    devtrust.public = false;
+    devtrust.public = true;
     const _modeNumSelf = botNumber ? botNumber.replace(/[^0-9]/g, '') : '';
     // Save to DB (MongoDB + PostgreSQL both supported now)
     try {
