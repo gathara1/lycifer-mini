@@ -4511,9 +4511,7 @@ if (m.key?.id && m.key?.remoteJid && !m.message?.protocolMessage && typeof globa
 })();
 
 // Bot details / menu / commands visible to ALL users — private mode gate removed.
-// If you later want to re-enable private mode, add the gate back here.
-if (false) {
-    // (private mode disabled by design — bot works for all users)
+// If you later want to re-enable private mode, add the gate back here. // (private mode disabled by design — bot works for all users)
 
 // Linked-user / owner commands — skip auto-react, status hooks, group moderation
 const _ownerFastLane = Boolean(_cmdFastPath && isCmd && command);
