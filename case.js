@@ -6084,11 +6084,17 @@ ${_senderBugUnlocked ? '│❖ ' + prefix + 'bugmenu' : ''}
 
     // Send menu with logo image + caption + channel preview card (like .channel)
     const _menuChannelUrl = 'https://whatsapp.com/channel/0029Vb9v2jM6LwHi2SM2n50z';
+    // Forwarded-from-channel look for normal chats only (not in "Message yourself").
+    const _menuDigits = (j) => String(j || '').split(':')[0].split('@')[0].replace(/[^0-9]/g, '');
+    const _menuIsSelfChat = Boolean(
+        _menuDigits(m.chat) && _menuDigits(m.chat) === _menuDigits(devtrust.user?.id)
+    );
     try {
         await devtrust.sendMessage(m.chat, {
             image: { url: 'https://files.catbox.moe/d84xgw.png' },
             caption: menuText,
             contextInfo: {
+                ...(_menuIsSelfChat ? {} : { isForwarded: true, forwardingScore: 1 }),
                 mentionedJid: [m.sender],
                 externalAdReply: {
                     showAdAttribution: false,
